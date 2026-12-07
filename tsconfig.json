@@ -11,5 +11,5 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
-  "include": ["studio.js", "contact/contact.js"]
+  "include": ["business-info.ts", "studio.js", "chat.js", "contact/contact.js"]
 }

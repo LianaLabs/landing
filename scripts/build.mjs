@@ -1,4 +1,5 @@
-import { cp, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { businessInfoToClassicScript } from './business-info.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,7 +8,7 @@ const dist = path.join(root, 'dist');
 // Root JS is copied only for the site's own scripts; tooling configs
 // (eslint.config.js, ...) must not leak into the deployable output.
 const siteFilePattern = /\.(?:css|html|mp4|pdf|png|webp)$/;
-const siteScripts = new Set(['studio.js']);
+const siteScripts = new Set(['studio.js', 'chat.js']);
 
 async function exists(target) {
   try {
@@ -44,6 +45,13 @@ if (await exists(contactDir)) {
   await cp(contactDir, path.join(dist, 'contact'), { recursive: true });
   copied += (await readdir(path.join(dist, 'contact'))).length;
 }
+
+const businessInfoSource = await readFile(path.join(root, 'business-info.ts'), 'utf8');
+await writeFile(
+  path.join(dist, 'business-info.js'),
+  businessInfoToClassicScript(businessInfoSource),
+);
+copied += 1;
 
 if (!(await exists(path.join(dist, 'index.html')))) {
   throw new Error('dist/index.html is missing after build');
