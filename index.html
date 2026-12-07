@@ -22,6 +22,7 @@
     <link rel="icon" href="liana-symbol.png" />
     <link rel="stylesheet" href="studio.css" />
     <script src="studio.js" defer></script>
+    <script src="chat.js" defer></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +32,6 @@
           ><img src="liana-labs-logo.png" alt="" width="896" height="169"
         /></a>
         <div class="nav-sections"><a href="#work">Work</a><a href="#process">Process</a></div>
-        <a class="action nav-contact" href="/contact/">Get in touch</a>
       </nav>
     </header>
     <main id="main">
@@ -41,14 +41,17 @@
             Let’s make something<br />
             you can use.
           </h1>
-          <p>Websites, apps, and tools for the things you do every day.</p>
+          <p>
+            Websites, apps, and tools for the things you do every day — made to fit the way you
+            already work.
+          </p>
           <div class="hero-actions">
             <a class="action" href="#work">See the work</a>
-            <a class="action action-outline" href="/contact/">Get in touch</a>
           </div>
+          <p class="hero-note">Start with a link, a file, or a few sentences.</p>
         </div>
         <nav class="work-jump wrap" aria-label="Examples">
-          <a href="#web">Websites</a>
+          <a href="#web" class="is-active">Websites</a>
           <a href="#app">Apps</a>
           <a href="#tools">Work tools</a>
         </nav>
@@ -64,7 +67,10 @@
                   Pixel art<br />
                   in motion.
                 </h2>
-                <p>A 3D scene of a pottery workshop, rendered in pixels for the web.</p>
+                <p>
+                  A 3D scene of a pottery workshop, rendered in pixels for the web — sunlight,
+                  shelves, and wheels, one frame at a time.
+                </p>
               </div>
               <div class="kiln-film">
                 <video
@@ -79,6 +85,16 @@
                 >
                   <source src="kiln-film.mp4" type="video/mp4" />
                 </video>
+                <input
+                  type="range"
+                  class="film-progress"
+                  id="filmProgress"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.1"
+                  aria-label="Seek video"
+                />
                 <button type="button" class="film-toggle" hidden>Play video</button>
               </div>
             </div>
@@ -88,12 +104,45 @@
 
       <section class="work wrap" id="work" aria-labelledby="work-title">
         <h2 id="work-title">See what we can make.</h2>
-        <p class="section-intro">Try a walk log or turn a spreadsheet into a quote.</p>
+        <p class="section-intro">
+          Try a walk log or turn a spreadsheet into a quote. These are the kinds of tools we build
+          for clients.
+        </p>
+        <div class="service-cards">
+          <article class="service-card" data-reveal>
+            <h3>Websites</h3>
+            <p>
+              A website for introducing, selling, or guiding visitors — opened right in the browser.
+            </p>
+            <p class="service-prepare">Bring photos, text, or a link you like.</p>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>Apps</h3>
+            <p>An app for everyday use on a phone — records, maps, photos, and checklists.</p>
+            <p class="service-prepare">
+              Bring how you use it today: memos or screenshots are enough.
+            </p>
+          </article>
+          <article class="service-card" data-reveal>
+            <h3>Work tools &amp; documents</h3>
+            <p>
+              Repeated document work as a tool — spreadsheets in, finished documents out. Built for
+              office paperwork and everyday documents.
+            </p>
+            <p class="service-prepare">Bring the spreadsheet or form you already use.</p>
+          </article>
+        </div>
         <div class="work-stage">
-          <div class="demo" id="app">
+          <div class="demo" id="app" data-reveal>
             <div class="demo-copy">
               <h3>A walk worth keeping.</h3>
-              <p>Save a route and pin photos along the way.</p>
+              <p>
+                Save a route and pin photos along the way, so the walk stays easy to find later.
+              </p>
+              <ul class="demo-points">
+                <li>Route drawn on a hand-made map</li>
+                <li>Photos pinned where they happened</li>
+              </ul>
             </div>
             <div class="app-stage">
               <img
@@ -143,10 +192,14 @@
             </div>
           </div>
 
-          <div class="demo" id="tools">
+          <div class="demo" id="tools" data-reveal>
             <div class="demo-copy">
               <h3>From spreadsheet to quote.</h3>
-              <p>Turn the rows you already keep into a PDF you can send.</p>
+              <p>Turn the rows you already keep into a PDF you can send, totals included.</p>
+              <ul class="demo-points">
+                <li>Reads the spreadsheet you already keep</li>
+                <li>Ends as a shareable PDF</li>
+              </ul>
               <a class="inline-link" href="sample-quote.pdf" download>Download sample PDF</a>
             </div>
             <div class="documents">
@@ -207,43 +260,263 @@
             </p>
           </div>
           <ol class="process-list">
-            <li>
+            <li data-reveal>
               <h3>Show us how you work</h3>
-              <p>We look at what you use and where time goes.</p>
+              <p>
+                We look at what you use and where time goes. Then we pick the one thing worth fixing
+                first.
+              </p>
             </li>
-            <li>
+            <li data-reveal>
               <h3>Make the first version</h3>
-              <p>We agree on what you need to try first.</p>
+              <p>
+                We agree on what you need to try first. You get something real to click, not a slide
+                deck.
+              </p>
             </li>
-            <li>
+            <li data-reveal>
               <h3>Try it and refine it</h3>
-              <p>We improve it based on how you use it.</p>
+              <p>
+                We improve it based on how you use it. Small rounds, in plain language, until it
+                fits. Delivery includes server and domain setup; source code is not handed over.
+              </p>
             </li>
           </ol>
         </div>
       </section>
 
+      <section class="questions wrap" id="faq" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">Before you ask.</h2>
+          <p class="section-intro">The short answers, before you write.</p>
+        </div>
+        <div class="question-list">
+          <details data-reveal>
+            <summary>How do we start?</summary>
+            <div class="faq-body">
+              <div>
+                <p>
+                  Tell us what you would like to make using the chat button at the bottom right of
+                  this page. Leave your email first — that is where our reply goes.
+                </p>
+              </div>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>What should I prepare?</summary>
+            <div class="faq-body">
+              <div>
+                <p>
+                  Whatever you already have: a website link, a spreadsheet, a sketch, or a few notes
+                  about where time goes in your day.
+                </p>
+              </div>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>What happens next?</summary>
+            <div class="faq-body">
+              <div>
+                <p>
+                  We look at what you sent, agree on a first version you can try, and refine it in
+                  small rounds until it fits how you work.
+                </p>
+              </div>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>I only have an idea. Is that enough?</summary>
+            <div class="faq-body">
+              <div>
+                <p>
+                  Yes — a spreadsheet, a sketch, or a simple idea is enough to start. We will look
+                  at what you have and agree on a first version together.
+                </p>
+              </div>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>What kinds of things can I ask about?</summary>
+            <div class="faq-body">
+              <div>
+                <p>
+                  Websites, apps, and work tools for everyday tasks — the three examples above. If
+                  yours is close to one of those, send it through the chat and we will tell you
+                  whether it fits.
+                </p>
+              </div>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>Do I need my own server or domain?</summary>
+            <div class="faq-body">
+              <div>
+                <p>
+                  No — delivery includes server and domain setup, so the finished site arrives
+                  running.
+                </p>
+              </div>
+            </div>
+          </details>
+          <details data-reveal>
+            <summary>What do I receive at the end?</summary>
+            <div class="faq-body">
+              <div>
+                <p>
+                  The finished website or tool, set up and running. Source code is not handed over.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <section class="close" id="contact" aria-labelledby="contact-title">
         <div class="wrap close-inner">
-          <div>
+          <div data-reveal>
             <h2 id="contact-title">Tell us what you have in mind.</h2>
-            <p>Send us what you’re working with today.</p>
-            <a class="action" href="/contact/">Get in touch</a>
+            <p>
+              Send us what you’re working with today — a link, a file, or a few sentences is enough.
+            </p>
+            <button type="button" class="action" data-chat-open>Chat with us</button>
+            <p class="close-alt">
+              Prefer email?
+              <a href="mailto:lianalabs.admin@gmail.com">lianalabs.admin@gmail.com</a>
+            </p>
+            <button type="button" class="copy-email" data-copy-email>Copy email</button>
           </div>
-          <img src="liana-botanical.webp" alt="" width="960" height="820" loading="lazy" />
+          <!-- asset slot: closing image — swap the image file to replace -->
+          <img
+            data-reveal
+            src="liana-botanical.webp"
+            alt=""
+            width="960"
+            height="820"
+            loading="lazy"
+          />
         </div>
       </section>
     </main>
     <footer class="footer">
-      <div class="wrap footer-inner">
-        <a class="brand" href="#top" aria-label="Liana Labs home"
-          ><img src="liana-labs-logo.png" alt="" width="896" height="169"
-        /></a>
-        <div class="footer-links">
-          <a href="mailto:lianalabs.admin@gmail.com">lianalabs.admin@gmail.com</a>
-          <a href="#top">Back to top</a>
+      <div class="wrap footer-layout">
+        <div class="footer-info">
+          <p class="footer-legal-name" data-business="legalName">Liana Labs</p>
+          <p>Representative : <span data-business="representative">TBD</span></p>
+          <p>
+            Support :
+            <a href="mailto:lianalabs.admin@gmail.com" data-business="email"
+              >lianalabs.admin@gmail.com</a
+            >
+          </p>
+          <p>Address : <span data-business="address">TBD</span></p>
+          <p>
+            Business registration no. :
+            <span data-business="registrationNumber">TBD</span>
+          </p>
         </div>
       </div>
     </footer>
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 19V5M5 12l7-7 7 7"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="chat-fab"
+      id="chatFab"
+      aria-expanded="false"
+      aria-controls="chatPanel"
+      aria-label="Open chat"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="chat-badge" id="chatBadge" hidden>0</span>
+    </button>
+    <section class="chat-panel" id="chatPanel" hidden aria-labelledby="chatTitle">
+      <h2 class="sr-only" id="chatTitle">Chat with Liana Labs</h2>
+      <header class="chat-header">
+        <img src="liana-wordmark-ivory.png" alt="" width="896" height="169" />
+        <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M18 6 6 18M6 6l12 12"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </header>
+      <div class="chat-meta" id="chatMeta" hidden>
+        <span id="chatEmailLabel"></span>
+        <button type="button" id="chatChangeEmail">Change email</button>
+      </div>
+      <div class="chat-body">
+        <form class="chat-email" id="chatEmailForm" novalidate>
+          <p class="chat-greeting">
+            Hi — what would you like to make? First, where should we reply?
+          </p>
+          <label for="chatEmail">Email address</label>
+          <input id="chatEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+          <p class="chat-error" id="chatEmailError" role="alert" hidden></p>
+          <button type="submit" class="action chat-start">Start chat</button>
+        </form>
+        <div class="chat-main" id="chatMain" hidden>
+          <div
+            class="chat-messages"
+            id="chatMessages"
+            tabindex="0"
+            aria-live="polite"
+            aria-label="Conversation"
+          ></div>
+          <form class="chat-input-row" id="chatSendForm">
+            <label class="sr-only" for="chatText">Message</label>
+            <input id="chatText" type="text" placeholder="Write a message…" autocomplete="off" />
+            <button type="submit" class="chat-send" aria-label="Send message">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </form>
+          <p class="chat-helper" id="chatHelper"></p>
+        </div>
+      </div>
+    </section>
+    <script src="business-info.js"></script>
+    <script>
+      (() => {
+        const info = window.LIANA_BUSINESS_INFO;
+        if (!info) return;
+        for (const el of document.querySelectorAll('[data-business]')) {
+          const field = el.getAttribute('data-business');
+          const value = field ? info[field] : undefined;
+          if (typeof value !== 'string') continue;
+          el.textContent = value;
+          if (field === 'email' && el instanceof HTMLAnchorElement) {
+            el.href = 'mailto:' + value;
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

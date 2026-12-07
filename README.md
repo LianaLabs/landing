@@ -12,7 +12,10 @@ contact/index.html    문의 페이지
 studio.css            전체 스타일
 studio.js             메인 페이지 인터랙션 (지도 캔버스, 영상, 견적 미리보기)
 contact/contact.js    문의 폼 (메일 초안 방식, 서버 없음)
+chat.js               채팅 위젯 (이메일 수집 후 대화, Supabase 연동 준비)
+business-info.ts      사업자 정보 변수 (푸터 표시)
 scripts/build.mjs     dist/ 복사 + 깨진 참조 검사
+scripts/dev.mjs       로컬 개발 서버 (npm run dev)
 .openai/hosting.json  정적 호스팅 설정 (배포 디렉터리: dist)
 ```
 
