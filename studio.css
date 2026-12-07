@@ -619,7 +619,7 @@ td:last-child {
   color: #e1e9dd;
 }
 .footer {
-  padding-block: 17px;
+  padding-block: 24px;
 }
 .footer-inner {
   display: flex;
@@ -629,6 +629,17 @@ td:last-child {
   gap: 6px 22px;
 }
 .footer-inner > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+}
+.footer-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -698,9 +709,6 @@ td:last-child {
   .app-stage {
     min-height: 410px;
     padding: 15px;
-  }
-  .footer-inner {
-    justify-content: flex-start;
   }
 }
 @media (max-width: 430px) {
