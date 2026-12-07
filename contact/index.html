@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Contact Liana Labs about a website, an app, or a tool for your daily work."
+    />
+    <title>Get in touch · Liana Labs</title>
+    <link rel="icon" href="../liana-symbol.png" />
+    <link rel="stylesheet" href="../studio.css" />
+    <script src="contact.js" defer></script>
+  </head>
+  <body class="inquiry-page">
+    <a class="skip" href="#inquiry">Skip to content</a>
+    <header class="inquiry-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Liana Labs home"
+          ><img src="../liana-labs-logo.png" alt=""
+        /></a>
+        <a href="/">Back to home</a>
+      </div>
+    </header>
+    <main id="inquiry" class="wrap inquiry-layout">
+      <div class="inquiry-intro">
+        <h1>Get in touch</h1>
+        <p>Tell us what you’d like to make or where you’d like to spend less time.</p>
+        <p>If you already have a website or a document, add its link or attach it to your email.</p>
+        <a href="mailto:lianalabs.admin@gmail.com">lianalabs.admin@gmail.com</a>
+      </div>
+      <form
+        class="inquiry-form"
+        action="mailto:lianalabs.admin@gmail.com"
+        method="post"
+        enctype="text/plain"
+      >
+        <div class="inquiry-field">
+          <label for="topic">Project topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option>Website</option>
+            <option>Mobile app</option>
+            <option>Work tool or automation</option>
+            <option>I’m still deciding</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="inquiry-pair">
+          <div class="inquiry-field">
+            <label for="sender">Your name or team</label>
+            <input id="sender" name="sender" autocomplete="name" maxlength="80" required />
+          </div>
+          <div class="inquiry-field">
+            <label for="reply">Reply email</label>
+            <input
+              id="reply"
+              name="reply"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+        </div>
+        <div class="inquiry-field">
+          <label for="schedule">Target timing <span>(optional)</span></label>
+          <input
+            id="schedule"
+            name="schedule"
+            placeholder="For example, ready to try in March"
+            maxlength="100"
+          />
+        </div>
+        <div class="inquiry-field">
+          <label for="message">What would you like to make?</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            required
+            maxlength="1200"
+            placeholder="For example, we handle bookings by text and want customers to see available times and book online."
+          ></textarea>
+        </div>
+        <p class="inquiry-helper" id="send-help">
+          This opens an email draft for you to review and send.
+        </p>
+        <div class="inquiry-actions">
+          <button type="submit" aria-describedby="send-help">Open email draft</button>
+          <button type="button" class="inquiry-copy" hidden>Copy message</button>
+        </div>
+        <p class="inquiry-status" role="status"></p>
+      </form>
+    </main>
+  </body>
+</html>

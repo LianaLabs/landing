@@ -1,0 +1,33 @@
+{
+  "name": "liana-labs-landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Liana Labs landing page (static HTML/CSS/JS)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "dev": "python3 -m http.server 4173",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "node scripts/build.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build"
+  },
+  "lint-staged": {
+    "*.{html,css,js,mjs,md,yml,yaml}": "prettier --write",
+    "*.{js,mjs}": "eslint --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
+  }
+}

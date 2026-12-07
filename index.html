@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-type="service">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Websites, apps, and tools for the things you do every day." />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Liana Labs" />
+    <meta
+      property="og:description"
+      content="Websites, apps, and tools for the things you do every day."
+    />
+    <meta
+      property="og:image"
+      content="https://lianna-labs-studio.sungwon2023353.chatgpt.site/kiln-film-poster.webp"
+    />
+    <link rel="canonical" href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/" />
+    <title>Liana Labs</title>
+    <link rel="icon" href="liana-symbol.png" />
+    <link rel="stylesheet" href="studio.css" />
+    <script src="studio.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Liana Labs home"
+          ><img src="liana-labs-logo.png" alt="" width="896" height="169"
+        /></a>
+        <div class="nav-sections"><a href="#work">Work</a><a href="#process">Process</a></div>
+        <a class="action nav-contact" href="/contact/">Get in touch</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="intro" data-enter>
+        <div class="wrap hero-title">
+          <h1 id="intro">
+            Let’s make something<br />
+            you can use.
+          </h1>
+          <p>Websites, apps, and tools for the things you do every day.</p>
+          <div class="hero-actions">
+            <a class="action" href="#work">See the work</a>
+            <a class="action action-outline" href="/contact/">Get in touch</a>
+          </div>
+        </div>
+        <nav class="work-jump wrap" aria-label="Examples">
+          <a href="#web">Websites</a>
+          <a href="#app">Apps</a>
+          <a href="#tools">Work tools</a>
+        </nav>
+        <div class="wrap hero-preview" id="web">
+          <section class="preview-frame" aria-labelledby="film-title">
+            <div class="preview-header">
+              <img src="liana-labs-logo.png" alt="Liana Labs" width="896" height="169" />
+              <span>Website demo</span>
+            </div>
+            <div class="preview-content">
+              <div class="preview-copy">
+                <h2 id="film-title">
+                  Pixel art<br />
+                  in motion.
+                </h2>
+                <p>A 3D scene of a pottery workshop, rendered in pixels for the web.</p>
+              </div>
+              <div class="kiln-film">
+                <video
+                  width="256"
+                  height="176"
+                  poster="kiln-film-poster.webp"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                  aria-label="Sunlight moves across a pottery workshop as the camera passes"
+                >
+                  <source src="kiln-film.mp4" type="video/mp4" />
+                </video>
+                <button type="button" class="film-toggle" hidden>Play video</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="work wrap" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">See what we can make.</h2>
+        <p class="section-intro">Try a walk log or turn a spreadsheet into a quote.</p>
+        <div class="work-stage">
+          <div class="demo" id="app">
+            <div class="demo-copy">
+              <h3>A walk worth keeping.</h3>
+              <p>Save a route and pin photos along the way.</p>
+            </div>
+            <div class="app-stage">
+              <img
+                class="app-landscape"
+                src="walk-photo.webp"
+                alt=""
+                width="480"
+                height="220"
+                loading="lazy"
+              />
+              <div class="phone">
+                <div class="phone-status" aria-hidden="true">
+                  <span>9:41</span><span>●●● ▰</span>
+                </div>
+                <div class="phone-body">
+                  <p class="app-brand">Afternoon walk</p>
+                  <h4>Along the river</h4>
+                  <p class="walk-meta">3.2 km · 45 min</p>
+                  <div class="map">
+                    <canvas
+                      width="520"
+                      height="440"
+                      role="img"
+                      aria-label="Walking route along the Han River"
+                    ></canvas
+                    ><span>Han River</span
+                    ><button
+                      class="map-pin"
+                      type="button"
+                      aria-label="Hide riverside photo"
+                      aria-controls="walk-photo"
+                      aria-expanded="true"
+                    ></button>
+                  </div>
+                  <details class="walk-photo" id="walk-photo" open>
+                    <summary>Riverside photo</summary>
+                    <img
+                      src="walk-photo.webp"
+                      alt="Reeds by the river in late afternoon"
+                      width="480"
+                      height="220"
+                      loading="lazy"
+                    />
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo" id="tools">
+            <div class="demo-copy">
+              <h3>From spreadsheet to quote.</h3>
+              <p>Turn the rows you already keep into a PDF you can send.</p>
+              <a class="inline-link" href="sample-quote.pdf" download>Download sample PDF</a>
+            </div>
+            <div class="documents">
+              <div class="document-input">
+                <h4>Spreadsheet</h4>
+                <div class="spreadsheet">
+                  <strong>quote.xlsx</strong>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Item</th>
+                        <th scope="col">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Exhibition poster</td>
+                        <td>120,000</td>
+                      </tr>
+                      <tr>
+                        <td>Artwork cards</td>
+                        <td>80,000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <button
+                  class="action quote-toggle"
+                  type="button"
+                  aria-controls="quote-result"
+                  aria-expanded="true"
+                  hidden
+                >
+                  Build quote
+                </button>
+              </div>
+              <div class="document-output">
+                <h4>PDF quote</h4>
+                <div class="quote" id="quote-result" role="region" aria-label="Quote preview">
+                  <div class="quote-header"><b>Quote</b><span>LIANA LABS</span></div>
+                  <div class="quote-line"><span>Exhibition poster</span><span>₩120,000</span></div>
+                  <div class="quote-line"><span>Artwork cards</span><span>₩80,000</span></div>
+                  <div class="quote-total"><span>Total</span><b>₩200,000</b></div>
+                </div>
+                <p class="quote-empty" hidden>The line items from your spreadsheet appear here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="wrap process-body">
+          <div>
+            <h2 id="process-title">Start with what you have.</h2>
+            <p class="section-intro">
+              A spreadsheet, a sketch, or a simple idea is enough to get started.
+            </p>
+          </div>
+          <ol class="process-list">
+            <li>
+              <h3>Show us how you work</h3>
+              <p>We look at what you use and where time goes.</p>
+            </li>
+            <li>
+              <h3>Make the first version</h3>
+              <p>We agree on what you need to try first.</p>
+            </li>
+            <li>
+              <h3>Try it and refine it</h3>
+              <p>We improve it based on how you use it.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="close" id="contact" aria-labelledby="contact-title">
+        <div class="wrap close-inner">
+          <div>
+            <h2 id="contact-title">Tell us what you have in mind.</h2>
+            <p>Send us what you’re working with today.</p>
+            <a class="action" href="/contact/">Get in touch</a>
+          </div>
+          <img src="liana-botanical.webp" alt="" width="960" height="820" loading="lazy" />
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top" aria-label="Liana Labs home"
+          ><img src="liana-labs-logo.png" alt="" width="896" height="169"
+        /></a>
+        <a href="mailto:lianalabs.admin@gmail.com">lianalabs.admin@gmail.com</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>
