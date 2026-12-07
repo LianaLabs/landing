@@ -1,4 +1,5 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
 const map = /** @type {HTMLCanvasElement} */ (document.querySelector('.map canvas'));
 const ctx = map.getContext('2d');
 /** @type {[number, number][]} */
@@ -155,3 +156,113 @@ film.addEventListener('pause', () => {
   filmToggle.textContent = 'Play video';
 });
 reduce.addEventListener('change', syncFilm);
+
+// Work-jump scrollspy: highlight the demo section currently in view.
+const jumpLinks = document.querySelectorAll('.work-jump a');
+/** @type {{ link: Element, target: HTMLElement }[]} */
+const jumpSections = [];
+for (const link of jumpLinks) {
+  const href = link.getAttribute('href') ?? '';
+  const id = href.startsWith('#') ? href.slice(1) : '';
+  const target = id ? document.getElementById(id) : null;
+  if (target) jumpSections.push({ link, target });
+}
+if (jumpSections.length > 0 && 'IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const { link, target } of jumpSections) {
+          link.classList.toggle('is-active', target === entry.target);
+        }
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  for (const { target } of jumpSections) spy.observe(target);
+}
+
+// Reveal-on-scroll for marked blocks (skipped under reduced motion via .motion).
+const revealItems = document.querySelectorAll('[data-reveal]');
+if (!reduce.matches && 'IntersectionObserver' in window) {
+  const revealer = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inview');
+          revealer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12 },
+  );
+  for (const item of revealItems) revealer.observe(item);
+}
+
+// FAQ accordion: keep at most one answer open.
+const faqItems = document.querySelectorAll('.question-list details');
+for (const item of faqItems) {
+  item.addEventListener('toggle', () => {
+    const details = /** @type {HTMLDetailsElement} */ (item);
+    if (!details.open) return;
+    for (const other of faqItems) {
+      if (other === item) continue;
+      const otherDetails = /** @type {HTMLDetailsElement} */ (other);
+      otherDetails.open = false;
+    }
+  });
+}
+
+// Video seek bar: reflect playback progress and allow scrubbing.
+const filmProgress = /** @type {HTMLInputElement} */ (document.getElementById('filmProgress'));
+/** @param {number} value */
+function paintProgress(value) {
+  filmProgress.style.background = `linear-gradient(to right, #3e594a ${value}%, #d8ccb6 ${value}%)`;
+}
+film.addEventListener('timeupdate', () => {
+  if (!film.duration || document.activeElement === filmProgress) return;
+  const value = (film.currentTime / film.duration) * 100;
+  filmProgress.value = String(value);
+  paintProgress(value);
+});
+filmProgress.addEventListener('input', () => {
+  const value = Number(filmProgress.value);
+  if (film.duration) film.currentTime = (value / 100) * film.duration;
+  paintProgress(value);
+});
+paintProgress(0);
+
+// Copy the contact email to the clipboard.
+const copyEmailButton = /** @type {HTMLButtonElement | null} */ (
+  document.querySelector('[data-copy-email]')
+);
+if (copyEmailButton) {
+  copyEmailButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard?.writeText('lianalabs.admin@gmail.com');
+      copyEmailButton.textContent = 'Copied';
+      setTimeout(() => {
+        copyEmailButton.textContent = 'Copy email';
+      }, 1600);
+    } catch {
+      copyEmailButton.textContent = 'lianalabs.admin@gmail.com';
+    }
+  });
+}
+
+// Back-to-top button stacked above the chat button; appears past halfway.
+const toTopButton = /** @type {HTMLButtonElement} */ (document.getElementById('toTop'));
+/** @returns {boolean} */
+function pastHalfway() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  return scrollable > 0 && window.scrollY > scrollable / 2;
+}
+function syncToTop() {
+  toTopButton.classList.toggle('is-visible', pastHalfway());
+}
+addEventListener('scroll', syncToTop, { passive: true });
+addEventListener('resize', syncToTop);
+toTopButton.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+});
+syncToTop();
