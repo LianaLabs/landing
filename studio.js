@@ -266,3 +266,40 @@ toTopButton.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
 });
 syncToTop();
+
+// Quote demo: editing spreadsheet amounts recalculates the PDF preview.
+const amountInputs = document.querySelectorAll('[data-amount]');
+const quoteAmounts = document.querySelectorAll('[data-quote-amount]');
+const quoteTotal = /** @type {HTMLElement | null} */ (document.querySelector('[data-quote-total]'));
+function syncQuote() {
+  let total = 0;
+  amountInputs.forEach((input, index) => {
+    const value = Math.max(0, Number(/** @type {HTMLInputElement} */ (input).value) || 0);
+    total += value;
+    const target = quoteAmounts[index];
+    if (target) target.textContent = '₩' + Math.round(value).toLocaleString('en-US');
+  });
+  if (quoteTotal) quoteTotal.textContent = '₩' + Math.round(total).toLocaleString('en-US');
+}
+for (const input of amountInputs) {
+  input.addEventListener('input', syncQuote);
+}
+syncQuote();
+
+// Route replay: redraw the walk map from the start.
+const replayButton = /** @type {HTMLButtonElement} */ (document.getElementById('routeReplay'));
+let replayTimer = 0;
+replayButton.addEventListener('click', () => {
+  clearInterval(replayTimer);
+  previous = -1;
+  if (reduce.matches) {
+    drawWalk(1);
+    return;
+  }
+  const startedAt = performance.now();
+  replayTimer = setInterval(() => {
+    const progress = Math.min(1, (performance.now() - startedAt) / 1600);
+    drawWalk(progress);
+    if (progress >= 1) clearInterval(replayTimer);
+  }, 30);
+});

@@ -7,8 +7,9 @@
  * and agent replies are polled back into this panel. Until then the widget
  * is fully usable locally and says so instead of pretending to deliver.
  */
-const SUPABASE_URL = '';
-const SUPABASE_ANON_KEY = '';
+const SUPABASE_URL = 'https://pdoqzwpmvpbvstesuinq.supabase.co';
+const SUPABASE_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkb3F6d3BtdnBidnN0ZXN1aW5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODEzMTAsImV4cCI6MjExMjI1NzMxMH0.NDyHI-QSbOJfupy43i4p1qGvg7cWLB_PsViZ_BtPzAg';
 const STORAGE_KEY = 'liana.chat.v1';
 const POLL_MS = 30000;
 
@@ -155,6 +156,7 @@ function setOpen(open) {
   fab.setAttribute('aria-expanded', String(open));
   fab.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
   if (open) {
+    dismissTeaser();
     state.lastReadTs = Date.now();
     saveState();
     syncView();
@@ -323,3 +325,36 @@ if (isConfigured()) {
     void pollReplies();
   }, POLL_MS);
 }
+
+// Chat teaser: a one-time nudge above the chat button.
+const teaser = /** @type {HTMLElement} */ (document.getElementById('chatTeaser'));
+const teaserClose = /** @type {HTMLButtonElement} */ (document.getElementById('chatTeaserClose'));
+let teaserTimer = 0;
+/** @param {boolean} show */
+function setTeaserVisible(show) {
+  teaser.hidden = !show;
+}
+function dismissTeaser() {
+  clearTimeout(teaserTimer);
+  setTeaserVisible(false);
+  try {
+    sessionStorage.setItem('liana.teaser.dismissed', '1');
+  } catch {
+    // Session storage may be unavailable; the teaser simply hides now.
+  }
+}
+try {
+  if (!sessionStorage.getItem('liana.teaser.dismissed')) {
+    teaserTimer = setTimeout(() => setTeaserVisible(!isOpen), 1200);
+  }
+} catch {
+  teaserTimer = setTimeout(() => setTeaserVisible(!isOpen), 1200);
+}
+teaserClose.addEventListener('click', dismissTeaser);
+addEventListener(
+  'scroll',
+  () => {
+    if (window.scrollY > 400) dismissTeaser();
+  },
+  { passive: true },
+);

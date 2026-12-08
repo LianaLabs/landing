@@ -1,0 +1,34 @@
+name: Deploy chat-inbox
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/functions/chat-inbox/**'
+      - '.github/workflows/deploy-chat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - name: Skip when secret is missing
+        if: ${{ env.SUPABASE_ACCESS_TOKEN == '' }}
+        run: echo "::warning::SUPABASE_ACCESS_TOKEN secret is not set; skipping chat-inbox deploy."
+
+      - name: Checkout
+        if: ${{ env.SUPABASE_ACCESS_TOKEN != '' }}
+        uses: actions/checkout@v7
+
+      - name: Set up Supabase CLI
+        if: ${{ env.SUPABASE_ACCESS_TOKEN != '' }}
+        uses: supabase/setup-cli@v1
+
+      - name: Deploy chat-inbox Edge Function
+        if: ${{ env.SUPABASE_ACCESS_TOKEN != '' }}
+        run: supabase functions deploy chat-inbox --project-ref pdoqzwpmvpbvstesuinq
