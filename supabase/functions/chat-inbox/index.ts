@@ -40,7 +40,7 @@ async function notifyByEmail(email: string, text: string) {
   const apiKey = Deno.env.get('RESEND_API_KEY');
   if (!apiKey) return;
   try {
-    await fetch('https://api.resend.com/emails', {
+    const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -53,6 +53,10 @@ async function notifyByEmail(email: string, text: string) {
         text: `New chat message from ${email}:\n\n${text}\n\nReply from the Supabase dashboard (insert a messages row with role 'agent'), or wait for email reply ingestion.`,
       }),
     });
+    if (!response.ok) {
+      const detail = (await response.text().catch(() => '')).slice(0, 300);
+      console.error('chat-inbox: resend failed', response.status, detail);
+    }
   } catch (error) {
     console.error('chat-inbox: email notification failed', error);
   }

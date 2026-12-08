@@ -16,8 +16,9 @@
 - [x] Supabase 계정·프로젝트 생성 (lianalabs org, 프로젝트 `pdoqzwpmvpbvstesuinq`, 리전 ap-south-1 Mumbai)
 - [x] 스키마 적용 (`conversations`, `messages`, RLS on, anon 직접 접근 정책 없음) — SQL Editor에서 실행·확인 완료
 - [x] `chat.js`의 `SUPABASE_URL` / `SUPABASE_ANON_KEY` 입력
-- [ ] Edge Function 배포 — CI 배포 워크플로(`.github/workflows/deploy-chat.yml`) 준비 완료. GitHub Secrets에 `SUPABASE_ACCESS_TOKEN` 설정 후 main 푸시 시 자동 배포
-- [ ] (2차) Resend 연동: `RESEND_API_KEY`, `RESEND_FROM`, `CHAT_INBOX_TO` 시크릿 설정, 인바운드 답장 웹훅
+- [x] Edge Function 배포 — 대시보드에서 배포 완료. 이후 main 푸시는 CI 워크플로(`.github/workflows/deploy-chat.yml`)가 자동 배포
+- [x] 메일 알림 (Resend): API 키 발급·Supabase 시크릿 등록 완료, 테스트 발송이 사업자 메일함에 도착하는 것까지 확인
+- [ ] (2차) 인바운드 답장 웹훅: 사업자 메일 답장을 위젯 메시지로 수집
 
 ## 클라이언트 계약 (chat.js)
 
