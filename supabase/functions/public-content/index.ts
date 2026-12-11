@@ -2,7 +2,7 @@
 // All database access uses the service role; anonymous clients never access tables directly.
 
 const allowedOrigins = new Set([
-  'https://lianna-labs-studio.sungwon2023353.chatgpt.site',
+  'https://lianalabs.org',
   'http://localhost:4173',
   'http://localhost:4174',
   'http://127.0.0.1:4173',
