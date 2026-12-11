@@ -92,7 +92,7 @@
 
 - 작업 전부터 여러 tracked 파일이 수정되어 있고 `blog/`, `tools/`, SEO 스크립트 등 소스가 미추적 상태였다. 이들은 기존 작업으로 취급하며 임의로 되돌리거나 정리·스테이징하지 않는다.
 - `dist/`, `node_modules/`, `.taste-skill/`는 생성물/로컬 검증 상태라 커밋 대상이 아니다.
-- 사용자가 요청해 `feat/tools-hub-foundation`에서 로컬 CI 통과 후 커밋·PR을 진행한다. Production 배포와 Supabase 원격 변경은 별도 승인 없이 하지 않는다.
+- 사용자 요청에 따라 `feat/tools-hub-foundation`에서 커밋 `08fba19`와 PR #6을 생성했다. Production 배포와 Supabase 원격 변경은 별도 승인 없이 하지 않는다.
 
 ## 최신 검증 메모
 
@@ -108,7 +108,9 @@
 - 최초 CLI audit는 `Invalid access token`이었으나 Production Dashboard를 통해 기본 migration/function을 적용했다. 새 일괄 조회수 migration과 함수 업데이트는 아직 원격 배포하지 않았다.
 - `legal/policies/{ko,en,zh}.json`은 실제 코드에서 확인한 필드, Supabase Mumbai, Resend 미국 메일 알림에 맞춘 정책 초안이다. 법률 적합성 보장은 아니며, 공개 배포 전 국외 이전 근거/제공자 계약/실제 보유·삭제 절차를 운영자와 법률 전문가가 확인해야 한다.
 - CI 재현 중 Prettier가 원본 바이트를 보존해야 하는 vendored `tools/assets/moments/lib.js`를 포맷 대상으로 보고, ESLint가 로컬 `.taste-skill/` Chrome 프로필·벤더 번들을 앱 코드로 검사하는 문제가 확인되었다. 해당 경로만 명시적으로 제외했으며 앱 소스에는 기존 전체 규칙을 유지한다.
+- 최종 `npm run check`, Supabase 함수 `deno check`, `git diff --check`, GitHub CI `check`는 통과했다. Cloudflare Workers 미리보기는 빌드 후 `npx wrangler preview`에서 Wrangler 설정의 `previews` 블록 누락으로 실패했다. 미리보기 배포 설정 변경과 재시도는 하지 않았다.
 - 게시판 최신 렌더는 `.taste-skill/request-board-final-{1440,390}.png`, 정지된 무테두리 새로고침 아이콘은 `.taste-skill/tools-refresh-static-{1440,390}.png`에 저장했다. 로컬 게시판 API가 `ERR_FAILED`여서 캡처에는 정상 unavailable 상태가 보였고, 게시/답글을 보내지 않았다.
+- PR #6에는 데스크톱·모바일 캡처를 첨부하지 못했다. 캡처는 로컬 `.taste-skill/`에 보관되어 있고 GitHub 브라우저 세션은 로그아웃 상태였다.
 
 ### 8. AI·스타트업 블로그 7편 게시 반영 (2026-12-11)
 
@@ -120,4 +122,4 @@
 - [x] 브라우저 클릭 포커스 테두리는 감추고 키보드 `:focus-visible` 표시를 유지
 - [x] `npm run build`, `npm run verify:tools`, 변경 파일 Prettier/ESLint, `npm run typecheck`, `git diff --check` 통과
 - [x] 블로그 목록 1440px·390px 렌더 확인
-- `blog/editorial-state.json`은 변경하지 않음. 사용자가 승인한 브랜치 커밋·PR만 진행하고 실제 사이트/Supabase Production 배포는 하지 않음
+- `blog/editorial-state.json`은 변경하지 않음. 커밋·PR은 완료했으며 실제 사이트/Supabase Production 배포는 하지 않음
