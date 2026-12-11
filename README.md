@@ -25,6 +25,7 @@ business-info.ts      사업자 정보 변수 (푸터 표시)
 scripts/build.mjs     dist/ 복사 + 깨진 참조 검사
 scripts/dev.mjs       로컬 개발 서버 (npm run dev)
 .openai/hosting.json  정적 호스팅 설정 (배포 디렉터리: dist)
+wrangler.jsonc        Cloudflare 정적 자산 및 PR 미리보기 설정
 ```
 
 도구 허브는 JSON 포매터, 단어 수 세기, 토큰 수 추정, 텍스트 변환·비교, QR 코드 생성, JSON·CSV·YAML 변환, Markdown 미리보기, 격리형 JavaScript 실행기, URL/Base64 변환, UUID·타임스탬프, 정규식 테스트, 문서 텍스트 추출을 제공한다. 도구는 입력을 Liana Labs 서버로 전송하지 않는다. 문서 추출은 DOCX·PPTX·XLSX·ODT·HWPX를 지원하며, 바이너리 HWP는 한컴오피스에서 HWPX 또는 DOCX로 저장한 뒤 처리한다. 토큰 카운터는 모델별 토크나이저가 아닌 추정치다.
@@ -34,6 +35,7 @@ scripts/dev.mjs       로컬 개발 서버 (npm run dev)
 `/tools/requests/`는 답글과 작성일이 있는 중앙 공개 도구 요청 게시판이다. Supabase migration 적용과 `public-content` 함수 배포 절차는 [문서](docs/public-content-supabase.md)를 따른다. 주간 블로그 계획은 `npm run blog:plan`으로 확인한다. 기본 발행 배치는 주 3편이며, 마지막 생성 이후 경과 일수에 따라 필요한 편수와 날짜를 분산해 제안한다. 실제 운영 도메인이 확정되면 `SITE_ORIGIN`으로 배포 canonical, sitemap, RSS 주소를 덮어쓴다.
 
 정적 에셋(이미지/영상/샘플 PDF)은 레포 루트에 있다. 빌드는 사이트 파일과 `tools/`를 `dist/`로 복사한다.
+Cloudflare Wrangler는 `dist/`를 정적 자산으로 제공하며, `previews` 설정으로 PR 미리보기를 지원한다.
 
 ## 시작하기
 
