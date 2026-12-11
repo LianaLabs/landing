@@ -5,9 +5,13 @@
 ## 프로젝트 개요
 
 - Liana Labs 랜딩 페이지. 프레임워크 없는 정적 HTML/CSS/JS 사이트.
-- 페이지: `index.html`(메인), `contact/index.html`(문의). 스타일: `studio.css` 한 파일. 스크립트: `studio.js`, `contact/contact.js`.
-- 문의 폼은 서버 없이 `mailto:` 초안을 여는 방식이다. 백엔드를 임의로 추가하지 않는다.
-- 정적 에셋(웹 이미지/영상/샘플 PDF)은 레포 루트에 둔다.
+- 페이지: `index.html`(메인), `contact/index.html`(문의), `tools/`(브라우저 도구 카탈로그와 도구별 페이지), `blog/`(기술 글과 아티클). 스타일: 메인·문의는 `studio.css`, 도구는 `tools/shared/tools.css`, 블로그는 `blog.css`. 스크립트: `studio.js`, `contact/contact.js`, `tools/shared/`, `tools/features/`.
+- 문의 폼은 서버 없이 `mailto:` 초안을 여는 방식이다. 백엔드를 임의로 추가하지 않는다. 중앙 도구 요청 게시판과 블로그 조회수는 별도 승인된 Supabase `public-content` 함수를 사용한다.
+- 문의 페이지는 공통 헤더·푸터를 유지하면서 안내와 폼을 나란히 둔 전용 레이아웃을 사용하고, 좁은 화면에서는 한 열로 쌓는다.
+- 정적 에셋(웹 이미지/영상/샘플 PDF)은 레포 루트에 둔다. 도구별 정적 페이지·스크립트·카탈로그 데이터는 `tools/`에 둔다. 요청 게시판은 `/tools/requests/`에 있다.
+- 여러 요청이 이어지는 작업은 [`docs/work-plan.md`](docs/work-plan.md)에 요구사항, 상태, 검증, 다음 작업을 기록하고 주요 단위가 끝날 때 갱신한다.
+- 블로그 글은 영어로 작성하고 출처가 있는 기술·제품 분석을 수동 검수 후 게시한다. 주 3편을 기본 배치로 하며 마지막 생성일과 경과 기간에 따라 `npm run blog:plan`이 필요한 초안 수와 분산 날짜를 제안한다. 자동 게시하지 않는다.
+- `npm run build`는 공개 페이지의 SEO/GEO 메타와 JSON-LD를 보완하고 `dist/sitemap.xml`, `dist/robots.txt`, `dist/feed.xml`을 생성한다. 운영 도메인이 확정되면 `SITE_ORIGIN`을 설정한다. 주소·지역은 확인된 사업자 정보만 사용하고 좌표를 임의로 추가하지 않는다.
 - 빌드 산출물은 `dist/` — 자동 생성 파일이므로 직접 편집하거나 커밋하지 않는다. 빌드 로직은 `scripts/build.mjs`.
 
 ## 검증 명령어 (PR 전 필수, 로컬에서 먼저 통과)
@@ -21,19 +25,29 @@ npm run format:check
 npm run lint
 npm run typecheck
 npm run build
+npm run verify:tools
 ```
 
 - 하나라도 실패하면 원인을 고친 뒤 처음부터 다시 실행한다.
 - pre-commit(Husky + lint-staged)이 커밋 시 변경 파일의 format/lint와 typecheck를 검사한다. 훅 검사를 우회(`--no-verify`)하지 않는다.
-- CI(`.github/workflows/ci.yml`)는 PR 생성 시 `format:check`, `lint`, `typecheck`, `build`를 실행한다. 전부 녹색이어야 머지 가능하다.
+- CI(`.github/workflows/ci.yml`)는 PR 생성 시 `format:check`, `lint`, `typecheck`, `build`, `verify:tools`를 실행한다. 전부 녹색이어야 머지 가능하다.
 
 ## 코드 규칙
 
-- 포맷/린트 기준은 설정 파일이 정한다 — 임의로 규칙을 끄거나 파일을 ignore 목록에 넣지 않는다: `.prettierrc.json`, `eslint.config.js`, `tsconfig.json`(JS + JSDoc, `strict`), `.editorconfig`.
+- 포맷/린트 기준은 설정 파일이 정한다 — 규칙을 끄거나 앱 소스를 임의로 ignore하지 않는다: `.prettierrc.json`, `eslint.config.js`, `tsconfig.json`(JS + JSDoc, `strict`), `.editorconfig`. 예외는 로컬 생성물 `.taste-skill/`과 원본 바이트를 보존하는 vendored helper `tools/assets/moments/lib.js`뿐이다.
 - JS는 클래스나 번들러 없이 브라우저 전역 스크립트로 유지한다. 요소 조회 결과에 타입이 필요하면 JSDoc `@type` 캐스트로 표시한다.
-- 새 정적 에셋이나 페이지를 추가하면 `scripts/build.mjs`의 복사 대상에 포함되는지 확인하고, 빌드의 참조 검사가 통과하는지 확인한다.
+- 새 정적 에셋이나 페이지를 추가하면 `scripts/build.mjs`의 복사 대상에 포함되는지 확인하고, 빌드의 참조 검사가 통과하는지 확인한다. `tools/`의 기능은 브라우저 안에서 처리하고 사용자 입력을 서버로 전송하지 않는다.
 - 접근성 기준을 유지한다: 이미지 `alt`, 인터랙티브 요소의 `aria-*` 상태, 키보드 포커스 표시, `prefers-reduced-motion` 존중.
 - 비밀 정보(`.env`, 키 파일 등)는 절대 커밋하지 않는다. `node_modules/`, `dist/`도 커밋하지 않는다 (`.gitignore` 확인).
+
+## 필수 스킬 및 프로젝트 지침
+
+- 페이지·컴포넌트·도구 UI를 새로 만들거나 시각적으로 수정할 때 `design-taste-frontend` 스킬을 먼저 읽고 따른다. 해당 스킬의 브라우저 렌더링·게이트 절차로 1440px과 390px을 확인한다.
+- 도구 추가·수정은 [`tools/README.md`](tools/README.md), 페이지 시작 위치·공통 UI는 [`DESIGN.md`](DESIGN.md), 블로그 운영은 `blog/EDITORIAL.md`를 기준으로 한다.
+- 공개 요청 게시판·블로그 집계 기능은 [`docs/public-content-supabase.md`](docs/public-content-supabase.md)의 RLS, rate limit, 개인정보, migration/deploy 경계를 지킨다.
+- 블로그 조사·작성에는 레포 스킬 [`.agents/skills/blog-writing/SKILL.md`](.agents/skills/blog-writing/SKILL.md)을 따른다. 공개 SNS는 주제 신호로만 쓰고, 사실은 발행 전에 1차 출처로 확인한다.
+- 블로그 조사 글은 발행 시점의 1차 출처를 확인하고 링크를 남긴다. 근거 없는 최신 뉴스·통계·제품 지원 주장을 만들지 않는다. 블로그 초안은 사람의 검수와 수동 배포를 거친다.
+- 작업 지침, 디자인 규칙, 도구 절차 또는 필요한 스킬이 바뀌면 이 문서와 관련 설정·테스트, `DESIGN.md`, `tools/README.md`, `README.md`를 함께 갱신한다. 외부 설치 스킬 자체를 임의로 수정하지 말고 레포 안에서 필요한 적용 규칙과 스킬 이름을 명시한다.
 
 ## 브랜치 규칙
 

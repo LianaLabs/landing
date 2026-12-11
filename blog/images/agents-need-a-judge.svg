@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">A review layer for agent outcomes</title>
+  <desc id="desc">A request flows through an agent run, then a decision model routes clear passes onward and uncertain outcomes to a person.</desc>
+  <rect width="1600" height="900" fill="#f4f1e8"/>
+  <circle cx="1390" cy="90" r="250" fill="#e8e8da"/>
+  <path d="M0 720c240-110 455-104 646-30s428 104 954-27v237H0Z" fill="#ebe9dd"/>
+  <g fill="none" stroke="#839583" stroke-width="5">
+    <path d="M394 450h116"/>
+    <path d="M932 450h104"/>
+    <path d="M1246 450h72v-143h72"/>
+    <path d="M1246 450h72v143h72"/>
+  </g>
+  <g fill="#839583">
+    <path d="m501 438 18 12-18 12z"/>
+    <path d="m1024 438 18 12-18 12z"/>
+    <path d="m1380 295 18 12-18 12z"/>
+    <path d="m1380 581 18 12-18 12z"/>
+  </g>
+  <g>
+    <rect x="104" y="338" width="290" height="224" rx="18" fill="#fffdf7" stroke="#d5d8cc" stroke-width="2"/>
+    <rect x="510" y="260" width="422" height="380" rx="22" fill="#263d31"/>
+    <rect x="1036" y="338" width="210" height="224" rx="18" fill="#fffdf7" stroke="#d5d8cc" stroke-width="2"/>
+    <rect x="1390" y="232" width="148" height="142" rx="16" fill="#e1eadf" stroke="#b8c7b6" stroke-width="2"/>
+    <rect x="1390" y="522" width="148" height="142" rx="16" fill="#f0e3cb" stroke="#d8c4a0" stroke-width="2"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="700">
+    <text x="140" y="388" fill="#718071" font-size="18" letter-spacing="3">USER REQUEST</text>
+    <text x="140" y="445" fill="#26362d" font-size="30">A clear task</text>
+    <text x="140" y="492" fill="#6e786f" font-size="20">Goal · context · tools</text>
+    <text x="548" y="322" fill="#c7d2c3" font-size="18" letter-spacing="3">AGENT RUN</text>
+    <text x="548" y="383" fill="#fffdf7" font-size="31">Work happens</text>
+    <text x="548" y="438" fill="#dce3d7" font-size="19">Actions and tool results</text>
+    <text x="548" y="468" fill="#dce3d7" font-size="19">become a session to review.</text>
+    <text x="1070" y="390" fill="#718071" font-size="16" letter-spacing="2">DECISION</text>
+    <text x="1070" y="444" fill="#26362d" font-size="25">Judge</text>
+    <text x="1070" y="484" fill="#6e786f" font-size="18">Pass · partial · fail</text>
+    <text x="1413" y="286" fill="#375b43" font-size="18">PASS</text>
+    <text x="1413" y="324" fill="#375b43" font-size="16">Continue</text>
+    <text x="1413" y="576" fill="#85632f" font-size="18">REVIEW</text>
+    <text x="1413" y="614" fill="#85632f" font-size="16">Ask a person</text>
+  </g>
+  <g fill="#eaf0e8">
+    <circle cx="571" cy="532" r="12"/>
+    <rect x="596" y="524" width="252" height="16" rx="8"/>
+    <circle cx="571" cy="574" r="12"/>
+    <rect x="596" y="566" width="204" height="16" rx="8"/>
+  </g>
+</svg>

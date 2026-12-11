@@ -3,7 +3,8 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**'],
+    // Local browser profiles/screenshots and their bundled third-party assets are not app source.
+    ignores: ['dist/**', 'node_modules/**', '.taste-skill/**'],
   },
   js.configs.recommended,
   {

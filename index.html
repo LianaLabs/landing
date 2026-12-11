@@ -12,7 +12,14 @@
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "Liana Labs",
-        "email": "lianalabs.admin@gmail.com",
+        "email": "boyd@lianalabs.org",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Teheran-ro 70-gil",
+          "addressLocality": "Seoul",
+          "addressRegion": "Gangnam-gu",
+          "addressCountry": "KR"
+        },
         "url": "https://lianna-labs-studio.sungwon2023353.chatgpt.site/",
         "description": "Websites, apps, and work tools for the things you do every day.",
         "knowsAbout": ["Websites", "Apps", "Work tools and documents"]
@@ -39,17 +46,26 @@
     <title>Liana Labs</title>
     <link rel="icon" href="liana-symbol.png" />
     <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="site-header.css" />
+    <link rel="stylesheet" href="site-footer.css" />
     <script src="studio.js" defer></script>
-    <script src="chat.js" defer></script>
+    <script type="module" src="chat.js"></script>
+    <script src="/business-info.js" defer></script>
   </head>
   <body id="top">
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="wrap nav" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Liana Labs home"
-          ><img src="liana-labs-logo.png" alt="" width="896" height="169"
-        /></a>
-        <div class="nav-sections"><a href="#work">Work</a><a href="#process">Process</a></div>
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to content</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section aria-current="location">Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
       </nav>
     </header>
     <main id="main">
@@ -502,6 +518,15 @@
         </div>
       </section>
 
+      <section class="tools-promo wrap" aria-labelledby="tools-promo-title">
+        <div>
+          <p class="eyebrow">Free browser tools</p>
+          <h2 id="tools-promo-title">A few useful things, ready when you are.</h2>
+          <p>Format JSON, count words, or change text case. No account needed.</p>
+        </div>
+        <a class="action" href="/tools/">Browse free tools</a>
+      </section>
+
       <section class="process" id="process" aria-labelledby="process-title">
         <div class="wrap process-body">
           <div>
@@ -685,13 +710,13 @@
               <button type="button" class="action" data-chat-open>Chat with us</button>
               <a
                 class="action-ghost"
-                href="mailto:lianalabs.admin@gmail.com?subject=Liana%20Labs%20inquiry"
+                href="mailto:boyd@lianalabs.org?subject=Liana%20Labs%20inquiry"
                 >Email instead</a
               >
             </div>
             <p class="close-alt">
               Prefer email?
-              <a href="mailto:lianalabs.admin@gmail.com">lianalabs.admin@gmail.com</a>
+              <a href="mailto:boyd@lianalabs.org">boyd@lianalabs.org</a>
             </p>
             <button type="button" class="copy-email" data-copy-email>Copy email</button>
           </div>
@@ -707,22 +732,54 @@
         </div>
       </section>
     </main>
-    <footer class="footer">
-      <div class="wrap footer-layout">
-        <div class="footer-info">
-          <p class="footer-legal-name" data-business="legalName">Liana Labs</p>
-          <p>Representative : <span data-business="representative">TBD</span></p>
-          <p>
-            Support :
-            <a href="mailto:lianalabs.admin@gmail.com" data-business="email"
-              >lianalabs.admin@gmail.com</a
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
             >
-          </p>
-          <p>Address : <span data-business="address">TBD</span></p>
-          <p>
-            Business registration no. :
-            <span data-business="registrationNumber">TBD</span>
-          </p>
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
         </div>
       </div>
     </footer>
@@ -797,7 +854,29 @@
             Hi — what would you like to make? First, where should we reply?
           </p>
           <label for="chatEmail">Email address</label>
-          <input id="chatEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+          <input
+            id="chatEmail"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            maxlength="254"
+            placeholder="you@example.com"
+            required
+          />
+          <label class="chat-consent">
+            <input id="chatPrivacyConsent" type="checkbox" required />
+            <span>
+              I consent to using my email and messages to provide chat support. Read the
+              <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer">Privacy Notice</a>.
+            </span>
+          </label>
+          <label class="chat-consent">
+            <input id="chatTransferConsent" type="checkbox" required />
+            <span>
+              I consent to processing by Supabase in Mumbai, India and, for chat email alerts,
+              Resend in the United States.
+            </span>
+          </label>
           <p class="chat-error" id="chatEmailError" role="alert" hidden></p>
           <button type="submit" class="action chat-start">Start chat</button>
         </form>
@@ -828,21 +907,5 @@
         </div>
       </div>
     </section>
-    <script src="business-info.js"></script>
-    <script>
-      (() => {
-        const info = window.LIANA_BUSINESS_INFO;
-        if (!info) return;
-        for (const el of document.querySelectorAll('[data-business]')) {
-          const field = el.getAttribute('data-business');
-          const value = field ? info[field] : undefined;
-          if (typeof value !== 'string') continue;
-          el.textContent = value;
-          if (field === 'email' && el instanceof HTMLAnchorElement) {
-            el.href = 'mailto:' + value;
-          }
-        }
-      })();
-    </script>
   </body>
 </html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Run short Python examples locally in a sandboxed browser worker. No code is uploaded."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Python Playground | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Run short Python examples in a local WebAssembly runtime. No code is uploaded."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>Python Playground | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/python-playground/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/python-playground.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to Python playground</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">Python Playground</span>
+        </nav>
+        <p class="eyebrow">Development · Free browser tool</p>
+        <h1 id="page-title">Python Playground</h1>
+        <p class="hero-description">
+          Run a short Python example in your browser and read its output without uploading code.
+        </p>
+        <span class="local-note">Python runs locally in WebAssembly</span>
+      </section>
+
+      <section class="tool-workspace" aria-label="Python editor and output">
+        <div class="workspace-toolbar">
+          <strong>Python workspace</strong>
+          <p>The local runtime loads on demand. Code stops after 5 seconds.</p>
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="python-input">Python code</label></div>
+            <textarea
+              class="tool-textarea javascript-editor"
+              id="python-input"
+              spellcheck="false"
+              autocapitalize="off"
+              aria-describedby="python-status"
+            ></textarea>
+            <div class="workspace-actions">
+              <button
+                class="tool-button tool-button--primary"
+                id="run-python"
+                type="button"
+                disabled
+              >
+                Run Python
+              </button>
+              <button class="tool-button" id="load-python-example" type="button">
+                Load example
+              </button>
+              <button class="tool-button" id="clear-python" type="button">Clear</button>
+              <button class="tool-button" id="reset-python" type="button">Reset runtime</button>
+            </div>
+            <p class="tool-status" id="python-status" role="status" aria-live="polite">
+              The Python runtime loads locally when you run code.
+            </p>
+          </div>
+          <div class="workspace-panel">
+            <div class="panel-heading"><h2 id="python-output-heading">Python output</h2></div>
+            <pre
+              class="tool-output javascript-output"
+              id="python-output"
+              role="log"
+              aria-labelledby="python-output-heading"
+              aria-live="polite"
+            >
+Run output will appear here.</pre>
+            <iframe
+              class="sandbox-frame"
+              id="python-sandbox"
+              title="Sandboxed Python execution worker"
+              sandbox="allow-scripts allow-same-origin"
+              referrerpolicy="no-referrer"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-content" aria-label="Python playground information">
+        <div>
+          <h2>Python runtime and limits</h2>
+          <p>
+            Python runs in a separate Web Worker using a locally hosted WebAssembly runtime. Your
+            code stays in this browser; the sandbox blocks connections to other websites.
+          </p>
+          <h3>Use short examples</h3>
+          <p>
+            The Python standard library is available. Third-party packages are not installed, and a
+            run that exceeds five seconds is stopped. Avoid pasting secrets or running code you do
+            not trust.
+          </p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/javascript-playground/"
+            >JavaScript Playground <span aria-hidden="true">→</span></a
+          >
+          <a href="/tools/format-converter/">Format Converter <span aria-hidden="true">→</span></a>
+          <a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

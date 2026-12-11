@@ -22,7 +22,13 @@ function json(body: unknown, status = 200) {
 }
 
 function isValidEmail(value: string): boolean {
-  return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  return (
+    value.length <= 254 &&
+    !value.includes('..') &&
+    /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,63}$/iu.test(
+      value,
+    )
+  );
 }
 
 interface StoredMessage {
@@ -48,7 +54,7 @@ async function notifyByEmail(email: string, text: string) {
       },
       body: JSON.stringify({
         from: Deno.env.get('RESEND_FROM') ?? 'Liana Labs Chat <onboarding@resend.dev>',
-        to: [Deno.env.get('CHAT_INBOX_TO') ?? 'lianalabs.admin@gmail.com'],
+        to: [Deno.env.get('CHAT_INBOX_TO') ?? 'boyd@lianalabs.org'],
         subject: `[Liana Labs chat] ${email}`,
         text: `New chat message from ${email}:\n\n${text}\n\nReply from the Supabase dashboard (insert a messages row with role 'agent'), or wait for email reply ingestion.`,
       }),
@@ -72,13 +78,15 @@ Deno.serve(async (req: Request) => {
   if (!supabaseUrl || !serviceKey) {
     return json({ error: 'not_configured' }, 503);
   }
+  const configuredSupabaseUrl = supabaseUrl;
+  const configuredServiceKey = serviceKey;
 
   async function db(path: string, init: RequestInit = {}) {
-    const response = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    const response = await fetch(`${configuredSupabaseUrl}/rest/v1/${path}`, {
       ...init,
       headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
+        apikey: configuredServiceKey,
+        Authorization: `Bearer ${configuredServiceKey}`,
         'Content-Type': 'application/json',
         ...(init.headers ?? {}),
       },
@@ -118,14 +126,38 @@ Deno.serve(async (req: Request) => {
   const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
   const text = typeof body?.text === 'string' ? body.text.trim() : '';
   const clientId = typeof body?.clientId === 'string' ? body.clientId.slice(0, 128) : '';
+  const privacyConsentAt =
+    typeof body?.privacyConsentAt === 'string' ? new Date(body.privacyConsentAt) : null;
+  const internationalTransferConsentAt =
+    typeof body?.internationalTransferConsentAt === 'string'
+      ? new Date(body.internationalTransferConsentAt)
+      : null;
   if (body?.action !== 'send' || !isValidEmail(email) || !text || text.length > 2000) {
     return json({ error: 'invalid_request' }, 400);
+  }
+  if (
+    body?.privacyConsent !== true ||
+    body?.internationalTransferConsent !== true ||
+    body?.privacyNoticeVersion !== '2026-12-11' ||
+    !privacyConsentAt ||
+    Number.isNaN(privacyConsentAt.getTime()) ||
+    privacyConsentAt.getTime() > Date.now() + 5 * 60 * 1000 ||
+    !internationalTransferConsentAt ||
+    Number.isNaN(internationalTransferConsentAt.getTime()) ||
+    internationalTransferConsentAt.getTime() > Date.now() + 5 * 60 * 1000
+  ) {
+    return json({ error: 'consent_required' }, 400);
   }
 
   const upsert = await db('conversations?on_conflict=email&select=id', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({
+      email,
+      privacy_consent_at: privacyConsentAt.toISOString(),
+      international_transfer_consent_at: internationalTransferConsentAt.toISOString(),
+      privacy_notice_version: body.privacyNoticeVersion,
+    }),
   });
   const conversation = Array.isArray(upsert.data) ? upsert.data[0] : null;
   if (!upsert.ok || !conversation) {

@@ -42,3 +42,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Verify browser tools and SEO output
+        run: npm run verify:tools

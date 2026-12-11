@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Estimate text token length locally with a transparent heuristic."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Token Counter | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Estimate text token length locally with a transparent heuristic."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>Token Counter | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/token-counter/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/token-counter.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to token counter</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">Token Counter</span>
+        </nav>
+        <p class="eyebrow">Text · Free browser tool</p>
+        <h1 id="page-title">Token Counter</h1>
+        <p class="hero-description">
+          Estimate token length for a prompt or draft, with a clear note about the limits.
+        </p>
+        <span class="local-note">Runs in this browser</span>
+      </section>
+      <section class="tool-workspace" aria-label="Token count workspace">
+        <div class="workspace-toolbar">
+          <strong>Text and token estimate</strong>
+          <p>Counts update as you type. No model tokenizer is downloaded.</p>
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="token-input">Text to estimate</label></div>
+            <textarea
+              class="tool-textarea"
+              id="token-input"
+              spellcheck="true"
+              aria-describedby="token-status"
+            ></textarea>
+            <div class="workspace-actions">
+              <button class="tool-button" id="token-example" type="button">Load example</button
+              ><button class="tool-button" id="clear-token" type="button">Clear text</button>
+            </div>
+            <p class="tool-status" id="token-status" role="status" aria-live="polite">
+              Enter text to estimate its token length.
+            </p>
+          </div>
+          <div class="workspace-panel">
+            <div class="panel-heading"><h2>Text statistics</h2></div>
+            <div class="token-stats" aria-live="polite" aria-atomic="true">
+              <div class="token-stat">
+                <strong id="estimated-tokens">0</strong><span>Estimated tokens</span>
+              </div>
+              <div class="token-stat"><strong id="token-words">0</strong><span>Words</span></div>
+              <div class="token-stat">
+                <strong id="token-characters">0</strong><span>Characters</span>
+              </div>
+            </div>
+            <p class="tool-status">This is a heuristic estimate, not a model-specific count.</p>
+          </div>
+        </div>
+      </section>
+      <section class="tool-content" aria-label="Token Counter information">
+        <div>
+          <h2>What this estimate means</h2>
+          <p>
+            Tokenization depends on the model and its vocabulary. This tool estimates Latin word
+            parts, numbers, punctuation, and East Asian characters with a small heuristic; it does
+            not run GPT, Claude, or another model’s tokenizer.
+          </p>
+          <h3>Use a model-specific tokenizer for exact counts</h3>
+          <p>
+            For billing, context limits, or production prompts, check the tokenizer documented for
+            the model you plan to use. This estimate runs locally and sends no text to a server.
+          </p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/word-counter/">Word Counter <span aria-hidden="true">→</span></a
+          ><a href="/tools/document-text-extractor/"
+            >Document Text Extractor <span aria-hidden="true">→</span></a
+          ><a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

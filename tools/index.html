@@ -1,0 +1,329 @@
+<!doctype html>
+<html
+  lang="en"
+  data-type="software"
+  data-radius="soft"
+  data-buttons="solid"
+  class="catalog-smooth-scroll"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Free browser tools for QR codes, JSON, CSV, YAML, Markdown, text, and JavaScript."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Browser Tools | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Create QR codes, convert data formats, preview Markdown, and run code in your browser."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Free Browser Tools | Liana Labs</title>
+    <link rel="canonical" href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/" />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script>
+      document.documentElement.classList.add('mo-js');
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+    </script>
+    <link rel="modulepreload" href="/tools/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/tools/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/tools/assets/moments/iris-opens/moment.js" />
+    <script src="/tools/shared/catalog.js" defer></script>
+    <script src="/business-info.js" defer></script>
+    <script type="module" src="/tools/assets/moments/moments.js"></script>
+  </head>
+  <body class="tools-page catalog-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to tools</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="page">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero catalog-hero" aria-labelledby="page-title" data-enter>
+        <div class="wrap tools-wrap">
+          <div class="catalog-hero-inner hero-text">
+            <div class="catalog-hero-copy">
+              <h1 id="page-title">Tools for text, data, and files</h1>
+              <p class="hero-description">
+                Convert data, extract text from Office and HWPX files, compare drafts, or run a
+                short JavaScript snippet. Your files and text stay in this browser.
+              </p>
+              <p class="tool-count" id="tool-count" aria-live="polite">Loading tools…</p>
+              <a class="tool-cta" href="#tool-list"
+                >Browse all tools <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <div class="catalog-hero-feature">
+              <a
+                class="catalog-hero-preview"
+                id="catalog-hero-preview"
+                href="/tools/format-converter/"
+                data-ui="featured-tool-preview"
+              >
+                <span class="catalog-preview-label" id="catalog-preview-label"
+                  >JSON, CSV &amp; YAML Converter · Local</span
+                >
+                <span
+                  class="catalog-preview-flow"
+                  id="catalog-preview-flow"
+                  aria-label="JSON to YAML"
+                >
+                  <span id="catalog-preview-input">JSON</span><span aria-hidden="true">→</span
+                  ><span id="catalog-preview-output">YAML</span>
+                </span>
+                <pre><code id="catalog-preview-code">{
+  "ready": true,
+  "items": 3
+}</code></pre>
+                <span class="catalog-preview-link"
+                  ><span id="catalog-preview-action">Open the converter</span
+                  ><span aria-hidden="true">↗</span></span
+                >
+              </a>
+              <svg
+                class="catalog-preview-refresh"
+                id="refresh-spotlight"
+                role="button"
+                tabindex="0"
+                aria-label="Show another random tool"
+                title="Show another random tool"
+                focusable="true"
+                width="44"
+                height="44"
+                viewBox="0 0 44 44"
+                fill="none"
+              >
+                <svg
+                  class="catalog-preview-refresh-glyph"
+                  x="14"
+                  y="14"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21 13a9 9 0 1 1-2.64-6.36L21 8"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M21 2v6h-6"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </svg>
+            </div>
+            <span class="sr-only" id="spotlight-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="tool-list" aria-labelledby="tools-heading">
+        <div class="wrap tools-wrap">
+          <header class="catalog-section-heading">
+            <h2 id="tools-heading">Choose a tool</h2>
+          </header>
+
+          <div class="catalog-toolbar">
+            <div class="catalog-search-field">
+              <label class="search-label" for="catalog-search">Search by name or task</label>
+              <div class="catalog-search" role="search" aria-label="Search browser tools">
+                <span class="search-symbol" aria-hidden="true"></span>
+                <input
+                  id="catalog-search"
+                  name="q"
+                  type="search"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-controls="tool-grid"
+                  placeholder="Search tools"
+                />
+                <kbd aria-hidden="true">/</kbd>
+                <span class="sr-only" id="search-status" role="status"></span>
+              </div>
+            </div>
+
+            <div class="category-group">
+              <div class="category-controls">
+                <span class="filter-label" id="category-label">Category</span>
+                <label class="sort-control">
+                  <span>Sort</span>
+                  <select id="sort-tools" aria-label="Sort tools">
+                    <option value="recommended">Recommended</option>
+                    <option value="newest">Newest</option>
+                    <option value="az">A–Z</option>
+                  </select>
+                </label>
+              </div>
+              <div
+                class="category-filters"
+                id="category-filters"
+                role="group"
+                aria-labelledby="category-label"
+              ></div>
+            </div>
+          </div>
+
+          <div
+            class="tool-grid"
+            id="tool-grid"
+            data-ui="browser-tools"
+            aria-live="polite"
+            aria-busy="true"
+          ></div>
+
+          <nav class="catalog-pagination" id="pagination" aria-label="Tool pages" hidden>
+            <button class="page-step" id="previous-page" type="button" aria-label="Previous page">
+              <span aria-hidden="true">←</span>
+              <span class="page-step-label">Previous</span>
+            </button>
+            <div class="pagination-pages" id="pagination-pages"></div>
+            <button class="page-step" id="next-page" type="button" aria-label="Next page">
+              <span class="page-step-label">Next</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <span class="sr-only" id="page-status" aria-live="polite"></span>
+          </nav>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h3>No tools found</h3>
+            <p>Try another search or clear the category filter.</p>
+            <button class="text-button" id="clear-filters" type="button">Show all tools</button>
+          </div>
+          <p class="catalog-request-note">
+            <span>Couldn’t find the tool you need?</span>
+            <a class="catalog-request-link" href="/tools/requests/"
+              >Suggest a tool on the request board <span aria-hidden="true">↗</span></a
+            >
+          </p>
+          <noscript>
+            <p class="noscript-note">Turn on JavaScript to search and filter the tool library.</p>
+          </noscript>
+        </div>
+      </section>
+
+      <section
+        class="privacy-band privacy-section"
+        aria-labelledby="privacy-title"
+        data-moment="iris-opens"
+        data-moment-opts='{"from":"base"}'
+      >
+        <div class="wrap tools-wrap privacy-inner">
+          <div class="privacy-copy">
+            <h2 id="privacy-title">Your text stays on your device</h2>
+            <p>Your text is processed in this browser and is not sent to a Liana Labs server.</p>
+            <a class="tool-cta privacy-action" href="#tool-list">Explore all tools</a>
+          </div>
+          <div
+            class="privacy-visual"
+            data-ui="local-processing"
+            role="img"
+            aria-label="Text is processed in this browser; no upload is made"
+          >
+            <div class="privacy-visual-top">
+              <span>Local processing</span>
+              <span class="privacy-local-status">On this device</span>
+            </div>
+            <div class="privacy-flow">
+              <div class="privacy-node">
+                <span>Input</span>
+                <strong>Your text</strong>
+              </div>
+              <span class="privacy-arrow" aria-hidden="true">→</span>
+              <div class="privacy-node privacy-node--active">
+                <span>Processing</span>
+                <strong>This browser</strong>
+              </div>
+              <span class="privacy-arrow" aria-hidden="true">→</span>
+              <div class="privacy-node">
+                <span>Result</span>
+                <strong>Ready to copy</strong>
+              </div>
+            </div>
+            <p class="privacy-visual-note">No upload. No server-side storage.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

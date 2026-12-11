@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Encode or decode URL components locally in your browser." />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="URL Encoder & Decoder | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Encode or decode URL components locally in your browser."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>URL Encoder & Decoder | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/url-encoder/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/url-encoder.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to url encoder & decoder</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">URL Encoder & Decoder</span>
+        </nav>
+        <p class="eyebrow">Text · Free browser tool</p>
+        <h1 id="page-title">URL Encoder & Decoder</h1>
+        <p class="hero-description">
+          Encode a value for a URL component or decode percent-encoded text.
+        </p>
+        <span class="local-note">Runs in this browser</span>
+      </section>
+      <section class="tool-workspace" aria-label="URL encoding workspace">
+        <div class="workspace-toolbar">
+          <strong>URL component workspace</strong
+          ><label class="sort-control" for="url-mode"
+            ><span>Action</span
+            ><select id="url-mode">
+              <option value="encode">Encode</option>
+              <option value="decode">Decode</option>
+            </select></label
+          >
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="url-input">Text to convert</label></div>
+            <textarea
+              class="tool-textarea"
+              id="url-input"
+              spellcheck="false"
+              aria-describedby="url-status"
+            ></textarea>
+            <div class="workspace-actions">
+              <button class="tool-button tool-button--primary" id="convert-url" type="button">
+                Convert text</button
+              ><button class="tool-button" id="url-example" type="button">Load example</button
+              ><button class="tool-button" id="clear-url" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="workspace-panel">
+            <div class="panel-heading"><h2 id="url-output-heading">Result</h2></div>
+            <pre
+              class="tool-output utility-output"
+              id="url-output"
+              role="region"
+              aria-labelledby="url-output-heading"
+            ></pre>
+            <div class="workspace-actions">
+              <button class="tool-button" id="copy-url" type="button" disabled>Copy result</button>
+            </div>
+            <p class="tool-status" id="url-status" role="status" aria-live="polite">
+              Choose an action, then convert the text.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="tool-content" aria-label="URL Encoder & Decoder information">
+        <div>
+          <h2>Encode URL components</h2>
+          <p>
+            This tool uses the browser’s encodeURIComponent and decodeURIComponent functions. It
+            encodes one value, not a full URL with query parameters.
+          </p>
+          <h3>Private by design</h3>
+          <p>Conversion happens on this page. Your text is not uploaded or saved by Liana Labs.</p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/base64-converter/">Base64 Converter <span aria-hidden="true">→</span></a
+          ><a href="/tools/text-case/">Text Case Converter <span aria-hidden="true">→</span></a
+          ><a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

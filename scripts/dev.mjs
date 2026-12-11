@@ -15,18 +15,33 @@ const contentTypes = {
   '.jpeg': 'image/jpeg',
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.mp4': 'video/mp4',
   '.pdf': 'application/pdf',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
+  '.wasm': 'application/wasm',
+  '.zip': 'application/zip',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 function resolvePath(urlPath) {
   const decoded = decodeURIComponent(urlPath.split('?')[0]);
   const relative = decoded === '/' ? 'index.html' : decoded.replace(/^\/+/, '');
-  const target = path.resolve(root, relative);
+  const vendorFiles = {
+    'vendor/bwip-js.min.js': 'node_modules/bwip-js/dist/bwip-js-min.js',
+    'vendor/bwip-js.LICENSE': 'node_modules/bwip-js/LICENSE',
+    'vendor/pyodide/pyodide.mjs': 'node_modules/pyodide/pyodide.mjs',
+    'vendor/pyodide/pyodide.asm.js': 'node_modules/pyodide/pyodide.asm.js',
+    'vendor/pyodide/pyodide.asm.wasm': 'node_modules/pyodide/pyodide.asm.wasm',
+    'vendor/pyodide/python_stdlib.zip': 'node_modules/pyodide/python_stdlib.zip',
+    'vendor/pyodide/pyodide-lock.json': 'node_modules/pyodide/pyodide-lock.json',
+    'vendor/pyodide/pyodide.LICENSE': 'tools/licenses/Pyodide-MPL-2.0.txt',
+  };
+  const target = path.resolve(root, vendorFiles[relative] ?? relative);
   if (target !== root && !target.startsWith(root + path.sep)) return null;
   return target;
 }

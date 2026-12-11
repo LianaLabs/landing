@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="The Model Context Protocol standardizes how AI hosts connect to tools and context. Product teams still own consent, authorization, and safe execution."
+    />
+    <meta name="author" content="Boyd" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="MCP is an integration contract, not a permission system | Liana Labs"
+    />
+    <meta
+      property="og:description"
+      content="The Model Context Protocol standardizes how AI hosts connect to tools and context. Product teams still own consent, authorization, and safe execution."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta property="article:modified_time" content="2026-12-11" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>MCP is an integration contract, not a permission system | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/blog/mcp-contract-not-permission/"
+    />
+    <link rel="alternate" type="application/rss+xml" title="Liana Labs Blog RSS" href="/feed.xml" />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/blog.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script src="/business-info.js" defer></script>
+    <script type="module" src="/blog/views.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "MCP is an integration contract, not a permission system",
+        "description": "The Model Context Protocol standardizes how AI hosts connect to tools and context. Product teams still own consent, authorization, and safe execution.",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Boyd",
+          "url": "https://lianna-labs-studio.sungwon2023353.chatgpt.site/blog/author/boyd/"
+        },
+        "publisher": { "@type": "Organization", "name": "Liana Labs" },
+        "mainEntityOfPage": "https://lianna-labs-studio.sungwon2023353.chatgpt.site/blog/mcp-contract-not-permission/",
+        "articleSection": "AI infrastructure"
+      }
+    </script>
+  </head>
+  <body id="top" class="blog-page" data-blog-slug="mcp-contract-not-permission">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to word counter</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/">Tools</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="blog-article-wrap wrap blog-wrap" aria-labelledby="post-title">
+        <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+          <a href="/blog/">Notes</a><span aria-hidden="true">/</span><span>AI infrastructure</span>
+        </nav>
+        <header class="blog-post-header">
+          <p class="blog-card-category">AI infrastructure</p>
+          <h1 id="post-title">MCP is an integration contract, not a permission system</h1>
+          <p class="blog-post-deck">
+            The Model Context Protocol standardizes how AI hosts connect to tools and context.
+            Product teams still own consent, authorization, and safe execution.
+          </p>
+          <p class="blog-post-author">
+            By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+          </p>
+          <div class="blog-card-meta">
+            <time datetime="2026-12-11">December 11, 2026</time><span>5 min read</span
+            ><span class="blog-view-count" data-blog-views aria-live="polite">- views</span>
+          </div>
+        </header>
+        <figure class="blog-feature-image">
+          <img
+            src="/blog/images/mcp-security-boundaries.jpg"
+            alt="A laptop displaying a VPN connection beside a plant"
+            width="1600"
+            height="1067"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="blog-article-content">
+          <p>
+            As AI applications gain access to more tools and sources of context, integrations become
+            a product-design problem as much as a protocol problem. The Model Context Protocol (MCP)
+            gives hosts, clients, and servers a shared way to exchange capabilities and messages.
+          </p>
+          <h2>What the protocol standardizes</h2>
+          <p>
+            The published specification describes a JSON-RPC-based protocol and capability
+            negotiation. Servers can expose resources, prompts, and tools; clients and hosts can
+            coordinate how those capabilities are presented to a model or a person. A common
+            contract can reduce one-off integration work across applications.
+          </p>
+          <p>
+            That is an interoperability benefit, not a guarantee that every connection is safe. A
+            protocol can describe how a tool is called without deciding whether the current user
+            should authorize it, which data may be shared, or what a dangerous result should do.
+          </p>
+          <h2>Consent belongs in the product</h2>
+          <p>
+            The specification’s security guidance calls out user consent and control, data privacy,
+            and the risks around tool execution. In practice, a host still needs to show what a tool
+            will receive, distinguish read access from actions that change something, and make
+            approval understandable before execution.
+          </p>
+          <p>For teams building integrations, a useful review asks three separate questions:</p>
+          <ul>
+            <li>Can the client and server communicate using the protocol?</li>
+            <li>Does the user understand which data and capabilities are being exposed?</li>
+            <li>
+              Can the host limit, audit, or cancel an action when the integration behaves
+              unexpectedly?
+            </li>
+          </ul>
+          <h2>Interoperability raises the value of clear boundaries</h2>
+          <p>
+            Shared protocols can make an ecosystem easier to connect. They also make permission
+            boundaries more important, because a single host may work with many servers and a single
+            server may reach many hosts. Treat protocol support as plumbing; treat identity,
+            consent, scopes, and execution policy as product features.
+          </p>
+          <p>
+            That distinction is useful well beyond MCP. Any AI tool layer needs both a reliable
+            message contract and a clear answer to the question: “What is this system allowed to do
+            for me?”
+          </p>
+        </div>
+        <aside class="blog-sources" aria-labelledby="source-title">
+          <h2 id="source-title">Sources and further reading</h2>
+          <ul>
+            <li>
+              <a
+                href="https://modelcontextprotocol.io/specification/2025-06-18"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Model Context Protocol: Specification</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Model Context Protocol: Security best practices</a
+              >
+            </li>
+          </ul>
+        </aside>
+        <nav class="blog-post-nav" aria-label="Blog navigation">
+          <a href="/blog/">← Back to all notes</a><a href="/feed.xml">Subscribe to RSS ↗</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <span>Photos by Ron Lach, Stefan Coders, and Luis Gomes via Pexels.</span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Modern browser APIs make local document workflows more practical, but compression is only one part of safe file handling."
+    />
+    <meta name="author" content="Boyd" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="A browser-native path from Office file to readable text | Liana Labs"
+    />
+    <meta
+      property="og:description"
+      content="Modern browser APIs make local document workflows more practical, but compression is only one part of safe file handling."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <meta property="article:published_time" content="2026-12-11" />
+    <meta property="article:modified_time" content="2026-12-11" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>A browser-native path from Office file to readable text | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/blog/browser-native-document-tools/"
+    />
+    <link rel="alternate" type="application/rss+xml" title="Liana Labs Blog RSS" href="/feed.xml" />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/blog.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script src="/business-info.js" defer></script>
+    <script type="module" src="/blog/views.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "A browser-native path from Office file to readable text",
+        "description": "Modern browser APIs make local document workflows more practical, but compression is only one part of safe file handling.",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Boyd",
+          "url": "https://lianna-labs-studio.sungwon2023353.chatgpt.site/blog/author/boyd/"
+        },
+        "publisher": { "@type": "Organization", "name": "Liana Labs" },
+        "mainEntityOfPage": "https://lianna-labs-studio.sungwon2023353.chatgpt.site/blog/browser-native-document-tools/",
+        "articleSection": "Browser platform"
+      }
+    </script>
+  </head>
+  <body id="top" class="blog-page" data-blog-slug="browser-native-document-tools">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to word counter</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/">Tools</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="blog-article-wrap wrap blog-wrap" aria-labelledby="post-title">
+        <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+          <a href="/blog/">Notes</a><span aria-hidden="true">/</span><span>Browser platform</span>
+        </nav>
+        <header class="blog-post-header">
+          <p class="blog-card-category">Browser platform</p>
+          <h1 id="post-title">A browser-native path from Office file to readable text</h1>
+          <p class="blog-post-deck">
+            Modern browser APIs make local document workflows more practical, but compression is
+            only one part of safe file handling.
+          </p>
+          <p class="blog-post-author">
+            By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+          </p>
+          <div class="blog-card-meta">
+            <time datetime="2026-12-11">December 11, 2026</time><span>4 min read</span
+            ><span class="blog-view-count" data-blog-views aria-live="polite">- views</span>
+          </div>
+        </header>
+        <figure class="blog-feature-image">
+          <img
+            src="/blog/images/browser-document-tools.jpg"
+            alt="Glasses, marked-up papers, and a laptop on a desk"
+            width="1600"
+            height="2400"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="blog-article-content">
+          <p>
+            Word, presentation, and spreadsheet files often contain more than one kind of data:
+            document structure, text, styles, relationships, and sometimes media. A browser tool
+            that needs only the words can work with a much smaller slice of the file—provided it can
+            safely inspect the package.
+          </p>
+          <h2>Compression is a browser capability now</h2>
+          <p>
+            The Compression Streams API exposes streaming compression and decompression through
+            familiar web platform interfaces. MDN marks <code>DecompressionStream</code> as widely
+            available and notes that it can also be used in workers. Its constructor supports
+            formats including <code>deflate-raw</code>, which is useful when a ZIP entry stores raw
+            DEFLATE data.
+          </p>
+          <p>
+            That capability changes the shape of a small document utility: the user can select a
+            file, the page can read the archive bytes, and the browser can decompress only the XML
+            parts it needs. No server-side conversion service is required for that path.
+          </p>
+          <h2>Local does not mean unlimited</h2>
+          <p>
+            Decompression is not the same as understanding a document. The application still needs
+            format-specific rules for paragraphs, slide order, shared spreadsheet strings, and line
+            breaks. It also needs strict size limits: a small archive can expand into a much larger
+            payload, and malformed XML should fail without breaking the page.
+          </p>
+          <p>
+            That is why a practical extractor should be explicit about what it preserves. Plain text
+            is not a faithful copy of page layout, formulas, images, speaker notes, or every special
+            document feature. Binary formats may require a dedicated parser or a conversion step;
+            for example, classic HWP can be saved as HWPX or DOCX before extraction.
+          </p>
+          <h2>The useful default is visible privacy</h2>
+          <p>
+            A local-only workflow is meaningful when the interface says what it reads, what it
+            omits, and whether anything leaves the device. Users should also be able to clear the
+            result and keep the original file unchanged. Modern browser APIs make this kind of
+            utility feasible; clear limits make it trustworthy.
+          </p>
+          <p>
+            We used this approach for the
+            <a href="/tools/document-text-extractor/">Document Text Extractor</a>, which reads
+            supported Office, OpenDocument, and HWPX files in the browser.
+          </p>
+        </div>
+        <aside class="blog-sources" aria-labelledby="source-title">
+          <h2 id="source-title">Sources and further reading</h2>
+          <ul>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream"
+                rel="noopener noreferrer"
+                target="_blank"
+                >MDN: DecompressionStream</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream/DecompressionStream"
+                rel="noopener noreferrer"
+                target="_blank"
+                >MDN: DecompressionStream() constructor</a
+              >
+            </li>
+          </ul>
+        </aside>
+        <nav class="blog-post-nav" aria-label="Blog navigation">
+          <a href="/blog/">← Back to all notes</a><a href="/feed.xml">Subscribe to RSS ↗</a>
+        </nav>
+      </article>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <span>Photos by Ron Lach, Stefan Coders, and Luis Gomes via Pexels.</span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

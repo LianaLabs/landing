@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Extract structured DOCX and PPTX text, select XLSX worksheets, and export cell values locally."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Document Text Extractor | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Extract structured DOCX and PPTX text, select XLSX worksheets, and export cell values locally."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>Document Text Extractor | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/document-text-extractor/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/document-text-extractor.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to document text extractor</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">Document Text Extractor</span>
+        </nav>
+        <p class="eyebrow">Files · Free browser tool</p>
+        <h1 id="page-title">Document Text Extractor</h1>
+        <p class="hero-description">
+          Extract readable text from Office, OpenDocument, and HWPX files on your device.
+        </p>
+        <span class="local-note">Runs in this browser</span>
+      </section>
+      <section class="tool-workspace" aria-label="Local document text extraction workspace">
+        <div class="workspace-toolbar">
+          <strong>Document workspace</strong>
+          <p>Files are read locally and are never uploaded.</p>
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="document-file">Choose a document</label></div>
+            <div class="document-dropzone">
+              <input
+                id="document-file"
+                type="file"
+                accept=".docx,.pptx,.xlsx,.odt,.hwpx,.hwp"
+                aria-describedby="document-status document-help"
+              />
+              <p id="document-name">No file selected</p>
+            </div>
+            <label class="document-notes-option" id="presentation-notes-option" hidden>
+              <input id="include-speaker-notes" type="checkbox" checked />
+              Include speaker notes
+            </label>
+            <div class="workspace-actions">
+              <button class="tool-button" id="clear-document" type="button">Clear document</button>
+            </div>
+            <p class="tool-status" id="document-status" role="status" aria-live="polite">
+              Choose a supported document to extract its text.
+            </p>
+            <p class="tool-status" id="document-help">
+              Supports DOCX, PPTX, XLSX, ODT, and HWPX up to 15 MB. Classic HWP files must first be
+              saved as HWPX or DOCX in Hancom Office.
+            </p>
+          </div>
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="document-output">Extracted content</label></div>
+            <div class="document-options" id="spreadsheet-options" hidden>
+              <label for="spreadsheet-sheet"
+                >Worksheet
+                <select id="spreadsheet-sheet"></select>
+              </label>
+              <label for="spreadsheet-format"
+                >Output format
+                <select id="spreadsheet-format">
+                  <option value="text">Plain text (tab-separated)</option>
+                  <option value="csv">CSV</option>
+                  <option value="json">JSON</option>
+                </select>
+              </label>
+            </div>
+            <textarea
+              class="tool-textarea utility-output"
+              id="document-output"
+              readonly
+              spellcheck="false"
+              aria-describedby="document-status"
+            ></textarea>
+            <div class="workspace-actions">
+              <button class="tool-button" id="copy-document" type="button" disabled>
+                Copy output</button
+              ><button class="tool-button" id="download-document" type="button" disabled>
+                Download .txt
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="tool-content" aria-label="Document Text Extractor information">
+        <div>
+          <h2>Office and document formats</h2>
+          <p>
+            DOCX headings, lists, paragraphs, and tables are arranged as readable text. PPTX slides
+            follow the deck order and can include speaker notes. Choose a worksheet and export its
+            cell values as text, CSV, or JSON. Spreadsheet formulas, formatting, and styles are not
+            converted; cached cell values are used. Text that could become a CSV formula is escaped
+            on export.
+          </p>
+          <h3>Using classic HWP files</h3>
+          <p>
+            Binary .hwp files are not parsed directly. Open the file in Hancom Office and save a
+            copy as HWPX or DOCX, then select that copy here. The original file is not changed.
+          </p>
+          <p>
+            Archives over 15 MB, password-protected files, and ZIP64 files are not supported.
+            Extraction happens in this browser only.
+          </p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/token-counter/">Token Counter <span aria-hidden="true">→</span></a
+          ><a href="/tools/text-diff/">Text Diff <span aria-hidden="true">→</span></a
+          ><a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

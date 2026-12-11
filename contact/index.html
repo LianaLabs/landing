@@ -10,88 +10,182 @@
     <title>Get in touch · Liana Labs</title>
     <link rel="icon" href="../liana-symbol.png" />
     <link rel="stylesheet" href="../studio.css" />
+    <link rel="stylesheet" href="../site-header.css" />
+    <link rel="stylesheet" href="../site-footer.css" />
     <script src="contact.js" defer></script>
+    <script src="/business-info.js" defer></script>
   </head>
-  <body class="inquiry-page">
-    <a class="skip" href="#inquiry">Skip to content</a>
-    <header class="inquiry-header">
-      <div class="wrap">
-        <a class="brand" href="/" aria-label="Liana Labs home"
-          ><img src="../liana-labs-logo.png" alt=""
-        /></a>
-        <a href="/">Back to home</a>
-      </div>
-    </header>
-    <main id="inquiry" class="wrap inquiry-layout">
-      <div class="inquiry-intro">
-        <h1>Get in touch</h1>
-        <p>Tell us what you’d like to make or where you’d like to spend less time.</p>
-        <p>If you already have a website or a document, add its link or attach it to your email.</p>
-        <a href="mailto:lianalabs.admin@gmail.com">lianalabs.admin@gmail.com</a>
-      </div>
-      <form
-        class="inquiry-form"
-        action="mailto:lianalabs.admin@gmail.com"
-        method="post"
-        enctype="text/plain"
-      >
-        <div class="inquiry-field">
-          <label for="topic">Project topic</label>
-          <select id="topic" name="topic" required>
-            <option value="">Choose a topic</option>
-            <option>Website</option>
-            <option>Mobile app</option>
-            <option>Work tool or automation</option>
-            <option>I’m still deciding</option>
-            <option>Something else</option>
-          </select>
+  <body class="inquiry-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#inquiry">Skip to content</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/" aria-current="page">Contact</a>
         </div>
-        <div class="inquiry-pair">
+      </nav>
+    </header>
+    <main id="inquiry" class="inquiry-layout wrap">
+      <section class="inquiry-intro" aria-labelledby="inquiry-title">
+        <p class="inquiry-kicker">Project inquiry</p>
+        <h1 id="inquiry-title">Tell us what you’d like to make.</h1>
+        <p class="inquiry-lead">
+          Websites, apps, and work tools should fit the way people actually work. Tell us what needs
+          to change and what a useful result would look like.
+        </p>
+        <a class="inquiry-email" href="mailto:boyd@lianalabs.org">
+          <span>Prefer email?</span>
+          <strong>boyd@lianalabs.org <span aria-hidden="true">↗</span></strong>
+        </a>
+        <div class="inquiry-guidance">
+          <h2>Helpful details</h2>
+          <ol>
+            <li>Who will use it</li>
+            <li>What takes too long today</li>
+            <li>A current site or example, if you have one</li>
+          </ol>
+        </div>
+      </section>
+      <section class="inquiry-panel" aria-labelledby="inquiry-form-title">
+        <header class="inquiry-form-heading">
+          <p class="inquiry-kicker">Start here</p>
+          <h2 id="inquiry-form-title">Share a few details.</h2>
+        </header>
+        <form
+          class="inquiry-form"
+          action="mailto:boyd@lianalabs.org"
+          method="post"
+          enctype="text/plain"
+        >
           <div class="inquiry-field">
-            <label for="sender">Your name or team</label>
-            <input id="sender" name="sender" autocomplete="name" maxlength="80" required />
+            <label for="topic">What are you planning?</label>
+            <select id="topic" name="topic" required>
+              <option value="">Choose a topic</option>
+              <option>Website</option>
+              <option>Mobile app</option>
+              <option>Work tool or automation</option>
+              <option>I’m still deciding</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="inquiry-pair">
+            <div class="inquiry-field">
+              <label for="sender">Your name or team</label>
+              <input id="sender" name="sender" autocomplete="name" maxlength="80" required />
+            </div>
+            <div class="inquiry-field">
+              <label for="reply">Reply email</label>
+              <input
+                id="reply"
+                name="reply"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+            </div>
           </div>
           <div class="inquiry-field">
-            <label for="reply">Reply email</label>
+            <label for="schedule">Target timing <span>(optional)</span></label>
             <input
-              id="reply"
-              name="reply"
-              type="email"
-              autocomplete="email"
-              maxlength="254"
-              required
+              id="schedule"
+              name="schedule"
+              placeholder="A month or milestone is enough"
+              maxlength="100"
             />
           </div>
-        </div>
-        <div class="inquiry-field">
-          <label for="schedule">Target timing <span>(optional)</span></label>
-          <input
-            id="schedule"
-            name="schedule"
-            placeholder="For example, ready to try in March"
-            maxlength="100"
-          />
-        </div>
-        <div class="inquiry-field">
-          <label for="message">What would you like to make?</label>
-          <textarea
-            id="message"
-            name="message"
-            rows="6"
-            required
-            maxlength="1200"
-            placeholder="For example, we handle bookings by text and want customers to see available times and book online."
-          ></textarea>
-        </div>
-        <p class="inquiry-helper" id="send-help">
-          This opens an email draft for you to review and send.
-        </p>
-        <div class="inquiry-actions">
-          <button type="submit" aria-describedby="send-help">Open email draft</button>
-          <button type="button" class="inquiry-copy" hidden>Copy message</button>
-        </div>
-        <p class="inquiry-status" role="status"></p>
-      </form>
+          <div class="inquiry-field">
+            <label for="message">What would you like to make easier?</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              maxlength="1200"
+              placeholder="Describe the task, who it affects, and what you want to happen instead."
+            ></textarea>
+          </div>
+          <label class="inquiry-consent">
+            <input id="inquiry-consent" name="privacyConsent" type="checkbox" required />
+            <span>
+              I have read the
+              <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer">Privacy Notice</a>
+              and consent to Liana Labs using these details to review and respond to my inquiry.
+              This page only prepares a draft; nothing is sent until I choose to send it in my email
+              app. My email provider and the recipient’s provider may process the message under
+              their own terms.
+            </span>
+          </label>
+          <p class="inquiry-helper" id="send-help">
+            Your name, email, and project details are included in an email draft. Review it and
+            choose whether to send.
+          </p>
+          <div class="inquiry-actions">
+            <button type="submit" aria-describedby="send-help">
+              Open email draft <span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="inquiry-copy" hidden>Copy message</button>
+          </div>
+          <p class="inquiry-status" role="status"></p>
+        </form>
+      </section>
     </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/#work"
+              >See selected work <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

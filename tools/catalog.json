@@ -1,0 +1,226 @@
+[
+  {
+    "id": "json-formatter",
+    "name": "JSON Formatter",
+    "description": "Format, validate, and minify JSON in your browser.",
+    "category": "Data",
+    "href": "/tools/json-formatter/",
+    "keywords": [
+      "json beautifier",
+      "json pretty print",
+      "validate json",
+      "minify json",
+      "format json data"
+    ],
+    "updated": "2026-12-10",
+    "recommended": 1
+  },
+  {
+    "id": "word-counter",
+    "name": "Word Counter",
+    "description": "Count words, characters, lines, and estimated reading time.",
+    "category": "Text",
+    "href": "/tools/word-counter/",
+    "keywords": [
+      "word count",
+      "character counter",
+      "count characters",
+      "reading time",
+      "line count"
+    ],
+    "updated": "2026-12-10",
+    "recommended": 2
+  },
+  {
+    "id": "text-case",
+    "name": "Text Case Converter",
+    "description": "Convert text to uppercase, lowercase, title case, or sentence case.",
+    "category": "Text",
+    "href": "/tools/text-case/",
+    "keywords": [
+      "uppercase",
+      "lowercase",
+      "title case",
+      "sentence case",
+      "change text case",
+      "capitalize text"
+    ],
+    "updated": "2026-12-10",
+    "recommended": 3
+  },
+  {
+    "id": "qr-code-generator",
+    "name": "QR & Barcode Generator",
+    "description": "Make colored QR codes, Micro QR codes, and common barcodes locally.",
+    "category": "Images",
+    "href": "/tools/qr-code-generator/",
+    "keywords": [
+      "qr maker",
+      "qr generator",
+      "micro qr",
+      "barcode generator",
+      "code 128",
+      "ean 13",
+      "upc",
+      "download qr png"
+    ],
+    "updated": "2026-12-11",
+    "recommended": 4
+  },
+  {
+    "id": "format-converter",
+    "name": "JSON, CSV & YAML Converter",
+    "description": "Convert JSON, CSV, and YAML, or preview and clean local CSV files.",
+    "category": "Data",
+    "href": "/tools/format-converter/",
+    "keywords": [
+      "json to csv",
+      "csv to json",
+      "open csv file",
+      "csv preview",
+      "clean csv",
+      "remove empty rows csv",
+      "json to yaml",
+      "yaml to json",
+      "data format converter"
+    ],
+    "updated": "2026-12-11",
+    "recommended": 5
+  },
+  {
+    "id": "markdown-preview",
+    "name": "Markdown Preview",
+    "description": "Write Markdown and preview formatted headings, lists, links, and code.",
+    "category": "Writing",
+    "href": "/tools/markdown-preview/",
+    "keywords": [
+      "markdown editor",
+      "markdown viewer",
+      "markdown live preview",
+      "markdown to html preview"
+    ],
+    "updated": "2026-12-10",
+    "recommended": 6
+  },
+  {
+    "id": "javascript-playground",
+    "name": "JavaScript Playground",
+    "description": "Run short JavaScript snippets in an isolated browser sandbox.",
+    "category": "Development",
+    "href": "/tools/javascript-playground/",
+    "keywords": [
+      "javascript runner",
+      "online javascript editor",
+      "js sandbox",
+      "run javascript code"
+    ],
+    "updated": "2026-12-10",
+    "recommended": 7
+  },
+  {
+    "id": "python-playground",
+    "name": "Python Playground",
+    "description": "Run short Python examples locally in a sandboxed WebAssembly runtime.",
+    "category": "Development",
+    "href": "/tools/python-playground/",
+    "keywords": [
+      "python runner",
+      "online python editor",
+      "python sandbox",
+      "run python code",
+      "python webassembly"
+    ],
+    "updated": "2026-12-11",
+    "recommended": 8
+  },
+  {
+    "id": "url-encoder",
+    "name": "URL Encoder & Decoder",
+    "description": "Encode text for URLs or decode percent-encoded strings in your browser.",
+    "category": "Text",
+    "href": "/tools/url-encoder/",
+    "keywords": ["url encode", "url decode", "percent encoding", "uri component", "escape url"],
+    "updated": "2026-12-10",
+    "recommended": 9
+  },
+  {
+    "id": "base64-converter",
+    "name": "Base64 Converter",
+    "description": "Encode or decode UTF-8 text as Base64 without uploading it.",
+    "category": "Data",
+    "href": "/tools/base64-converter/",
+    "keywords": ["base64 encode", "base64 decode", "text to base64", "decode base64"],
+    "updated": "2026-12-10",
+    "recommended": 10
+  },
+  {
+    "id": "uuid-generator",
+    "name": "UUID Generator",
+    "description": "Generate cryptographically random version 4 UUIDs in your browser.",
+    "category": "Development",
+    "href": "/tools/uuid-generator/",
+    "keywords": ["uuid v4", "guid generator", "random uuid", "unique id"],
+    "updated": "2026-12-10",
+    "recommended": 11
+  },
+  {
+    "id": "timestamp-converter",
+    "name": "Timestamp Converter",
+    "description": "Convert Unix timestamps and ISO 8601 dates in either direction.",
+    "category": "Data",
+    "href": "/tools/timestamp-converter/",
+    "keywords": ["unix timestamp", "epoch converter", "timestamp to date", "date to timestamp"],
+    "updated": "2026-12-10",
+    "recommended": 12
+  },
+  {
+    "id": "regex-tester",
+    "name": "Regex Tester",
+    "description": "Test regular expressions against sample text in a time-limited worker.",
+    "category": "Development",
+    "href": "/tools/regex-tester/",
+    "keywords": ["regular expression tester", "regex match", "regex checker", "pattern tester"],
+    "updated": "2026-12-10",
+    "recommended": 13
+  },
+  {
+    "id": "text-diff",
+    "name": "Text Diff",
+    "description": "Compare two text drafts and review added, removed, and unchanged lines.",
+    "category": "Writing",
+    "href": "/tools/text-diff/",
+    "keywords": ["text compare", "diff checker", "compare text online", "line comparison"],
+    "updated": "2026-12-10",
+    "recommended": 14
+  },
+  {
+    "id": "token-counter",
+    "name": "Token Counter",
+    "description": "Estimate token length with a transparent multilingual text heuristic.",
+    "category": "Text",
+    "href": "/tools/token-counter/",
+    "keywords": ["token count", "llm token counter", "ai prompt tokens", "token estimate"],
+    "updated": "2026-12-10",
+    "recommended": 15
+  },
+  {
+    "id": "document-text-extractor",
+    "name": "Document Text Extractor",
+    "description": "Extract structured DOCX and PPTX text, or choose and export XLSX worksheets.",
+    "category": "Files",
+    "href": "/tools/document-text-extractor/",
+    "keywords": [
+      "docx to text",
+      "pptx text extractor",
+      "xlsx to text",
+      "xlsx to csv",
+      "xlsx to json",
+      "excel sheet export",
+      "odt text extractor",
+      "hwpx to text",
+      "hwp document text"
+    ],
+    "updated": "2026-12-11",
+    "recommended": 16
+  }
+]
