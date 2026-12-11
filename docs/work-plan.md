@@ -92,7 +92,7 @@
 
 - 작업 전부터 여러 tracked 파일이 수정되어 있고 `blog/`, `tools/`, SEO 스크립트 등 소스가 미추적 상태였다. 이들은 기존 작업으로 취급하며 임의로 되돌리거나 정리·스테이징하지 않는다.
 - `dist/`, `node_modules/`, `.taste-skill/`는 생성물/로컬 검증 상태라 커밋 대상이 아니다.
-- 사용자 요청에 따라 `feat/tools-hub-foundation`에서 커밋 `08fba19`와 PR #6을 생성했다. Production 배포와 Supabase 원격 변경은 별도 승인 없이 하지 않는다.
+- 사용자 요청에 따라 `feat/tools-hub-foundation`에서 PR #6을 생성했다. Production 배포와 Supabase 원격 변경은 별도 승인 없이 하지 않는다.
 
 ## 최신 검증 메모
 
@@ -102,13 +102,17 @@
 - Python 예외 표기, 5초 무한 루프 중단, worker 재시작을 실제 브라우저에서 확인했다.
 - 게시판 finish gate를 복사한 `dist`에서 실행해 기존 `.taste-skill/` 카탈로그 진행 상태를 보존했다: `GATE: FAIL 49 (round 1 of 3)`, 9 WARN. 주요 실패는 기능형 게시판에 적용된 히어로 1화면·시각물·긴 섹션·`.wrap` 정렬 등 랜딩 페이지 규칙이며, 별도로 실제 콘텐츠에 관한 제목·CTA·버튼 스타일 지적도 있다. 이 gate 실행에서 320px overflow와 tap-size FAIL은 없었다. 이 작업 범위에서는 사이트 전체 재디자인이나 gate 상태의 강제 완료를 하지 않고 잔여 지적을 공개한다.
 - 기존 도구 카탈로그 finish gate는 `dist/tools/index.html` 대상으로 3라운드째 `GATE: OPEN 24`로 끝났다. 이 결과는 요청 게시판/저자 페이지 gate가 아니며 해당 marker의 라운드는 소진되어 재실행하지 않는다.
-- 새 요청 게시판 finish gate 기록은 1라운드 `FAIL 50`, 2라운드 `FAIL 20`, 3라운드 `OPEN 16`이다. 마지막 기록에는 layout checker의 root 경로 오류도 있고 현재 소스/빌드와 일치하지 않는다. marker가 round 3/3으로 종료되어 재무장하지 않았다. 현재 빌드에서 다시 실행한 `consistency --quick`은 1440px·390px·320px 모두 0 FAIL, `layout/check`는 1440·1024·820·768·390에서 findings 0, `copy-lint`는 0 FAIL/0 WARN다. 현재 남은 checker WARN은 로컬 Supabase API 실패, recent/footer 경계 간격, footer 빈 공간이다.
-- 요청 게시판 hero의 UI mock을 `.wrap` 안의 단일 `.hero-text` grid로 정렬하고 회귀 assertion을 추가했다. 768–820px에서 sparse였던 recent-board preview도 실제 높이를 확보해 해결했다. 현재 moments 라이브러리 사본은 skill 원본과 `dist`까지 바이트 단위로 일치한다.
+- 새 요청 게시판 finish gate 기록은 1라운드 `FAIL 50`, 2라운드 `FAIL 20`, 3라운드 `OPEN 16`이다. 마지막 기록에는 layout checker의 root 경로 오류와 이전 소스 스냅샷이 포함되어 있다. marker가 round 3/3으로 종료되어 재무장하거나 재실행하지 않았다.
+- 요청 게시판 hero의 UI mock은 `.wrap` 안의 단일 `.hero-text` grid로 정렬했다. 태블릿 mock/행 기준선, 모바일 footer 높이, 320px hero와 폼 높이를 후속 조정했다. 기존 네 필수 동의와 submit 요소를 form 안에 유지했으며 `#request-submit`, 요청 입력 필드, Supabase 처리와 이메일 공개 경계는 변경하지 않았다.
+- moments 라이브러리 원본과 `dist` 사본은 바이트 단위로 일치한다. gate용 격리 페이지에는 최종 요청 HTML/CSS만 동기화했고 gate 상태 파일은 보존했다.
+- 최종 `layout/check.mjs`는 1440/1024/820/768/390/320px 여섯 크기 모두 findings 0이다. 최종 `copy-lint`는 0 FAIL/0 WARN이다. 최종 consistency는 요청 폼·form-send·320px overflow/collision/tap-size 검사에서 통과했고, 공용 도구 카탈로그 선택자(`.catalog-hero-preview`/`.catalog-preview-refresh`)의 focus-ring 검사 1건이 남는다. 이 선택자는 요청 페이지에서 사용하지 않아 별도 카탈로그 코드는 수정하지 않았다. 결과·캡처는 `.taste-skill/gate-request-redesign/consistency-release/`, `layout-release/`, `perf-release.json`, `shots/*-final-result.png`에 있다.
+- `perf.mjs`의 성능·레이아웃 지표는 통과했지만 1440px/390px에서 각각 두 건의 공개 게시판 API 요청이 `ERR_FAILED`여서 전체 결과는 FAIL이다. consistency에서도 API 목록 요청을 불러오지 못했다. 이 환경에서 운영 게시/답글을 보내지 않았다.
+- 마지막 전체 `npm run check`는 format, lint, typecheck, build(125개 파일, SEO 33페이지)와 `verify:tools`까지 모두 통과했다. 그 전에 별도로 실행한 build 한 번은 `blog/articles/agents-need-a-judge.md`의 status 검사에서 중단됐지만 이후 전체 check에서는 통과했으며, 이 요청에서는 블로그 파일을 수정하지 않았다.
 - Supabase Smart CDN 공식 문서는 Storage 자산용이며 PostgREST/Edge Function API의 일반 CDN 캐시가 아니다. 현 프로젝트는 Free 플랜이다. 응답 대기 중 UI는 로컬 캐시와 짧은 GET `Cache-Control` 수명으로 줄인다.
 - 최초 CLI audit는 `Invalid access token`이었으나 Production Dashboard를 통해 기본 migration/function을 적용했다. 새 일괄 조회수 migration과 함수 업데이트는 아직 원격 배포하지 않았다.
 - `legal/policies/{ko,en,zh}.json`은 실제 코드에서 확인한 필드, Supabase Mumbai, Resend 미국 메일 알림에 맞춘 정책 초안이다. 법률 적합성 보장은 아니며, 공개 배포 전 국외 이전 근거/제공자 계약/실제 보유·삭제 절차를 운영자와 법률 전문가가 확인해야 한다.
 - CI 재현 중 Prettier가 원본 바이트를 보존해야 하는 vendored `tools/assets/moments/lib.js`를 포맷 대상으로 보고, ESLint가 로컬 `.taste-skill/` Chrome 프로필·벤더 번들을 앱 코드로 검사하는 문제가 확인되었다. 해당 경로만 명시적으로 제외했으며 앱 소스에는 기존 전체 규칙을 유지한다.
-- 최종 `npm run check`, Supabase 함수 `deno check`, `git diff --check`, GitHub CI `check`는 통과했다. Cloudflare Workers 미리보기는 빌드 후 `npx wrangler preview`에서 Wrangler 설정의 `previews` 블록 누락으로 실패했다. 미리보기 배포 설정 변경과 재시도는 하지 않았다.
+- 최종 `npm run check`, Supabase 함수 `deno check`, `git diff --check`, GitHub CI `check`는 통과했다. Cloudflare Workers 미리보기는 빌드 뒤 Wrangler 설정의 `previews` 블록 누락으로 실패해 `wrangler.jsonc`에 `dist/` 정적 자산 및 빈 `previews` 설정을 추가했다. PR 미리보기로 설정을 확인하며 Production 배포는 하지 않는다.
 - 게시판 최신 렌더는 `.taste-skill/request-board-final-{1440,390}.png`, 정지된 무테두리 새로고침 아이콘은 `.taste-skill/tools-refresh-static-{1440,390}.png`에 저장했다. 로컬 게시판 API가 `ERR_FAILED`여서 캡처에는 정상 unavailable 상태가 보였고, 게시/답글을 보내지 않았다.
 - PR #6에는 데스크톱·모바일 캡처를 첨부하지 못했다. 캡처는 로컬 `.taste-skill/`에 보관되어 있고 GitHub 브라우저 세션은 로그아웃 상태였다.
 
@@ -123,3 +127,15 @@
 - [x] `npm run build`, `npm run verify:tools`, 변경 파일 Prettier/ESLint, `npm run typecheck`, `git diff --check` 통과
 - [x] 블로그 목록 1440px·390px 렌더 확인
 - `blog/editorial-state.json`은 변경하지 않음. 커밋·PR은 완료했으며 실제 사이트/Supabase Production 배포는 하지 않음
+
+### 9. 요청 게시판 UI 재설계와 최종 검증 (2026-12-11)
+
+- [x] `white-link-blue` 팔레트, Outfit + DM Mono, solid 버튼, request-board UI hero, `letters-assemble` consent heading 적용
+- [x] 데스크톱·태블릿·모바일 1440/1024/820/768/390/320px 렌더 캡처 및 확인
+- [x] 320px hero fold 및 폼 높이 문제 조정; `layout/check.mjs` 여섯 크기 모두 findings 0
+- [x] `copy-lint` 0 FAIL/0 WARN; consistency 폼·form-send·overflow·tap-size·collision 검사 통과
+- [x] 요청 HTML/CSS를 gate용 격리 산출물에 동기화; gate 상태와 기존 작업 파일 보존
+- [x] 최종 `npm run check` 통과 (format, lint, typecheck, build 125 files/SEO 33 pages, `verify:tools`)
+- [x] 두 Supabase Edge Function `deno check`와 `git diff --check` 통과
+- [ ] Finish gate는 `GATE: OPEN 16` (round 3/3)이며, 추가 실행·재설정하지 않음. 현재 consistency 잔여 FAIL은 공유 stylesheet의 catalog focus-ring 1건
+- [ ] 실 Supabase API가 `ERR_FAILED`인 환경에서 live board read/write를 확인할 수 없음; perf 결과도 해당 요청 실패 때문에 전체 FAIL

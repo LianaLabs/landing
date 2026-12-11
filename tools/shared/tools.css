@@ -4353,8 +4353,72 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
 }
 
 @media (max-width: 380px) {
+  .request-board-page .tool-hero.request-hero {
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  .request-board-page .request-hero-content {
+    gap: 12px;
+    padding-top: 72px;
+  }
+
   .request-board-page .request-hero h1 {
     font-size: 36px;
+  }
+
+  .request-board-page .request-hero .hero-description {
+    margin-top: 10px;
+  }
+
+  .request-board-page .request-board-fact {
+    margin-top: 8px;
+  }
+
+  .request-board-page .request-hero-actions {
+    margin-top: 12px;
+  }
+
+  .request-board-page .request-hero-visual {
+    min-height: 160px;
+    margin: 12px 0 8px;
+  }
+
+  .request-board-page .request-compose-section {
+    padding-block: 44px 24px;
+  }
+
+  .request-board-page .request-form-visual,
+  .request-board-page .request-privacy-visual {
+    display: none;
+  }
+
+  .request-board-page .request-consent-section {
+    margin-top: 18px;
+  }
+
+  .request-board-page .request-consent-section .mo-la__type {
+    font-size: 34px;
+  }
+
+  .request-board-page .request-consent-layout {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .request-board-page .request-consent-controls {
+    gap: 4px;
+  }
+
+  .request-board-page .request-consent {
+    min-height: 44px;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .request-board-page .request-consent input {
+    width: 20px;
+    height: 20px;
   }
 
   .request-board-page .request-board-visual > div {
@@ -4375,7 +4439,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
   }
 
   .request-board-page .request-hero-visual {
-    min-height: 194px;
+    min-height: 160px;
   }
 }
 
