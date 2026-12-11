@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Make colored QR codes, Micro QR codes, and common barcodes locally in your browser."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="QR & Barcode Generator | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Create downloadable QR codes, Micro QR codes, and barcodes in your browser."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>QR & Barcode Generator | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/qr-code-generator/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/qr-code-generator.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to QR and barcode generator</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">QR &amp; Barcode Generator</span>
+        </nav>
+        <p class="eyebrow">Images · Free browser tool</p>
+        <h1 id="page-title">QR &amp; Barcode Generator</h1>
+        <p class="hero-description">
+          Make standard and Micro QR codes, or create common barcodes from text and product numbers.
+        </p>
+        <span class="local-note">Your content stays in this browser</span>
+      </section>
+
+      <section class="tool-workspace" aria-label="QR and barcode generator workspace">
+        <div class="workspace-toolbar">
+          <strong>Code workspace</strong>
+          <p>Codes are generated on this device. Use strong contrast for reliable scanning.</p>
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading">
+              <label for="qr-input">Text, URL, or product number</label>
+            </div>
+            <textarea
+              class="tool-textarea qr-input"
+              id="qr-input"
+              spellcheck="false"
+              autocapitalize="off"
+              aria-describedby="qr-status qr-limit qr-contrast-note"
+            ></textarea>
+            <div class="qr-controls">
+              <label class="sort-control" for="qr-size">
+                <span>Output size</span>
+                <select id="qr-size">
+                  <option value="256">256 px</option>
+                  <option value="384" selected>384 px</option>
+                  <option value="512">512 px</option>
+                </select>
+              </label>
+              <span class="panel-meta" id="qr-limit">Standard QR · up to 106 UTF-8 bytes</span>
+            </div>
+            <div class="qr-options">
+              <label for="qr-type"
+                >Code type
+                <select id="qr-type">
+                  <option value="qrcode">Standard QR</option>
+                  <option value="microqrcode">Micro QR</option>
+                  <option value="code128">Code 128</option>
+                  <option value="code39">Code 39</option>
+                  <option value="ean13">EAN-13</option>
+                  <option value="ean8">EAN-8</option>
+                  <option value="upca">UPC-A</option>
+                </select>
+              </label>
+              <label for="qr-foreground"
+                >Code color
+                <input id="qr-foreground" type="color" value="#111111" />
+              </label>
+              <label for="qr-background"
+                >Background color
+                <input id="qr-background" type="color" value="#ffffff" />
+              </label>
+              <p class="qr-contrast-note" id="qr-contrast-note" role="status">
+                Dark code on a light background scans most reliably.
+              </p>
+            </div>
+            <div class="workspace-actions">
+              <button class="tool-button tool-button--primary" id="generate-qr" type="button">
+                Generate code
+              </button>
+              <button class="tool-button" id="load-qr-example" type="button">Load example</button>
+              <button class="tool-button" id="clear-qr" type="button">Clear</button>
+            </div>
+            <p class="tool-status" id="qr-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="workspace-panel qr-output-panel">
+            <div class="panel-heading"><h2 id="qr-output-heading">Generated code</h2></div>
+            <div class="qr-output" aria-labelledby="qr-output-heading">
+              <p class="qr-placeholder" id="qr-placeholder">Your QR code will appear here.</p>
+              <canvas id="qr-canvas" width="384" height="384" role="img" hidden></canvas>
+            </div>
+            <div class="workspace-actions">
+              <button class="tool-button" id="download-qr" type="button" disabled>
+                Download PNG
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-content" aria-label="QR and barcode generator information">
+        <div>
+          <h2>QR codes and barcodes</h2>
+          <p>
+            Choose a code type, enter text or a product number, set colors, and download the result
+            as a PNG. Generation stays in this browser.
+          </p>
+          <h3>Supported formats and scanning</h3>
+          <p>
+            Standard QR codes support up to 106 UTF-8 bytes. Micro QR is intended for shorter
+            content. Barcodes include Code 128, Code 39, EAN-13, EAN-8, and UPC-A. Product formats
+            validate their expected digits and check values. Keep dark modules on a light background
+            and test the downloaded image with the scanners you plan to use.
+          </p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/format-converter/">Format Converter <span aria-hidden="true">→</span></a>
+          <a href="/tools/markdown-preview/">Markdown Preview <span aria-hidden="true">→</span></a>
+          <a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

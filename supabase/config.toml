@@ -1,0 +1,7 @@
+project_id = "pdoqzwpmvpbvstesuinq"
+
+[functions.chat-inbox]
+verify_jwt = true
+
+[functions.public-content]
+verify_jwt = true

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Convert UTF-8 text and Base64 locally in your browser." />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Base64 Converter | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Convert UTF-8 text and Base64 locally in your browser."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>Base64 Converter | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/base64-converter/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/base64-converter.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to base64 converter</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">Base64 Converter</span>
+        </nav>
+        <p class="eyebrow">Data · Free browser tool</p>
+        <h1 id="page-title">Base64 Converter</h1>
+        <p class="hero-description">
+          Encode UTF-8 text as Base64 or decode Base64 back into readable text.
+        </p>
+        <span class="local-note">Runs in this browser</span>
+      </section>
+      <section class="tool-workspace" aria-label="Base64 conversion workspace">
+        <div class="workspace-toolbar">
+          <strong>Base64 workspace</strong
+          ><label class="sort-control" for="base64-mode"
+            ><span>Action</span
+            ><select id="base64-mode">
+              <option value="encode">Encode text</option>
+              <option value="decode">Decode Base64</option>
+            </select></label
+          >
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="base64-input">Text or Base64 input</label></div>
+            <textarea
+              class="tool-textarea"
+              id="base64-input"
+              spellcheck="false"
+              autocapitalize="off"
+              aria-describedby="base64-status"
+            ></textarea>
+            <div class="workspace-actions">
+              <button class="tool-button tool-button--primary" id="convert-base64" type="button">
+                Convert</button
+              ><button class="tool-button" id="base64-example" type="button">Load example</button
+              ><button class="tool-button" id="clear-base64" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="workspace-panel">
+            <div class="panel-heading"><h2 id="base64-output-heading">Result</h2></div>
+            <pre
+              class="tool-output utility-output"
+              id="base64-output"
+              role="region"
+              aria-labelledby="base64-output-heading"
+            ></pre>
+            <div class="workspace-actions">
+              <button class="tool-button" id="copy-base64" type="button" disabled>
+                Copy result
+              </button>
+            </div>
+            <p class="tool-status" id="base64-status" role="status" aria-live="polite">
+              Choose an action, then convert the text.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="tool-content" aria-label="Base64 Converter information">
+        <div>
+          <h2>Base64 for UTF-8 text</h2>
+          <p>
+            Text is encoded as UTF-8 bytes before Base64 conversion. Decoding accepts standard
+            Base64 with padding and reports bytes that are not valid UTF-8.
+          </p>
+          <h3>What stays local?</h3>
+          <p>Encoding and decoding happen in this browser. Your input is not sent to a server.</p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/url-encoder/">URL Encoder & Decoder <span aria-hidden="true">→</span></a
+          ><a href="/tools/format-converter/">Format Converter <span aria-hidden="true">→</span></a
+          ><a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

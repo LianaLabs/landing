@@ -1,7 +1,6 @@
 export interface BusinessInfo {
   legalName: string;
   representative: string;
-  registrationNumber: string;
   address: string;
   email: string;
 }
@@ -14,8 +13,7 @@ declare global {
 
 export const BUSINESS_INFO: BusinessInfo = {
   legalName: 'Liana Labs',
-  representative: 'TBD',
-  registrationNumber: 'TBD',
-  address: 'TBD',
-  email: 'lianalabs.admin@gmail.com',
+  representative: 'Sungwon Choi',
+  address: 'Teheran-ro 70-gil, Gangnam-gu, Seoul',
+  email: 'boyd@lianalabs.org',
 };

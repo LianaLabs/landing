@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Generate cryptographically random version 4 UUIDs in your browser."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UUID Generator | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Generate cryptographically random version 4 UUIDs in your browser."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>UUID Generator | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/uuid-generator/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/uuid-generator.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to uuid generator</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">UUID Generator</span>
+        </nav>
+        <p class="eyebrow">Development · Free browser tool</p>
+        <h1 id="page-title">UUID Generator</h1>
+        <p class="hero-description">
+          Generate random version 4 UUIDs with the browser’s secure random number generator.
+        </p>
+        <span class="local-note">Runs in this browser</span>
+      </section>
+      <section class="tool-workspace" aria-label="UUID generator workspace">
+        <div class="workspace-toolbar">
+          <strong>Version 4 UUIDs</strong>
+          <p>Generated with crypto.getRandomValues.</p>
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="uuid-count">Number of UUIDs</label></div>
+            <label class="sort-control" for="uuid-count"
+              ><span>Generate</span
+              ><select id="uuid-count">
+                <option value="1">1 UUID</option>
+                <option value="5" selected>5 UUIDs</option>
+                <option value="10">10 UUIDs</option>
+                <option value="25">25 UUIDs</option>
+                <option value="50">50 UUIDs</option>
+              </select></label
+            >
+            <div class="workspace-actions">
+              <button class="tool-button tool-button--primary" id="generate-uuids" type="button">
+                Generate UUIDs
+              </button>
+            </div>
+            <p class="tool-status" id="uuid-status" role="status" aria-live="polite">
+              Generate secure random version 4 UUIDs.
+            </p>
+          </div>
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="uuid-output">Generated UUIDs</label></div>
+            <textarea
+              class="tool-textarea utility-output"
+              id="uuid-output"
+              readonly
+              spellcheck="false"
+              aria-describedby="uuid-status"
+            ></textarea>
+            <div class="workspace-actions">
+              <button class="tool-button" id="copy-uuids" type="button" disabled>Copy UUIDs</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="tool-content" aria-label="UUID Generator information">
+        <div>
+          <h2>Random version 4 identifiers</h2>
+          <p>
+            Each identifier is generated with the browser’s cryptographically secure random number
+            generator and formatted as a UUID version 4.
+          </p>
+          <h3>Generated on demand</h3>
+          <p>
+            UUIDs are created locally when you select Generate. The page does not send or store
+            them.
+          </p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/timestamp-converter/"
+            >Timestamp Converter <span aria-hidden="true">→</span></a
+          ><a href="/tools/javascript-playground/"
+            >JavaScript Playground <span aria-hidden="true">→</span></a
+          ><a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

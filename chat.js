@@ -7,15 +7,15 @@
  * and agent replies are polled back into this panel. Until then the widget
  * is fully usable locally and says so instead of pretending to deliver.
  */
-const SUPABASE_URL = 'https://pdoqzwpmvpbvstesuinq.supabase.co';
-const SUPABASE_ANON_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkb3F6d3BtdnBidnN0ZXN1aW5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODEzMTAsImV4cCI6MjExMjI1NzMxMH0.NDyHI-QSbOJfupy43i4p1qGvg7cWLB_PsViZ_BtPzAg';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-client.js';
 const STORAGE_KEY = 'liana.chat.v1';
 const POLL_MS = 30000;
+const PRIVACY_NOTICE_VERSION = '2026-12-11';
+const BUSINESS_EMAIL = 'boyd@lianalabs.org';
 
 /** @typedef {'user' | 'agent' | 'system'} ChatRole */
 /** @typedef {{ id: string, role: ChatRole, text: string, ts: number }} ChatMessage */
-/** @typedef {{ activeEmail: string, byEmail: Record<string, ChatMessage[]>, conversationIdByEmail: Record<string, string>, lastReadTs: number }} ChatState */
+/** @typedef {{ activeEmail: string, byEmail: Record<string, ChatMessage[]>, conversationIdByEmail: Record<string, string>, lastReadTs: number, privacyConsentAt: number, internationalTransferConsentAt: number, privacyNoticeVersion: string }} ChatState */
 
 const fab = /** @type {HTMLButtonElement} */ (document.getElementById('chatFab'));
 const panel = /** @type {HTMLElement} */ (document.getElementById('chatPanel'));
@@ -29,6 +29,12 @@ const changeEmailButton = /** @type {HTMLButtonElement} */ (
 const emailForm = /** @type {HTMLFormElement} */ (document.getElementById('chatEmailForm'));
 const emailInput = /** @type {HTMLInputElement} */ (document.getElementById('chatEmail'));
 const emailError = /** @type {HTMLElement} */ (document.getElementById('chatEmailError'));
+const privacyConsent = /** @type {HTMLInputElement} */ (
+  document.getElementById('chatPrivacyConsent')
+);
+const transferConsent = /** @type {HTMLInputElement} */ (
+  document.getElementById('chatTransferConsent')
+);
 const mainView = /** @type {HTMLElement} */ (document.getElementById('chatMain'));
 const messagesEl = /** @type {HTMLElement} */ (document.getElementById('chatMessages'));
 const sendForm = /** @type {HTMLFormElement} */ (document.getElementById('chatSendForm'));
@@ -45,7 +51,15 @@ function createId() {
 
 /** @returns {ChatState} */
 function emptyState() {
-  return { activeEmail: '', byEmail: {}, conversationIdByEmail: {}, lastReadTs: 0 };
+  return {
+    activeEmail: '',
+    byEmail: {},
+    conversationIdByEmail: {},
+    lastReadTs: 0,
+    privacyConsentAt: 0,
+    internationalTransferConsentAt: 0,
+    privacyNoticeVersion: '',
+  };
 }
 
 /** @returns {ChatState} */
@@ -63,6 +77,13 @@ function loadState() {
           ? parsed.conversationIdByEmail
           : {},
       lastReadTs: typeof parsed.lastReadTs === 'number' ? parsed.lastReadTs : 0,
+      privacyConsentAt: typeof parsed.privacyConsentAt === 'number' ? parsed.privacyConsentAt : 0,
+      internationalTransferConsentAt:
+        typeof parsed.internationalTransferConsentAt === 'number'
+          ? parsed.internationalTransferConsentAt
+          : 0,
+      privacyNoticeVersion:
+        typeof parsed.privacyNoticeVersion === 'string' ? parsed.privacyNoticeVersion : '',
     };
   } catch {
     return emptyState();
@@ -71,6 +92,14 @@ function loadState() {
 
 let state = loadState();
 let isOpen = false;
+
+function hasCurrentConsent() {
+  return Boolean(
+    state.privacyConsentAt &&
+    state.internationalTransferConsentAt &&
+    state.privacyNoticeVersion === PRIVACY_NOTICE_VERSION,
+  );
+}
 
 function saveState() {
   try {
@@ -112,7 +141,7 @@ function renderMessages() {
     row.className = `chat-row chat-row--${message.role}`;
     const bubble = document.createElement('div');
     bubble.className = 'chat-bubble';
-    bubble.textContent = message.text;
+    appendBusinessEmailLink(bubble, message.text);
     const time = document.createElement('span');
     time.className = 'chat-time';
     time.textContent = new Date(message.ts).toLocaleTimeString([], {
@@ -125,6 +154,24 @@ function renderMessages() {
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
+/**
+ * @param {HTMLElement} target
+ * @param {string} text
+ */
+function appendBusinessEmailLink(target, text) {
+  target.replaceChildren();
+  const emailIndex = text.indexOf(BUSINESS_EMAIL);
+  if (emailIndex < 0) {
+    target.textContent = text;
+    return;
+  }
+  target.append(document.createTextNode(text.slice(0, emailIndex)));
+  const link = document.createElement('a');
+  link.href = `mailto:${BUSINESS_EMAIL}`;
+  link.textContent = BUSINESS_EMAIL;
+  target.append(link, document.createTextNode(text.slice(emailIndex + BUSINESS_EMAIL.length)));
+}
+
 function updateBadge() {
   const unread = state.activeEmail
     ? activeMessages().filter(message => message.role === 'agent' && message.ts > state.lastReadTs)
@@ -135,16 +182,17 @@ function updateBadge() {
 }
 
 function syncView() {
-  const hasEmail = Boolean(state.activeEmail);
+  const hasEmail = Boolean(state.activeEmail && hasCurrentConsent());
   emailForm.hidden = hasEmail;
   mainView.hidden = !hasEmail;
   metaRow.hidden = !hasEmail;
   emailLabel.textContent = state.activeEmail;
-  helperEl.textContent = hasEmail
+  const helperText = hasEmail
     ? isConfigured()
       ? 'Replies from us appear in this chat.'
-      : 'Chat is not connected yet — please email lianalabs.admin@gmail.com.'
+      : `Chat is not connected yet — please email ${BUSINESS_EMAIL}.`
     : '';
+  appendBusinessEmailLink(helperEl, helperText);
   renderMessages();
   updateBadge();
 }
@@ -160,7 +208,7 @@ function setOpen(open) {
     state.lastReadTs = Date.now();
     saveState();
     syncView();
-    if (state.activeEmail) {
+    if (state.activeEmail && hasCurrentConsent()) {
       textInput.focus();
       void pollReplies();
     } else {
@@ -173,7 +221,13 @@ function setOpen(open) {
 
 /** @param {string} value */
 function isValidEmail(value) {
-  return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  return (
+    value.length <= 254 &&
+    !value.includes('..') &&
+    /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,63}$/iu.test(
+      value,
+    )
+  );
 }
 
 /**
@@ -194,6 +248,11 @@ async function sendToEdgeFunction(message) {
       email: state.activeEmail,
       text: message.text,
       clientId: message.id,
+      privacyConsent: true,
+      internationalTransferConsent: true,
+      privacyNoticeVersion: state.privacyNoticeVersion,
+      privacyConsentAt: new Date(state.privacyConsentAt).toISOString(),
+      internationalTransferConsentAt: new Date(state.internationalTransferConsentAt).toISOString(),
     }),
   });
   if (!response.ok) throw new Error(`send failed: ${response.status}`);
@@ -207,11 +266,15 @@ async function sendToEdgeFunction(message) {
 
 /** Poll the Edge Function for agent replies addressed to the active email. */
 async function pollReplies() {
-  if (!isConfigured() || !state.activeEmail) return;
+  const conversationId = state.conversationIdByEmail[state.activeEmail];
+  if (!isConfigured() || !state.activeEmail || !hasCurrentConsent() || !conversationId) {
+    return;
+  }
   try {
-    const params = new URLSearchParams({ email: state.activeEmail });
-    const conversationId = state.conversationIdByEmail[state.activeEmail];
-    if (conversationId) params.set('conversationId', conversationId);
+    const params = new URLSearchParams({
+      email: state.activeEmail,
+      conversationId,
+    });
     const response = await fetch(`${SUPABASE_URL}/functions/v1/chat-inbox?${params.toString()}`, {
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -259,17 +322,34 @@ for (const opener of document.querySelectorAll('[data-chat-open]')) {
 
 emailForm.addEventListener('submit', event => {
   event.preventDefault();
+  emailInput.value = emailInput.value.trim();
   const email = emailInput.value.trim().toLowerCase();
-  if (!isValidEmail(email)) {
+  if (!emailInput.checkValidity() || !isValidEmail(email)) {
     emailError.textContent = 'Enter a valid email address, like you@example.com.';
     emailError.hidden = false;
     emailInput.setAttribute('aria-invalid', 'true');
     emailInput.focus();
     return;
   }
+  if (!privacyConsent.checked) {
+    emailError.textContent = 'Please read the Privacy Notice and consent to chat data use.';
+    emailError.hidden = false;
+    privacyConsent.focus();
+    return;
+  }
+  if (!transferConsent.checked) {
+    emailError.textContent =
+      'Please consent to the stated overseas data processing to start a chat.';
+    emailError.hidden = false;
+    transferConsent.focus();
+    return;
+  }
   emailError.hidden = true;
   emailInput.removeAttribute('aria-invalid');
   state.activeEmail = email;
+  state.privacyConsentAt = Date.now();
+  state.internationalTransferConsentAt = Date.now();
+  state.privacyNoticeVersion = PRIVACY_NOTICE_VERSION;
   const existing = state.byEmail[email];
   if (!Array.isArray(existing)) state.byEmail[email] = [];
   const messages = state.byEmail[email];
@@ -290,6 +370,8 @@ emailForm.addEventListener('submit', event => {
 
 changeEmailButton.addEventListener('click', () => {
   emailInput.value = state.activeEmail;
+  privacyConsent.checked = false;
+  transferConsent.checked = false;
   state.activeEmail = '';
   saveState();
   syncView();
@@ -305,17 +387,14 @@ sendForm.addEventListener('submit', async event => {
   if (!isConfigured()) {
     appendMessage(
       'system',
-      'This chat is not connected yet — please email lianalabs.admin@gmail.com with the same message.',
+      `This chat is not connected yet — please email ${BUSINESS_EMAIL} with the same message.`,
     );
     return;
   }
   try {
     await sendToEdgeFunction(message);
   } catch {
-    appendMessage(
-      'system',
-      'That message did not go through. Please email lianalabs.admin@gmail.com.',
-    );
+    appendMessage('system', `That message did not go through. Please email ${BUSINESS_EMAIL}.`);
   }
 });
 

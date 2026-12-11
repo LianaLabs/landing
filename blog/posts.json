@@ -1,0 +1,289 @@
+[
+  {
+    "slug": "before-ai-agent-account-access",
+    "title": "Before You Connect an AI Agent to Your Real Accounts",
+    "author": "Boyd",
+    "description": "A practical permission checklist for letting an AI agent read or act in email, code, and other personal accounts.",
+    "image": "/blog/images/before-ai-agent-account-access.jpg",
+    "imageAlt": "A laptop with access settings beside a key and notebook",
+    "category": "Privacy and security",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "OWASP LLM01:2025 Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "title": "IETF RFC 9700: Best Current Practice for OAuth 2.0 Security",
+        "url": "https://www.rfc-editor.org/rfc/rfc9700.html"
+      },
+      {
+        "title": "GitHub Docs: Managing your personal access tokens",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      },
+      {
+        "title": "MCP security best practices",
+        "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+      }
+    ]
+  },
+  {
+    "slug": "gestalt-design-benchmark",
+    "title": "Gestalt's Design-Benchmark Lead Is a Signal, Not a Verdict",
+    "author": "Boyd",
+    "description": "A December snapshot of Gestalt's design ranking, what its different scores measure, and what the benchmark cannot establish.",
+    "image": "/blog/images/gestalt-design-benchmark.jpg",
+    "imageAlt": "A product designer comparing interface mockups on a monitor",
+    "category": "AI tools",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 4,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Ben South’s Gestalt introduction",
+        "url": "https://x.com/bnj/status/2128237377483350340"
+      },
+      {
+        "title": "Gestalt Early Access Program",
+        "url": "https://gestalt.stream/eap"
+      },
+      {
+        "title": "Frontier Design live leaderboard",
+        "url": "https://contralabs.com/frontierdesign/leaderboard"
+      },
+      {
+        "title": "Frontier Design methodology",
+        "url": "https://contralabs.com/frontierdesign/methodology"
+      },
+      {
+        "title": "Contra Labs research report, November 18, 2026",
+        "url": "https://contralabs.com/research/frontier-design-benchmark"
+      }
+    ]
+  },
+  {
+    "slug": "agents-need-a-judge",
+    "title": "AI Agents Need a Judge After They Finish the Job",
+    "author": "Boyd",
+    "description": "Grafana's new decision and observability models point to a separate layer for checking agent outcomes—not just generating them.",
+    "image": "/blog/images/agents-need-a-judge.svg",
+    "imageAlt": "A workflow diagram routes agent outcomes through a judge to pass or human review",
+    "category": "AI infrastructure",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Grafana AI models: Gavel-1 and O11y-1 Flash",
+        "url": "https://grafana.com/ai/models/"
+      },
+      {
+        "title": "o11y-bench",
+        "url": "https://o11ybench.ai/"
+      },
+      {
+        "title": "Grafana O11y-1 Flash model weights",
+        "url": "https://huggingface.co/grafanalabs/o11y-1-flash"
+      },
+      {
+        "title": "Grafana Gavel-1 Flash model weights",
+        "url": "https://huggingface.co/grafanalabs/gavel-1-flash"
+      },
+      {
+        "title": "Grafana Gavel-1 Nano model weights",
+        "url": "https://huggingface.co/grafanalabs/gavel-1-nano"
+      }
+    ]
+  },
+  {
+    "slug": "ai-credits-runway",
+    "title": "AI Credits Can Buy Experiments, Not Product-Market Fit",
+    "author": "Boyd",
+    "description": "How founders can use promotional AI credits without mistaking a temporary subsidy for sustainable unit economics.",
+    "image": "/blog/images/ai-credits-runway.svg",
+    "imageAlt": "A chart contrasts a declining promotional credit balance with ongoing cost per accepted task",
+    "category": "Startups",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Grok for Startups",
+        "url": "https://grok.com/startups"
+      },
+      {
+        "title": "Grok for Startups Program Terms",
+        "url": "https://spacexsi.com/legal/startup-program-terms"
+      }
+    ]
+  },
+  {
+    "slug": "december-2026-ai-model-benchmarks",
+    "title": "December 2026 AI Benchmarks: The Leaderboard Depends on the Job",
+    "author": "Boyd",
+    "description": "A dated snapshot across broad model intelligence, real-world agent work, design, and specialist evaluations—and why their scores cannot be collapsed into one winner.",
+    "image": "/blog/images/december-2026-ai-model-benchmarks.svg",
+    "imageAlt": "Four independent scorecards for intelligence, agent tasks, design preference, and deployment cost",
+    "category": "AI benchmarks",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 4,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Artificial Analysis LLM leaderboard",
+        "url": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      {
+        "title": "Artificial Analysis benchmarking methodology",
+        "url": "https://artificialanalysis.ai/methodology"
+      },
+      {
+        "title": "Grafana o11y-bench",
+        "url": "https://o11ybench.ai/"
+      },
+      {
+        "title": "Grafana AI models and O11y-1 Flash results",
+        "url": "https://grafana.com/ai/models/"
+      },
+      {
+        "title": "Contra Labs Frontier Design live leaderboard",
+        "url": "https://contralabs.com/frontierdesign/leaderboard"
+      },
+      {
+        "title": "Contra Labs Frontier Design research report",
+        "url": "https://contralabs.com/research/frontier-design-benchmark"
+      },
+      {
+        "title": "Zyphra ZAYA1.5-8B-Diffusion evaluation",
+        "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+      }
+    ]
+  },
+  {
+    "slug": "small-model-serving-economics",
+    "title": "A Small Model Is Useful Only If the Whole Serving Path Is Cheaper",
+    "author": "Boyd",
+    "description": "What Zyphra's ZAYA1.5 results suggest about model size, active parameters, benchmark averages, and real inference costs.",
+    "image": "/blog/images/small-model-serving-economics.svg",
+    "imageAlt": "A diagram contrasts total and active model parameters with workload, hardware, and operating costs",
+    "category": "AI infrastructure",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "ZAYA1.5-8B-Diffusion release and evaluation",
+        "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+      },
+      {
+        "title": "ZAYA1.5-8B-Diffusion model card",
+        "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion"
+      },
+      {
+        "title": "Zyphra’s 478-prompt agent workload packet",
+        "url": "https://huggingface.co/datasets/Zyphra/prompt-packet"
+      }
+    ]
+  },
+  {
+    "slug": "grok-for-builders-program",
+    "title": "Grok for Builders Is a Program. Grok Build Is the Product.",
+    "author": "Boyd",
+    "description": "What the Grok for Builders application offers, how it differs from Grok Build, and what the December release notes actually changed.",
+    "image": "/blog/images/grok-for-builders-program.jpg",
+    "imageAlt": "A developer reviewing code, terminal, and task panels at a workstation",
+    "category": "AI tools",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Grok for Builders",
+        "url": "https://grok.com/builders"
+      },
+      {
+        "title": "Grok Build release notes",
+        "url": "https://grok.com/product/build/changelog"
+      },
+      {
+        "title": "Grok Build Terminal UI documentation",
+        "url": "https://docs.grok.com/build/overview"
+      }
+    ]
+  },
+  {
+    "slug": "browser-native-document-tools",
+    "title": "A browser-native path from Office file to readable text",
+    "author": "Boyd",
+    "description": "Modern browser APIs make local document workflows more practical, but compression is only one part of safe file handling.",
+    "image": "/blog/images/browser-document-tools.jpg",
+    "imageAlt": "Glasses, marked-up papers, and a laptop on a desk",
+    "category": "Browser platform",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 4,
+    "sources": [
+      {
+        "title": "MDN: DecompressionStream",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream"
+      },
+      {
+        "title": "MDN: DecompressionStream() constructor",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream/DecompressionStream"
+      }
+    ]
+  },
+  {
+    "slug": "mcp-contract-not-permission",
+    "title": "MCP is an integration contract, not a permission system",
+    "author": "Boyd",
+    "description": "The Model Context Protocol standardizes how AI hosts connect to tools and context. Product teams still own consent, authorization, and safe execution.",
+    "image": "/blog/images/mcp-security-boundaries.jpg",
+    "imageAlt": "A laptop displaying a VPN connection beside a plant",
+    "category": "AI infrastructure",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 5,
+    "sources": [
+      {
+        "title": "Model Context Protocol: Specification",
+        "url": "https://modelcontextprotocol.io/specification/2025-06-18"
+      },
+      {
+        "title": "Model Context Protocol: Security best practices",
+        "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices"
+      }
+    ]
+  },
+  {
+    "slug": "token-estimate-is-not-tokenizer",
+    "title": "A token estimate is not a model tokenizer",
+    "author": "Boyd",
+    "description": "Token counts depend on a model’s vocabulary and encoding. A quick counter can help with rough planning, but it should not impersonate an exact count.",
+    "image": "/blog/images/tokenizer-estimates.jpg",
+    "imageAlt": "A close-up of programming code on a computer screen",
+    "category": "AI tools",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 4,
+    "sources": [
+      {
+        "title": "OpenAI tiktoken",
+        "url": "https://github.com/openai/tiktoken"
+      },
+      {
+        "title": "OpenAI Tokenizer",
+        "url": "https://platform.openai.com/tokenizer"
+      }
+    ]
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "htmlLang": "en",
+  "pageTitle": "Terms & Privacy · Liana Labs",
+  "kicker": "Policies",
+  "intro": "These Terms of Use and Privacy Notice explain the rules for Liana Labs websites, browser tools, chat, and the public request board.",
+  "languageLabel": "Language",
+  "updatedLabel": "Last updated",
+  "updatedAt": "December 11, 2026",
+  "controller": {
+    "title": "Privacy contact",
+    "nameLabel": "Controller",
+    "name": "Liana Labs",
+    "representativeLabel": "Representative",
+    "representative": "Sungwon Choi",
+    "addressLabel": "Location",
+    "address": "Teheran-ro 70-gil, Gangnam-gu, Seoul, Republic of Korea",
+    "emailLabel": "Email"
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "intro": "By using this site, you agree to these terms. If you do not agree, do not use the relevant site feature. Mandatory rights under applicable law are not limited by these terms.",
+    "sections": [
+      {
+        "heading": "1. Services and changes",
+        "paragraphs": [
+          "Liana Labs provides information, browser-based tools, chat, and a community request board. We may change, suspend, or discontinue a feature, including for maintenance, security, legal, or operational reasons."
+        ]
+      },
+      {
+        "heading": "2. Browser tools and results",
+        "paragraphs": [
+          "Unless a tool clearly says otherwise, its input is processed in your browser. You are responsible for checking the output before relying on it, especially for important, regulated, financial, or safety-related work. Tools and outputs are provided without a promise of uninterrupted availability, accuracy, or fitness for a particular purpose, to the extent permitted by law."
+        ]
+      },
+      {
+        "heading": "3. Public request board",
+        "paragraphs": [
+          "Your display name, request title, description, and replies are public and may be copied, indexed, or viewed by anyone. Do not submit confidential information, credentials, personal contact details, or material you are not authorized to share. A submission is not confidential and does not create an obligation to build a tool, respond, or meet a particular schedule.",
+          "The email address requested for a new idea is kept out of public board responses and is used only for the follow-up described in the Privacy Notice. It is not used for marketing."
+        ]
+      },
+      {
+        "heading": "4. Your content and permitted use",
+        "paragraphs": [
+          "You keep ownership of content you submit. You confirm that you have the rights and authority to submit it. You grant Liana Labs a non-exclusive, worldwide, royalty-free permission to host, reproduce, format, display, and moderate that content only as reasonably needed to operate, maintain, and protect the site and public board. This permission ends when the content is removed, except for copies retained where law requires or in routine backups for a limited period."
+        ]
+      },
+      {
+        "heading": "5. Acceptable use and moderation",
+        "paragraphs": [
+          "Do not use the site to break the law, infringe rights, harass or threaten others, distribute spam or malware, probe or disrupt systems, evade rate limits, or expose another person’s private information. We may hide, edit for safety, or remove content and restrict access when reasonably necessary to protect users, the service, or legal rights."
+        ]
+      },
+      {
+        "heading": "6. External services",
+        "paragraphs": [
+          "Some features rely on third-party hosting, email, or other services. Those providers operate under their own terms and privacy practices. We do not control services outside Liana Labs, and links to them are provided for convenience."
+        ]
+      },
+      {
+        "heading": "7. Liability",
+        "paragraphs": [
+          "To the maximum extent permitted by law, Liana Labs is not liable for indirect, incidental, special, consequential, exemplary, or punitive loss arising from use of the site or inability to use it. Nothing in these terms excludes or limits liability or a consumer right that cannot lawfully be excluded or limited."
+        ]
+      },
+      {
+        "heading": "8. Responsibility for submissions",
+        "paragraphs": [
+          "You are responsible for your submissions and for loss or claims caused by your unlawful content or intentional misuse, to the extent permitted by law. We may preserve or disclose information when reasonably required to comply with law or protect rights and safety."
+        ]
+      },
+      {
+        "heading": "9. Governing law and updates",
+        "paragraphs": [
+          "These terms are governed by the laws of the Republic of Korea, without removing mandatory protections available to you under applicable law. Disputes are handled by a court with jurisdiction under applicable law. We may update these terms by posting a revised version here; the updated date identifies the current version."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Notice",
+    "intro": "Liana Labs uses information only for the purposes described below. We do not sell personal information or use request-board or chat email addresses for advertising.",
+    "sections": [
+      {
+        "heading": "1. Who is responsible",
+        "paragraphs": [
+          "Liana Labs, represented by Sungwon Choi, is responsible for the information described in this notice. Use the privacy contact shown below to ask a question, exercise a privacy right, withdraw consent, or request deletion."
+        ]
+      },
+      {
+        "heading": "2. Information, purposes, and retention",
+        "paragraphs": [
+          "Public request board: we process your display name, email address, request title and description, consent records, and submission time. Your name and post are shown publicly. Your email is private and is used only to clarify your idea and discuss related requirements. Board email addresses are erased no later than one year after the request is posted; a daily cleanup job is designed to remove expired addresses. Public posts remain until you ask us to remove them or we moderate them.",
+          "Contact page: the form prepares an email draft in your browser. The site does not receive the form fields unless you choose to send the draft from your email app. If received, your name, reply address, project details, and message are used to review and answer the inquiry and are deleted no later than one year after the inquiry is closed, unless a longer period is required by law.",
+          "Chat: we process your email address and message content to provide chat support and replies. A copy may remain in your browser’s local storage until you clear that browser data. When chat is connected, the email and conversation are stored in the service database and are scheduled for deletion after one year without a new message.",
+          "Blog view counts and abuse prevention: a random browser identifier is stored in local storage and transformed before a pseudonymous per-article counter is stored. We also transform an IP address into a keyed hash for rate limiting; the raw IP is not stored by this feature. Pseudonymous view records are retained for up to two years, and rate-limit events are deleted after 24 hours.",
+          "Browser tools: tool inputs and outputs are processed locally in your browser unless the tool page explicitly says otherwise. The tools do not upload the files or text you process."
+        ]
+      },
+      {
+        "heading": "3. Required consent and public content",
+        "paragraphs": [
+          "The request board requires separate confirmation of its terms, consent to publish your display name and request text, consent to use an email for follow-up, and consent to the stated overseas processing. Chat requires consent to use chat information and to its stated overseas processing. If you decline, you can choose not to use that feature; the site does not silently submit the form instead.",
+          "A request’s display name, title, description, and replies are public. Do not put an email address or other personal, confidential, or sensitive information in those public fields. The separate follow-up email field is not returned in public board list or thread responses."
+        ]
+      },
+      {
+        "heading": "4. Service providers and overseas processing",
+        "paragraphs": [
+          "The request board, chat database, and blog view-count service use Supabase. This project is hosted in Mumbai, India. The data sent for those features may include the information listed above and is processed there to provide the relevant feature.",
+          "When chat email alerts are enabled, chat email addresses and message content are sent to Resend (Plus Five Five, Inc.) in the United States so it can deliver an operational notice to Liana Labs. Resend processes that information under its service terms and data-processing terms; its DPA states that customer data is deleted within 90 days after account termination. The request board does not send its private email field to Resend.",
+          "A contact-page draft is sent only if you choose to send it. Your email provider and the recipient’s email provider may process or route that email in locations they determine under their own terms."
+        ]
+      },
+      {
+        "heading": "5. Sharing and security",
+        "paragraphs": [
+          "We use service providers only to operate the features described here and do not sell personal information. We use access controls and server-side credentials to keep private contact fields out of public board reads. No online service can promise absolute security; do not send passwords, payment details, health information, trade secrets, or other sensitive content through public posts or chat."
+        ]
+      },
+      {
+        "heading": "6. Your choices and rights",
+        "paragraphs": [
+          "Subject to applicable law, you may ask to access, correct, delete, or restrict information about you, or withdraw consent for future processing. Withdrawal does not undo processing that already occurred. Asking us to remove a public post does not automatically remove lawful copies made by others or copies temporarily held in backups. We may ask for reasonable information to verify a request before acting."
+        ]
+      },
+      {
+        "heading": "7. Contact and changes",
+        "paragraphs": [
+          "Use the privacy contact below for privacy requests. We will handle requests within the period required by applicable law. We may revise this notice when our practices or legal duties change; the date above shows when this version was updated."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Count words, characters, lines, and estimated reading time in your browser."
+    />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#faf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Word Counter | Liana Labs" />
+    <meta
+      property="og:description"
+      content="Count words, characters, lines, and estimated reading time in your browser."
+    />
+    <meta property="og:image" content="/og-image.webp" />
+    <title>Word Counter | Liana Labs</title>
+    <link
+      rel="canonical"
+      href="https://lianna-labs-studio.sungwon2023353.chatgpt.site/tools/word-counter/"
+    />
+    <link rel="icon" href="/liana-symbol.png" />
+    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/site-header.css" />
+    <link rel="stylesheet" href="/site-footer.css" />
+    <script type="module" src="/tools/features/word-counter.js"></script>
+    <script src="/business-info.js" defer></script>
+  </head>
+  <body class="tools-page" id="top">
+    <header class="site-header nav">
+      <a class="site-skip-link" href="#main">Skip to word counter</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Liana Labs home">
+          <img src="/liana-labs-logo.png" alt="" width="896" height="169" />
+        </a>
+        <div class="site-nav-links">
+          <a href="/#work" data-nav-section>Work</a>
+          <a href="/#process" data-nav-section>Process</a>
+          <a href="/tools/" aria-current="location">Tools</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="wrap tools-wrap">
+      <section class="tool-hero" aria-labelledby="page-title">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+          <a href="/tools/">All tools</a><span aria-hidden="true">/</span
+          ><span aria-current="page">Word Counter</span>
+        </nav>
+        <p class="eyebrow">Text · Free browser tool</p>
+        <h1 id="page-title">Word Counter</h1>
+        <p class="hero-description">
+          Count words, characters, lines, and estimated reading time as you write or edit.
+        </p>
+        <span class="local-note">Your text stays in this browser</span>
+      </section>
+
+      <section class="tool-workspace" aria-label="Word counting workspace">
+        <div class="workspace-toolbar">
+          <strong>Text workspace</strong>
+          <p>Counts update as you type.</p>
+        </div>
+        <div class="workspace-body">
+          <div class="workspace-panel">
+            <div class="panel-heading"><label for="counter-input">Your text</label></div>
+            <textarea
+              class="tool-textarea"
+              id="counter-input"
+              spellcheck="true"
+              aria-describedby="counter-status"
+            ></textarea>
+            <div class="workspace-actions">
+              <button class="tool-button" id="counter-example" type="button">Load example</button>
+              <button class="tool-button" id="counter-clear" type="button">Clear text</button>
+            </div>
+            <p class="tool-status" id="counter-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="workspace-panel">
+            <div class="panel-heading"><h2>Text statistics</h2></div>
+            <div class="counter-stats" aria-live="polite" aria-atomic="true">
+              <div class="counter-stat"><strong id="word-count">0</strong><span>Words</span></div>
+              <div class="counter-stat">
+                <strong id="character-count">0</strong><span>Characters</span>
+              </div>
+              <div class="counter-stat"><strong id="line-count">0</strong><span>Lines</span></div>
+              <div class="counter-stat">
+                <strong id="reading-time">0 min</strong><span>Reading time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-content" aria-label="Word counter information">
+        <div>
+          <h2>How the word count works</h2>
+          <p>
+            Words are groups of non-space characters. Character count includes spaces and
+            punctuation. Reading time is estimated at 200 words per minute and rounded up.
+          </p>
+          <h3>What happens to my text?</h3>
+          <p>
+            All counting happens in this page. Your text is not sent to a server or saved by Liana
+            Labs.
+          </p>
+        </div>
+        <nav class="related-tools" aria-label="Related tools">
+          <h2>Related tools</h2>
+          <a href="/tools/text-case/">Text Case Converter <span aria-hidden="true">→</span></a>
+          <a href="/tools/json-formatter/">JSON Formatter <span aria-hidden="true">→</span></a>
+          <a href="/tools/">Browse all tools <span aria-hidden="true">→</span></a>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
+      <div class="wrap site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-call">
+            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="site-footer-support">
+            <div class="site-footer-info">
+              <p class="site-footer-group-label">Business information</p>
+              <dl class="site-footer-details">
+                <div>
+                  <dt>Business name</dt>
+                  <dd data-business="legalName">Liana Labs</dd>
+                </div>
+                <div>
+                  <dt>Representative</dt>
+                  <dd data-business="representative">Sungwon Choi</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="site-footer-nav">
+              <p class="site-footer-group-label">Explore</p>
+              <nav class="site-footer-links" aria-label="Explore Liana Labs">
+                <a href="/">Studio</a>
+                <a href="/tools/">Tools</a>
+                <a href="/blog/">Blog</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

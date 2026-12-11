@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Measure the product beyond promotional credits</title>
+  <desc id="desc">A temporary credit balance declines over time while the real cost per successful task continues after the credit period ends.</desc>
+  <rect width="1600" height="900" fill="#f3f0e6"/>
+  <rect x="86" y="82" width="1428" height="736" rx="24" fill="#fffdf7" stroke="#e0ddd1" stroke-width="2"/>
+  <text x="142" y="164" fill="#6b796d" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4">A TEMPORARY SUBSIDY</text>
+  <text x="142" y="224" fill="#25372e" font-family="Arial, sans-serif" font-size="38" font-weight="700">Plan for the credit exit</text>
+  <g transform="translate(148 300)">
+    <path d="M0 390V0M0 390h1176" fill="none" stroke="#ccd1c7" stroke-width="3"/>
+    <path d="M0 90h1176M0 190h1176M0 290h1176" fill="none" stroke="#eceee8" stroke-width="2"/>
+    <path d="M30 54c194 18 316 74 480 144s310 118 492 160" fill="none" stroke="#718d76" stroke-width="12" stroke-linecap="round"/>
+    <path d="M1002 356h174" fill="none" stroke="#718d76" stroke-width="12" stroke-linecap="round"/>
+    <path d="M30 246c214-8 337-19 480-29s289-14 492-20 302-4 430-2" fill="none" stroke="#c18a42" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 18"/>
+    <path d="M1002 22v344" fill="none" stroke="#aab3a8" stroke-width="3" stroke-dasharray="8 10"/>
+    <circle cx="1002" cy="359" r="14" fill="#718d76"/>
+    <circle cx="1002" cy="197" r="14" fill="#c18a42"/>
+    <g fill="#718d76">
+      <circle cx="30" cy="54" r="11"/>
+      <circle cx="510" cy="198" r="11"/>
+      <circle cx="1002" cy="358" r="11"/>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">
+      <text x="0" y="440" fill="#707a70">CREDITS START</text>
+      <text x="495" y="440" fill="#707a70">MEASURE REAL USE</text>
+      <text x="1025" y="440" fill="#707a70">CREDITS END</text>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="17" font-weight="700">
+      <text x="30" y="30" fill="#56765d">Temporary balance</text>
+      <text x="760" y="170" fill="#a87537">Cost per accepted task</text>
+    </g>
+  </g>
+  <rect x="1240" y="315" width="204" height="136" rx="16" fill="#f0e4ce"/>
+  <text x="1270" y="361" fill="#8b6532" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">AFTER</text>
+  <text x="1270" y="402" fill="#3d4036" font-family="Arial, sans-serif" font-size="20" font-weight="700">Regular rates</text>
+  <text x="1270" y="431" fill="#6b7168" font-family="Arial, sans-serif" font-size="16">Still worth it?</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Different AI benchmarks measure different jobs</title>
+  <desc id="desc">Four independent scorecards represent model intelligence, agent task completion, design preference, and serving cost, each with its own scale.</desc>
+  <rect width="1600" height="900" fill="#f2f0e7"/>
+  <path d="M0 746c302-86 595-39 843 10 232 45 470 26 757-43v187H0Z" fill="#e7e7db"/>
+  <text x="124" y="160" fill="#6b796d" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4">BENCHMARKS ARE NOT ONE EXAM</text>
+  <text x="124" y="224" fill="#25372e" font-family="Arial, sans-serif" font-size="40" font-weight="700">Different jobs. Different scales.</text>
+  <g>
+    <rect x="124" y="294" width="318" height="420" rx="20" fill="#fffdf7" stroke="#dadfd4" stroke-width="2"/>
+    <rect x="476" y="294" width="318" height="420" rx="20" fill="#fffdf7" stroke="#dadfd4" stroke-width="2"/>
+    <rect x="828" y="294" width="318" height="420" rx="20" fill="#fffdf7" stroke="#dadfd4" stroke-width="2"/>
+    <rect x="1180" y="294" width="296" height="420" rx="20" fill="#fffdf7" stroke="#dadfd4" stroke-width="2"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="158" y="350" fill="#718071" font-size="15" font-weight="700" letter-spacing="2">BROAD CAPABILITY</text>
+    <text x="158" y="395" fill="#26372e" font-size="25" font-weight="700">Intelligence</text>
+    <path d="M164 626h238M164 574h238M164 522h238M164 470h238" stroke="#e7e9e1" stroke-width="2"/>
+    <path d="m184 594 48-44 44 18 52-67 52 20" fill="none" stroke="#718d76" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="380" cy="521" r="9" fill="#c18a42"/>
+
+    <text x="510" y="350" fill="#718071" font-size="15" font-weight="700" letter-spacing="2">WORKFLOW</text>
+    <text x="510" y="395" fill="#26372e" font-size="25" font-weight="700">Agent tasks</text>
+    <rect x="516" y="454" width="230" height="190" rx="12" fill="#f0f2eb"/>
+    <path d="M546 492h168M546 536h168M546 580h168M546 624h168" stroke="#d6dcd2" stroke-width="8" stroke-linecap="round"/>
+    <path d="M546 492h117M546 536h150M546 580h96M546 624h132" stroke="#718d76" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="724" cy="492" r="7" fill="#c18a42"/>
+
+    <text x="862" y="350" fill="#718071" font-size="15" font-weight="700" letter-spacing="2">EXPERT PREFERENCE</text>
+    <text x="862" y="395" fill="#26372e" font-size="25" font-weight="700">Design</text>
+    <rect x="870" y="480" width="68" height="164" rx="8" fill="#dfe7dc"/>
+    <rect x="956" y="448" width="68" height="196" rx="8" fill="#718d76"/>
+    <rect x="1042" y="502" width="68" height="142" rx="8" fill="#d8c5a5"/>
+    <path d="M862 658h264" stroke="#ccd1c7" stroke-width="3"/>
+
+    <text x="1214" y="350" fill="#718071" font-size="15" font-weight="700" letter-spacing="2">DEPLOYMENT</text>
+    <text x="1214" y="395" fill="#26372e" font-size="25" font-weight="700">Cost &amp; speed</text>
+    <circle cx="1328" cy="548" r="94" fill="none" stroke="#e8ebe3" stroke-width="24"/>
+    <circle cx="1328" cy="548" r="94" fill="none" stroke="#c18a42" stroke-width="24" stroke-dasharray="222 590" transform="rotate(-90 1328 548)"/>
+    <circle cx="1328" cy="548" r="58" fill="#eff1e9"/>
+    <path d="M1305 548h47M1328 524v48" stroke="#617d66" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <text x="124" y="786" fill="#68736a" font-family="Arial, sans-serif" font-size="19">Keep the task, score, cost, and evaluation setup together.</text>
+</svg>

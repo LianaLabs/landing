@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.taste-skill/
+supabase/.temp/
 .husky/_/
 .DS_Store
 .env

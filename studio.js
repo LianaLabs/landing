@@ -157,6 +157,45 @@ film.addEventListener('pause', () => {
 });
 reduce.addEventListener('change', syncFilm);
 
+// Keep the main-navigation section indicator in sync with the visible home section.
+const sectionNavItems = /** @type {{ link: HTMLAnchorElement, target: HTMLElement }[]} */ ([]);
+for (const item of document.querySelectorAll('.site-nav-links a[data-nav-section]')) {
+  const link = /** @type {HTMLAnchorElement} */ (item);
+  const id = new URL(link.href, location.href).hash.slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (target) sectionNavItems.push({ link, target });
+}
+
+function updateSectionNav() {
+  if (sectionNavItems.length === 0) return;
+
+  const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+  const activationLine = Math.min(window.innerHeight * 0.45, headerHeight + 72);
+  let activeItem = sectionNavItems[0];
+
+  for (const item of sectionNavItems) {
+    if (item.target.getBoundingClientRect().top <= activationLine) activeItem = item;
+  }
+
+  for (const item of sectionNavItems) {
+    if (item === activeItem) item.link.setAttribute('aria-current', 'location');
+    else item.link.removeAttribute('aria-current');
+  }
+}
+
+let sectionNavFrame = 0;
+function scheduleSectionNav() {
+  if (sectionNavFrame) return;
+  sectionNavFrame = requestAnimationFrame(() => {
+    sectionNavFrame = 0;
+    updateSectionNav();
+  });
+}
+
+addEventListener('scroll', scheduleSectionNav, { passive: true });
+addEventListener('resize', scheduleSectionNav);
+updateSectionNav();
+
 // Work-jump scrollspy: highlight the demo section currently in view.
 const jumpLinks = document.querySelectorAll('.work-jump a');
 /** @type {{ link: Element, target: HTMLElement }[]} */
@@ -239,13 +278,13 @@ const copyEmailButton = /** @type {HTMLButtonElement | null} */ (
 if (copyEmailButton) {
   copyEmailButton.addEventListener('click', async () => {
     try {
-      await navigator.clipboard?.writeText('lianalabs.admin@gmail.com');
+      await navigator.clipboard?.writeText('boyd@lianalabs.org');
       copyEmailButton.textContent = 'Copied';
       setTimeout(() => {
         copyEmailButton.textContent = 'Copy email';
       }, 1600);
     } catch {
-      copyEmailButton.textContent = 'lianalabs.admin@gmail.com';
+      copyEmailButton.textContent = 'Copy unavailable';
     }
   });
 }

@@ -1,10 +1,11 @@
-name: Deploy chat-inbox
+name: Deploy Supabase Edge Functions
 
 on:
   push:
     branches: [main]
     paths:
       - 'supabase/functions/chat-inbox/**'
+      - 'supabase/functions/public-content/**'
       - '.github/workflows/deploy-chat.yml'
   workflow_dispatch:
 
@@ -32,3 +33,7 @@ jobs:
       - name: Deploy chat-inbox Edge Function
         if: ${{ env.SUPABASE_ACCESS_TOKEN != '' }}
         run: supabase functions deploy chat-inbox --project-ref pdoqzwpmvpbvstesuinq
+
+      - name: Deploy public-content Edge Function
+        if: ${{ env.SUPABASE_ACCESS_TOKEN != '' }}
+        run: supabase functions deploy public-content --project-ref pdoqzwpmvpbvstesuinq

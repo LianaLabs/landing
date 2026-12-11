@@ -1,0 +1,23 @@
+{
+  "publicOrigin": "https://lianna-labs-studio.sungwon2023353.chatgpt.site",
+  "siteName": "Liana Labs",
+  "language": "en",
+  "locale": "en_US",
+  "geo": {
+    "region": "KR-11",
+    "placename": "Gangnam-gu, Seoul"
+  },
+  "organization": {
+    "email": "boyd@lianalabs.org",
+    "streetAddress": "Teheran-ro 70-gil",
+    "addressLocality": "Seoul",
+    "addressRegion": "Gangnam-gu",
+    "addressCountry": "KR"
+  },
+  "editorial": {
+    "timezone": "Asia/Seoul",
+    "postsPerWeek": 3,
+    "minimumPerBatch": 3,
+    "publishing": "manual"
+  }
+}
