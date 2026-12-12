@@ -274,3 +274,7 @@
 - 오버스크롤: `studio.css`와 `tools/shared/tools.css`의 html에 `overscroll-behavior: none`을 적용해 상·하단에서 러버밴드로 당겨지지 않고 끝에 멈춘다.
 - 입력 정렬: 두 입력 상단은 현재 코드에서 동일함을 실측으로 확인했다 (1440/1024/768px). 기존 회귀 검사(`check-board.mjs`)의 정렬 단언을 유지한다.
 - 디자인 게이트: 통과(PASS)가 아니다. 메인 `OPEN 59`(라운드 소진), 게시판 consistency/layout 잔여는 §17.2에 기록된 대로다.
+
+### 20. 로컬 테스트 데이터 기본 표시 (2026-12-12)
+
+- 실제 게시판 글이 없는 로컬에서 빈 화면만 보여 확인이 불가능했다. 개발 서버(`scripts/dev.mjs`)가 `/tools/requests/`에 목업 45건을 기본 주입하도록 바꿔 기본 주소(http://localhost:4173/tools/requests/)에서 바로 페이지네이션을 확인할 수 있다. `check-board` 목업이 설치된 경우(window.board)에는 주입하지 않으며 빌드 산출물(dist)에는 포함되지 않는다. 하단 배너 "Local test data"로 실데이터와 구분한다.
