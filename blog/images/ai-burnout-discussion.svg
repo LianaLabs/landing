@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Ask HN: I am burned out</title>
+  <desc id="desc">Cover text for a December 2026 Hacker News discussion on developer burnout in the age of AI-assisted coding.</desc>
+  <rect width="1600" height="900" fill="#263d31"/>
+  <rect x="120" y="150" width="1360" height="600" rx="22" fill="#fffdf7"/>
+  <g font-family="Arial, sans-serif" font-weight="700">
+    <text x="190" y="250" fill="#718071" font-size="22" letter-spacing="4">ASK HN · DECEMBER 2026</text>
+    <text x="190" y="380" fill="#26362d" font-size="72">“I’m burned out”</text>
+    <text x="190" y="500" fill="#6e786f" font-size="28">656 comments on keeping up when everything changes at once.</text>
+    <text x="190" y="545" fill="#6e786f" font-size="28">A discussion, not a diagnosis.</text>
+    <text x="190" y="672" fill="#375b43" font-size="24">HACKER NEWS · ITEM 50808749</text>
+  </g>
+</svg>

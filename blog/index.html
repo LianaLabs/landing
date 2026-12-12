@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="/site-footer.css" />
     <script src="/business-info.js" defer></script>
     <script type="module" src="/blog/list-views.js"></script>
+    <script type="module" src="/blog/list-filter.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -77,9 +78,2061 @@
         <div class="wrap blog-wrap">
           <div class="blog-list-heading">
             <h2 id="latest-title">Latest notes</h2>
-            <p>Ten researched articles · Updated as the field moves</p>
           </div>
+          <div class="blog-list-controls">
+            <div class="blog-list-categories" role="group" aria-label="Filter by category">
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="All"
+                aria-pressed="true"
+              >
+                All articles
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="AI tools"
+                aria-pressed="false"
+              >
+                AI tools
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="Browser platform"
+                aria-pressed="false"
+              >
+                Browser platform
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="AI infrastructure"
+                aria-pressed="false"
+              >
+                AI infrastructure
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="Privacy and security"
+                aria-pressed="false"
+              >
+                Privacy and security
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="AI benchmarks"
+                aria-pressed="false"
+              >
+                AI benchmarks
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="Developer tools"
+                aria-pressed="false"
+              >
+                Developer tools
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="Startups"
+                aria-pressed="false"
+              >
+                Startups
+              </button>
+              <button
+                type="button"
+                class="blog-filter-chip"
+                data-blog-category="Everyday life"
+                aria-pressed="false"
+              >
+                Everyday life
+              </button>
+            </div>
+            <div class="blog-list-search">
+              <label for="blog-search">Search articles</label>
+              <input
+                id="blog-search"
+                type="search"
+                placeholder="Search title or topic"
+                autocomplete="off"
+                data-blog-search
+              />
+            </div>
+          </div>
+          <p class="blog-list-status" data-blog-status aria-live="polite"></p>
           <div class="blog-list">
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/claude-tag-slack-ga/"
+                aria-labelledby="blog-card-title-claude-tag"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/claude-tag-slack-ga.jpg"
+                    alt="Slack thread where a teammate asks Claude to summarize weekly feedback and Claude replies with a finished checklist"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Startups</p>
+                  <h2 id="blog-card-title-claude-tag">
+                    Claude Tag Is Now Generally Available in Slack
+                  </h2>
+                  <p>
+                    Claude Tag lets a team tag @Claude in Slack to triage alerts, draft pull
+                    requests, and answer data questions. Controls, billing, and the organizations it
+                    is not available to.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-12">December 12, 2026</time>
+                  <span>3 min read</span>
+                  <span data-blog-list-views data-blog-slug="claude-tag-slack-ga" aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/young-ai-founders-always-on/"
+                aria-labelledby="blog-card-title-young-founders"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/young-ai-founders-always-on.jpg"
+                    alt="Portraits of three young founders with the headline Always on about being a twenty-something founder in the age of AI"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Startups</p>
+                  <h2 id="blog-card-title-young-founders">
+                    Always On: Being a Twenty-Something AI Founder
+                  </h2>
+                  <p>
+                    First Round profiles three founders in their twenties — Gumloop, Applied
+                    Compute, and Reducto — on shipping speed, selling AI fluency, and having no
+                    off-switch.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="young-ai-founders-always-on"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/designers-replaced-by-colleagues/"
+                aria-labelledby="blog-card-title-designers-ai"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/designers-replaced-by-colleagues.jpg"
+                    alt="Sankey chart showing who now does product design and UX work inside companies"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Startups</p>
+                  <h2 id="blog-card-title-designers-ai">
+                    Designers Aren&#x27;t Being Replaced by AI. They&#x27;re Being Replaced by
+                    Colleagues With AI
+                  </h2>
+                  <p>
+                    Andy Budd, drawing on Anthropic’s Working with AI research, argues designers
+                    lose work when colleagues become good enough with AI that involving a designer
+                    becomes optional.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-10">December 10, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="designers-replaced-by-colleagues"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/vegas-buffet-paradox-taste/"
+                aria-labelledby="blog-card-title-buffet"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/vegas-buffet-paradox-taste.jpg"
+                    alt="Movie still of a character at a Las Vegas buffet counter"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Startups</p>
+                  <h2 id="blog-card-title-buffet">
+                    The Vegas Buffet Paradox: Taste Is Composition
+                  </h2>
+                  <p>
+                    Rishi Dean argues taste in product is not better features but composition: a
+                    point of view about what belongs together, what comes next, and what to leave
+                    off the plate.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-09">December 9, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="vegas-buffet-paradox-taste"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/economics-be-damned-rewrites/"
+                aria-labelledby="blog-card-title-rewrites"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/economics-be-damned-rewrites.svg"
+                    alt="Cover text for the November 2026 essay Economics be damned about two stories behind a rejected rewrite"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Startups</p>
+                  <h2 id="blog-card-title-rewrites">
+                    Economics Be Damned: Two Stories Behind a Rejected Rewrite
+                  </h2>
+                  <p>
+                    A short essay separates two reasons management rejects an engineering rewrite: a
+                    genuine failure to see value, and a correct economic call that developers
+                    experience as indifference to quality.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-08">December 8, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="economics-be-damned-rewrites"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/attention-is-all-you-need/"
+                aria-labelledby="blog-card-title-attention"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/attention-is-all-you-need.jpg"
+                    alt="Line chart of messages landing on a pocket device per day from 2005 to 2025"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Everyday life</p>
+                  <h2 id="blog-card-title-attention">Attention (Really) Is All You Need</h2>
+                  <p>
+                    Nick Alexander’s November 2026 essay argues focused attention is collapsing
+                    under pocket-sized notification loads — and that productivity counts are no
+                    substitute for having paid attention.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-07">December 7, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="attention-is-all-you-need"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/new-autodidacts-lifelong-learning/"
+                aria-labelledby="blog-card-title-autodidacts"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/new-autodidacts-lifelong-learning.jpg"
+                    alt="Piano artwork by Sas Colby from the Yale Review essay on lifelong learning"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Everyday life</p>
+                  <h2 id="blog-card-title-autodidacts">
+                    The New Autodidacts: Lifelong Learning in the Age of MasterClass
+                  </h2>
+                  <p>
+                    Charlie Tyson’s Yale Review essay traces adult learning from workers’ libraries
+                    to MasterClass and AI clones — and asks what is lost when education becomes
+                    unbundled content.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-06">December 6, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="new-autodidacts-lifelong-learning"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/ai-burnout-discussion/"
+                aria-labelledby="blog-card-title-burnout"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/ai-burnout-discussion.svg"
+                    alt="Cover text for the December 2026 Ask HN discussion titled I am burned out"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Everyday life</p>
+                  <h2 id="blog-card-title-burnout">
+                    Ask HN: I&#x27;m Burned Out — Keeping Up in the AI Age
+                  </h2>
+                  <p>
+                    An Ask HN thread from December 2026 collected hundreds of responses from
+                    developers who feel burned out by constant change despite AI making creation
+                    easier. What the discussion surfaced, labeled as discussion.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-05">December 5, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="ai-burnout-discussion"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/claude-mobile-cards/"
+                aria-labelledby="blog-card-title-mobile-cards"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/claude-mobile-cards.jpg"
+                    alt="Claude iPhone app quiz card with a wrong pick in red and the right answer in green"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Everyday life</p>
+                  <h2 id="blog-card-title-mobile-cards">
+                    Claude Mobile Cards Bring Quizzes, Translation, and Link Previews to Phones
+                  </h2>
+                  <p>
+                    Quiz, translation, and link cards are now generally available in the Claude
+                    iPhone and Android apps. Link cards load only a site icon and ask before opening
+                    — with one Android exception to know about.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-04">December 4, 2026</time>
+                  <span>3 min read</span>
+                  <span data-blog-list-views data-blog-slug="claude-mobile-cards" aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/nano-banana-3-image-experience/"
+                aria-labelledby="blog-card-title-nano-banana"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/nano-banana-3-image-experience.jpg"
+                    alt="Nano Banana 3 title over repeated portrait frames of the same person"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Everyday life</p>
+                  <h2 id="blog-card-title-nano-banana">
+                    Nano Banana 3 Brings Precision Image Editing to Gemini
+                  </h2>
+                  <p>
+                    Google’s Nano Banana 3 adds object-level edits, transparent backgrounds,
+                    reusable custom styles, and multi-image drafts to Gemini — with SynthID and
+                    Content Credentials on outputs.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-03">December 3, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="nano-banana-3-image-experience"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/lg-energy-solution-factory-shutdown/"
+                aria-labelledby="blog-card-title-lg-energy"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/lg-energy-solution-factory-shutdown.jpg"
+                    alt="LG headquarters tower with the LG logo sign in the foreground"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Privacy and security</p>
+                  <h2 id="blog-card-title-lg-energy">
+                    LG Energy Solution Shut Down 15 Battery Plants After a Cyberattack
+                  </h2>
+                  <p>
+                    On December 6, 2026 LG Energy Solution confirmed an external cyberattack and
+                    preemptively shut its networks, halting all 15 global production sites.
+                    Timeline, the separate November employee-data leak, and what remains
+                    unconfirmed.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-02">December 2, 2026</time>
+                  <span>5 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="lg-energy-solution-factory-shutdown"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/hyundai-card-merchant-leak/"
+                aria-labelledby="blog-card-title-hyundai-card"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/hyundai-card-merchant-leak.jpg"
+                    alt="Hyundai Card and Hyundai Commercial signage on an office building facade"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Privacy and security</p>
+                  <h2 id="blog-card-title-hyundai-card">
+                    Hyundai Card Found Signs of a Leak Affecting About 800,000 Merchant Owners
+                  </h2>
+                  <p>
+                    Hyundai Card said on December 8, 2026 that a public merchant-inquiry page showed
+                    mass-query signs around December 6, with names, phone numbers, home addresses,
+                    emails, and encrypted account numbers of about 800,000 merchant owners suspected
+                    exposed.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-12-01">December 1, 2026</time>
+                  <span>4 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="hyundai-card-merchant-leak"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/gemini-transcribe-models/"
+                aria-labelledby="blog-card-title-transcribe"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/gemini-transcribe-models.jpg"
+                    alt="Introducing Gemini Transcribe Live 1 and Gemini Transcribe 1 title card on a light blue background"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-transcribe">
+                    Gemini Transcribe Models Split Live Calls From Eight-Hour Recordings
+                  </h2>
+                  <p>
+                    Google’s Gemini Transcribe Live 1 handles noisy 8kHz phone audio in real time,
+                    while Transcribe 1 batches up to eight hours with word timestamps and 1,000-term
+                    biasing.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-30">November 30, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="gemini-transcribe-models"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/claude-explore-artifacts/"
+                aria-labelledby="blog-card-title-explore"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/claude-explore-artifacts.jpg"
+                    alt="The Claude Explore page with featured artifacts from coworkers"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-explore">
+                    Claude Explore Turns Coworker Artifacts Into a Shared Library
+                  </h2>
+                  <p>
+                    Anthropic’s Explore page lets coworkers find, reuse, and remix shared Claude
+                    artifacts instead of rebuilding them. Team and Enterprise pages, a public page,
+                    and the gates around each.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-29">November 29, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="claude-explore-artifacts"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/meta-muse-korea/"
+                aria-labelledby="blog-card-title-muse-korea"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/meta-muse-korea.jpg"
+                    alt="Muse mascot character holding a boiled egg beside drinks and eggs in a spa hall"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-muse-korea">
+                    Meta Launches Muse in Korea With Local Service Integrations
+                  </h2>
+                  <p>
+                    Meta’s personal agent Muse launched in Korea on December 10, 2026 with a
+                    segregated VM design, approval before sensitive actions, Instagram integration,
+                    and Korean shopping, travel, and delivery partners.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-28">November 28, 2026</time>
+                  <span>3 min read</span>
+                  <span data-blog-list-views data-blog-slug="meta-muse-korea" aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/cloudflare-cf-cli-1-0/"
+                aria-labelledby="blog-card-title-cf-cli"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/cloudflare-cf-cli-1-0.jpg"
+                    alt="Cloudflare CLI 1.0 generally available announcement card dated 12.08"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Developer tools</p>
+                  <h2 id="blog-card-title-cf-cli">
+                    Cloudflare CLI 1.0 Replaces Wrangler as the Default
+                  </h2>
+                  <p>
+                    Cloudflare CLI (cf) 1.0 is generally available with 2,900+ API-generated
+                    commands, typed cloudflare.config.ts, and a one-command Wrangler migration. What
+                    changes and what breaks from the release candidates.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-27">November 27, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="cloudflare-cf-cli-1-0"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/cisco-email-gateway-rce/"
+                aria-labelledby="blog-card-title-cisco-rce"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/cisco-email-gateway-rce.svg"
+                    alt="Cover text for Cisco advisory CVE-2026-131530 in the Secure Email Gateway anti-spam engine"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Privacy and security</p>
+                  <h2 id="blog-card-title-cisco-rce">
+                    Cisco Email Gateway Flaw CVE-2026-131530: Patch the Anti-Spam Engine
+                  </h2>
+                  <p>
+                    Cisco’s December 2026 advisory describes an unauthenticated code-injection flaw
+                    in the Secure Email Gateway anti-spam engine, with active exploitation, no
+                    workaround, and a specific engine update as the fix.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-26">November 26, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="cisco-email-gateway-rce"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/universal-brain-model/"
+                aria-labelledby="blog-card-title-universal-brain"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/universal-brain-model.jpg"
+                    alt="Diagram of five brain recording types tokenized into the Universal Brain Model and downstream evaluations"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI infrastructure</p>
+                  <h2 id="blog-card-title-universal-brain">
+                    Meta&#x27;s Universal Brain Model Reads Five Brain-Recording Types With One
+                    Model
+                  </h2>
+                  <p>
+                    Meta’s Universal Brain Model pretrains one foundation model across EEG, MEG,
+                    intracranial EEG, fMRI, and fNIRS recordings. What the release contains, and the
+                    licensing split to check first.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-25">November 25, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="universal-brain-model"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/qwen-svg-pure-code/"
+                aria-labelledby="blog-card-title-qwen-svg"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/qwen-svg-pure-code.jpg"
+                    alt="GitHub repository card for QwenLM Qwen-SVG with contributor, issue, star, and fork counts"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-qwen-svg">
+                    Qwen-SVG Generates Pictures, Text, and Sound as One Code File
+                  </h2>
+                  <p>
+                    Qwen-SVG represents vision, language, and audio in a single editable SVG file:
+                    paths and gradients for images, timed transforms for motion, and cosine
+                    coefficients a browser decodes into sound.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-24">November 24, 2026</time>
+                  <span>3 min read</span>
+                  <span data-blog-list-views data-blog-slug="qwen-svg-pure-code" aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/jeveration-one-pass-images/"
+                aria-labelledby="blog-card-title-jeveration"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/jeveration-one-pass-images.jpg"
+                    alt="Mosaic of generated images spelling Jeveration with structure and style-transfer examples below"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-jeveration">
+                    Jeveration Generates a 512px Image in One Forward Pass
+                  </h2>
+                  <p>
+                    Jeveration freezes a vision-language model and asks it for one decision that
+                    fixes all 128 image codes at once: 78ms per 512px image on one H200, from the
+                    authors’ measurements.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-23">November 23, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="jeveration-one-pass-images"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/local-llm-development-test/"
+                aria-labelledby="blog-card-title-local-llm"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/local-llm-development-test.svg"
+                    alt="Cover comparing local and hosted model implementation time and correction counts from one developer test"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-local-llm">
+                    One Developer Tested Local Qwen4 Against a Hosted Frontier Model
+                  </h2>
+                  <p>
+                    In one self-test, a local Qwen4 matched a hosted model on planning speed but
+                    needed 10 corrections to its 4 during implementation. Where the local model
+                    actually lost time, in the author’s numbers.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-22">November 22, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="local-llm-development-test"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/bento-take-apart-software/"
+                aria-labelledby="blog-card-title-bento"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/bento-take-apart-software.jpg"
+                    alt="Bento homepage showing Take software apart beside the app window explaining sorted list search"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Developer tools</p>
+                  <h2 id="blog-card-title-bento">
+                    Bento Turns Any GitHub Repo Into a Lesson You Can Run
+                  </h2>
+                  <p>
+                    Bento visualizes a public GitHub repository as a blueprint, then writes runnable
+                    lessons that explain each part — using the AI subscription you already have,
+                    with no API key or account.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-21">November 21, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="bento-take-apart-software"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/cli-anything-agent-native/"
+                aria-labelledby="blog-card-title-cli-anything"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/cli-anything-agent-native.jpg"
+                    alt="GitHub repository card for HKUDS CLI-Anything about making software agent-native"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Developer tools</p>
+                  <h2 id="blog-card-title-cli-anything">
+                    CLI-Anything Turns Human Software Into Agent-Usable Commands
+                  </h2>
+                  <p>
+                    CLI-Anything generates structured command-line harnesses for existing software
+                    so coding agents can drive GIMP, Blender, or whole repositories through JSON
+                    output instead of clicks.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-20">November 20, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="cli-anything-agent-native"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/unslop-anything-ui-review/"
+                aria-labelledby="blog-card-title-unslop"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/unslop-anything-ui-review.jpg"
+                    alt="Unslop-anything logo illustration of Van Gogh looking at a phone with a gradient screen"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Developer tools</p>
+                  <h2 id="blog-card-title-unslop">
+                    Unslop-Anything Grades AI-Looking Interfaces and Fixes Them
+                  </h2>
+                  <p>
+                    An agent skill with a 55-rule detector that finds generated-looking UI, scores
+                    it out of 24, and fixes shared components first. Its review data argues the real
+                    complaints are broken flows, not gradients.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-19">November 19, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="unslop-anything-ui-review"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/baton-coding-workspace/"
+                aria-labelledby="blog-card-title-baton"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/baton-coding-workspace.jpg"
+                    alt="Baton workspace interface with Claude Code approvals and Codex question cards"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Developer tools</p>
+                  <h2 id="blog-card-title-baton">
+                    Baton Puts Four Coding CLIs in One Local Workspace
+                  </h2>
+                  <p>
+                    Baton is a local-first workspace that reads existing Claude Code, Codex,
+                    Antigravity, and OpenCode sessions, shares project memory across them, and keeps
+                    approvals and worktrees in one browser UI.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-18">November 18, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="baton-coding-workspace"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/pixel-art-games-with-ai/"
+                aria-labelledby="blog-card-title-pixel-art"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/pixel-art-games-with-ai.jpg"
+                    alt="Watercolor cat walking across a meadow that turns into pixel art toward the right"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-pixel-art">
+                    Real Pixel Art Games Need Rules, Not Just a Prompt
+                  </h2>
+                  <p>
+                    Mopan’s December 2026 guide argues AI pixel games look sloppy because nobody
+                    gives the model the craft rules: one grid, whole-number scaling, one palette,
+                    one light, and numbers in the brief.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-17">November 17, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="pixel-art-games-with-ai"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/jinggeom-bereavement-guide/"
+                aria-labelledby="blog-card-title-jinggeom"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/jinggeom-bereavement-guide.jpg"
+                    alt="Jinggeom life guide cover with stepping stones over gentle waves"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Everyday life</p>
+                  <h2 id="blog-card-title-jinggeom">
+                    Jinggeom Sequences the Tasks After a Family Death, One Step at a Time
+                  </h2>
+                  <p>
+                    Jinggeom, a Korean guide service, turns the funeral-to-inheritance sequence into
+                    situation-specific steps with deadlines, from death certificates in the first
+                    days to inheritance filings within months.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-16">November 16, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="jinggeom-bereavement-guide"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/beam-2-pre-rl-checkpoint/"
+                aria-labelledby="blog-card-title-beam"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/beam-2-pre-rl-checkpoint.jpg"
+                    alt="Artificial Analysis Intelligence Index bar chart for open weights models with Beam 2.0 Pre-RL Checkpoint at 31"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI benchmarks</p>
+                  <h2 id="blog-card-title-beam">
+                    Reflection&#x27;s Beam 2.0 Pre-RL Checkpoint Jumps 13 Points
+                  </h2>
+                  <p>
+                    Artificial Analysis evaluated Reflection’s Beam 2.0 checkpoint before
+                    reinforcement learning: Intelligence Index 31, up 13 from Beam 1.0, with the
+                    largest gains in coding, science, and knowledge work.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-15">November 15, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="beam-2-pre-rl-checkpoint"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/aa-calendarbench-consistency/"
+                aria-labelledby="blog-card-title-calendarbench"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/aa-calendarbench-consistency.jpg"
+                    alt="Phone calendar icon showing Friday the 11th beside AA-CalendarBench text"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI benchmarks</p>
+                  <h2 id="blog-card-title-calendarbench">
+                    CalendarBench Tests Whether a Model Can Run a Calendar Five Times in a Row
+                  </h2>
+                  <p>
+                    Artificial Analysis’ CalendarBench runs 13 chaotic executive-calendar days five
+                    times each and counts a scenario only when all five runs pass. Consistency,
+                    effort, and tool design separate the models.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-14">November 14, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="aa-calendarbench-consistency"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/claude-opus-45-retirement/"
+                aria-labelledby="blog-card-title-opus-retirement"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/claude-opus-45-retirement.svg"
+                    alt="Cover text noting Claude Opus 4.5 retires January 22 2027"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-opus-retirement">
+                    Claude Opus 4.5 Retires January 22, 2027: A Migration Checklist
+                  </h2>
+                  <p>
+                    Anthropic deprecated Claude Opus 4.5 on November 23, 2026. It retires January
+                    22, 2027 on most platforms (later on Bedrock), after which requests fail — what
+                    to change, and where.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-13">November 13, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="claude-opus-45-retirement"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/internet-new-locks-soghoian/"
+                aria-labelledby="blog-card-title-new-locks"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/internet-new-locks-soghoian.svg"
+                    alt="Cover text for the essay The Internet Needs New Locks by Christopher Soghoian"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Privacy and security</p>
+                  <h2 id="blog-card-title-new-locks">
+                    Soghoian: The Internet Needs New Locks, and NSA Should Not Pick Them
+                  </h2>
+                  <p>
+                    Christopher Soghoian argues that after AI-found weaknesses in deployed
+                    cryptography, migration should pick the strongest openly vetted options — his
+                    “crumple zone” — rather than follow NSA’s approved list.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-12">November 12, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="internet-new-locks-soghoian"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/stripe-webmcp-checkout/"
+                aria-labelledby="blog-card-title-stripe-webmcp"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/stripe-webmcp-checkout.jpg"
+                    alt="Stripe Docs card reading Use WebMCP to complete Stripe payments in a browser"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Browser platform</p>
+                  <h2 id="blog-card-title-stripe-webmcp">
+                    Stripe Checkout Exposes WebMCP Tools, With a Confirmation Gate
+                  </h2>
+                  <p>
+                    Stripe’s WebMCP tools let browser agents read checkout context, select payment
+                    methods, and fill forms through declared tools rather than page scraping — with
+                    payment submission marked consequential and confirmation required.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-11">November 11, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="stripe-webmcp-checkout"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/google-sites-html-drafts/"
+                aria-labelledby="blog-card-title-sites"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/google-sites-html-drafts.jpg"
+                    alt="Google Drive file list showing an HTML file ready to be opened in Google Sites"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Browser platform</p>
+                  <h2 id="blog-card-title-sites">
+                    Turn a Local HTML File into a Shareable Google Sites Draft
+                  </h2>
+                  <p>
+                    Google Workspace now opens HTML files from Drive as private Google Sites drafts.
+                    How a teacher, club, or small team can share an AI-built tracker without
+                    converting the file.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-10">November 10, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="google-sites-html-drafts"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/claude-artifacts-install-as-apps/"
+                aria-labelledby="blog-card-title-claude-apps"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/claude-artifacts-install-as-apps.jpg"
+                    alt="Claude artifact menu showing Install as app Beta beside a Team planner window"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-claude-apps">
+                    Claude Artifacts Can Now Install as Desktop Apps, With Caveats
+                  </h2>
+                  <p>
+                    Anthropic is rolling out desktop-app installs for Claude artifacts in beta. Plan
+                    and organization gates, plus a zero-data-retention exclusion, decide whether the
+                    feature fits your work.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-09">November 9, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="claude-artifacts-install-as-apps"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/opera-browser-connector-tabs/"
+                aria-labelledby="blog-card-title-opera-tabs"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/opera-browser-connector-tabs.jpg"
+                    alt="Opera Browser Connector panel connected to ChatGPT and Claude beside an Opera start page"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Browser platform</p>
+                  <h2 id="blog-card-title-opera-tabs">
+                    Opera Lets ChatGPT and Claude Work With Your Open Tabs
+                  </h2>
+                  <p>
+                    Opera’s Browser Connector gives a connected assistant read access to open tabs
+                    by default, while history search and closing tabs stay off until you enable
+                    them. What to check before connecting.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-08">November 8, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="opera-browser-connector-tabs"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/zed-gpui-own-repository/"
+                aria-labelledby="blog-card-title-gpui"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/zed-gpui-own-repository.jpg"
+                    alt="The new zed-industries gpui repository page on GitHub"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Developer tools</p>
+                  <h2 id="blog-card-title-gpui">
+                    Zed&#x27;s GPUI Gets Its Own Repository and an Apache-2.0 License
+                  </h2>
+                  <p>
+                    The Rust UI framework behind the Zed editor is now developed in its own
+                    repository under Apache 2.0, with new docs and crates.io releases. What changes
+                    for teams considering it.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-07">November 7, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="zed-gpui-own-repository"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/earendil-radius-ga/"
+                aria-labelledby="blog-card-title-radius"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/earendil-radius-ga.jpg"
+                    alt="Earendil Radius title card on a light textured background"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-radius">
+                    Earendil Launches Radius, a Paid Membership Layer for the Pi Coding Agent
+                  </h2>
+                  <p>
+                    Radius moves from alpha to general availability with $15–$195 memberships and
+                    pay-as-you-go inference inside Pi. How the pricing works, and what staying on
+                    your own subscriptions looks like.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-06">November 6, 2026</time>
+                  <span>3 min read</span>
+                  <span data-blog-list-views data-blog-slug="earendil-radius-ga" aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/openface-model-archive/"
+                aria-labelledby="blog-card-title-openface"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/openface-model-archive.jpg"
+                    alt="OpenFace card reading The permanent archive for open-source AI with a node network graphic"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI infrastructure</p>
+                  <h2 id="blog-card-title-openface">
+                    OpenFace Wants to Archive Open Models Before They Disappear
+                  </h2>
+                  <p>
+                    OpenFace preserves public models and datasets across BitTorrent swarms, web
+                    seeds, and Hugging Face-compatible mirrors, with SHA-256 verification. What the
+                    archive promises, and what it cannot.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-05">November 5, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="openface-model-archive"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/spafford-vulnerability-flood/"
+                aria-labelledby="blog-card-title-spafford"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/spafford-vulnerability-flood.svg"
+                    alt="Cover text stating the vulnerability flood is an audit not a crisis, citing IEEE Security and Privacy"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Privacy and security</p>
+                  <h2 id="blog-card-title-spafford">
+                    The Vulnerability Flood Is an Audit, Not a Crisis
+                  </h2>
+                  <p>
+                    Eugene Spafford argues in IEEE Security and Privacy that AI-driven vulnerability
+                    discovery is auditing decades of deferred technical debt. His evidence, and
+                    where the counts get murky.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-04">November 4, 2026</time>
+                  <span>4 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="spafford-vulnerability-flood"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/test-website-real-task/"
+                aria-labelledby="blog-card-title-playwright"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/test-website-real-task.jpg"
+                    alt="Terminal window showing six Playwright tests passed and a command to open the HTML report"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Browser platform</p>
+                  <h2 id="blog-card-title-playwright">
+                    Test a Website by Completing One Real Task
+                  </h2>
+                  <p>
+                    A short, tool-agnostic checklist for verifying a website the way a visitor uses
+                    it: pick one real task, complete it end to end, and only then automate the path
+                    that broke.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-03">November 3, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="test-website-real-task"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/cryptography-researchers-letter/"
+                aria-labelledby="blog-card-title-crypto"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/cryptography-researchers-letter.jpg"
+                    alt="Document cover reading A Statement from Cryptography Researchers"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Privacy and security</p>
+                  <h2 id="blog-card-title-crypto">
+                    Cryptography Researchers Ask Anthropic and OpenAI for Narrow-Safeguard Access
+                  </h2>
+                  <p>
+                    After Anthropic and OpenAI said their models found weaknesses in widely used
+                    cryptography, researchers signed a December 11 letter asking for safeguarded
+                    access to investigate. Both positions, stated plainly.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-02">November 2, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="cryptography-researchers-letter"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/atlas-visualizes-code/"
+                aria-labelledby="blog-card-title-atlas"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/atlas-visualizes-code.jpg"
+                    alt="Atlas diagram of the Pi repository with Developers and Owners connected to outside services"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI tools</p>
+                  <h2 id="blog-card-title-atlas">
+                    Atlas Turns a Repository into Containers You Can Ask About
+                  </h2>
+                  <p>
+                    The Atlas plugin for Claude Code draws a repository as containers and
+                    relationships instead of a text dump. One developer’s Pi walkthrough, and the
+                    limits he hit.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-11-01">November 1, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="atlas-visualizes-code"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/gpt-6-3-astra-cost-per-task/"
+                aria-labelledby="blog-card-title-astra"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/gpt-6-3-astra-cost-per-task.jpg"
+                    alt="The GPT-6.3 Astra announcement artwork from OpenAI: a bright arc of stars under GPT-6.3 and Astra lettering"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">AI benchmarks</p>
+                  <h2 id="blog-card-title-astra">
+                    GPT-6.3 Astra: One Point Behind, About a Quarter of the Cost per Task
+                  </h2>
+                  <p>
+                    Artificial Analysis places GPT-6.3 Astra one point behind Claude Fable 5.2 on
+                    its Intelligence Index, at roughly a quarter of the cost per task. The cheaper
+                    answer also guesses more often.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-10-31">October 31, 2026</time>
+                  <span>4 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="gpt-6-3-astra-cost-per-task"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/opera-webmcp-declared-tools/"
+                aria-labelledby="blog-card-title-webmcp"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/opera-webmcp-declared-tools.jpg"
+                    alt="The Opera WebMCP demonstration image showing a browser page asking Opera AI Chat what it can do on the page"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Browser platform</p>
+                  <h2 id="blog-card-title-webmcp">
+                    Opera's WebMCP Bet: Let the Website Declare the Tools
+                  </h2>
+                  <p>
+                    Opera now lets its built-in AI use tools a page declares through WebMCP, a draft
+                    web standard, instead of guessing around the interface. Permission still belongs
+                    to the user.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-10-30">October 30, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="opera-webmcp-declared-tools"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="blog-card">
+              <a
+                class="blog-card-link"
+                href="/blog/gemini-history-is-not-one-setting/"
+                aria-labelledby="blog-card-title-gemini"
+              >
+                <div class="blog-card-image">
+                  <img
+                    src="/blog/images/gemini-history-is-not-one-setting.jpg"
+                    alt="The Google Gemini wordmark in blue, purple, and pink on a light background"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="blog-card-body">
+                  <p class="blog-card-category">Privacy and security</p>
+                  <h2 id="blog-card-title-gemini">
+                    Turning Gemini History Off Does Not Mean Your Chats Vanish
+                  </h2>
+                  <p>
+                    Google separates Gemini history, short-term retention, and training use into
+                    different settings. Three questions to ask before you assume a chat is gone.
+                  </p>
+                </div>
+              </a>
+              <div class="blog-card-footer">
+                <p class="blog-card-author">
+                  By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
+                </p>
+                <div class="blog-card-meta">
+                  <time datetime="2026-10-29">October 29, 2026</time>
+                  <span>3 min read</span>
+                  <span
+                    data-blog-list-views
+                    data-blog-slug="gemini-history-is-not-one-setting"
+                    aria-live="polite"
+                    >- views</span
+                  >
+                </div>
+              </div>
+            </article>
             <article class="blog-card">
               <a
                 class="blog-card-link"
@@ -112,7 +2165,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-28">October 28, 2026</time>
                   <span>3 min read</span>
                   <span
                     data-blog-list-views
@@ -155,7 +2208,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-27">October 27, 2026</time>
                   <span>4 min read</span>
                   <span
                     data-blog-list-views
@@ -198,7 +2251,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-26">October 26, 2026</time>
                   <span>3 min read</span>
                   <span data-blog-list-views data-blog-slug="agents-need-a-judge" aria-live="polite"
                     >- views</span
@@ -238,7 +2291,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-25">October 25, 2026</time>
                   <span>3 min read</span>
                   <span data-blog-list-views data-blog-slug="ai-credits-runway" aria-live="polite"
                     >- views</span
@@ -279,7 +2332,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-24">October 24, 2026</time>
                   <span>4 min read</span>
                   <span
                     data-blog-list-views
@@ -322,7 +2375,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-23">October 23, 2026</time>
                   <span>3 min read</span>
                   <span
                     data-blog-list-views
@@ -365,7 +2418,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-22">October 22, 2026</time>
                   <span>3 min read</span>
                   <span
                     data-blog-list-views
@@ -408,7 +2461,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-21">October 21, 2026</time>
                   <span>4 min read</span>
                   <span
                     data-blog-list-views
@@ -449,7 +2502,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-20">October 20, 2026</time>
                   <span>4 min read</span>
                   <span
                     data-blog-list-views
@@ -492,7 +2545,7 @@
                   By <a class="blog-author-link" href="/blog/author/boyd/">Boyd</a>
                 </p>
                 <div class="blog-card-meta">
-                  <time datetime="2026-12-11">December 11, 2026</time>
+                  <time datetime="2026-10-19">October 19, 2026</time>
                   <span>5 min read</span>
                   <span
                     data-blog-list-views
@@ -504,6 +2557,14 @@
               </div>
             </article>
           </div>
+          <p class="blog-list-empty" data-blog-empty hidden>
+            No articles match that search. Try a different word or category.
+          </p>
+          <nav class="blog-pagination" data-blog-pagination aria-label="Blog pages" hidden>
+            <button type="button" class="blog-pagination-button" data-blog-page-prev>Newer</button>
+            <span class="blog-pagination-pages" data-blog-pages></span>
+            <button type="button" class="blog-pagination-button" data-blog-page-next>Older</button>
+          </nav>
         </div>
       </section>
     </main>

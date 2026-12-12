@@ -1,5 +1,916 @@
 [
   {
+    "slug": "claude-tag-slack-ga",
+    "title": "Claude Tag Is Now Generally Available in Slack",
+    "author": "Boyd",
+    "description": "Claude Tag lets a team tag @Claude in Slack to triage alerts, draft pull requests, and answer data questions. Controls, billing, and the organizations it is not available to.",
+    "image": "/blog/images/claude-tag-slack-ga.jpg",
+    "imageAlt": "Slack thread where a teammate asks Claude to summarize weekly feedback and Claude replies with a finished checklist",
+    "category": "Startups",
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-12",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Anthropic: Claude Tag is now generally available in Slack (December 8, 2026)",
+        "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+      }
+    ]
+  },
+  {
+    "slug": "young-ai-founders-always-on",
+    "title": "Always On: Being a Twenty-Something AI Founder",
+    "author": "Boyd",
+    "description": "First Round profiles three founders in their twenties — Gumloop, Applied Compute, and Reducto — on shipping speed, selling AI fluency, and having no off-switch.",
+    "image": "/blog/images/young-ai-founders-always-on.jpg",
+    "imageAlt": "Portraits of three young founders with the headline Always on about being a twenty-something founder in the age of AI",
+    "category": "Startups",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "First Round Review: Always on (November 2026)",
+        "url": "https://review.firstround.com/young-ai-founders/"
+      }
+    ]
+  },
+  {
+    "slug": "designers-replaced-by-colleagues",
+    "title": "Designers Aren't Being Replaced by AI. They're Being Replaced by Colleagues With AI",
+    "author": "Boyd",
+    "description": "Andy Budd, drawing on Anthropic’s Working with AI research, argues designers lose work when colleagues become good enough with AI that involving a designer becomes optional.",
+    "image": "/blog/images/designers-replaced-by-colleagues.jpg",
+    "imageAlt": "Sankey chart showing who now does product design and UX work inside companies",
+    "category": "Startups",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Andy Budd: Designers aren't being replaced by AI (November 26, 2026)",
+        "url": "https://andybudd.com/archives/2026/11/designers-aren-t-being-replaced-by-ai-they-re-being-replaced-by-colleagues-with-ai"
+      }
+    ]
+  },
+  {
+    "slug": "vegas-buffet-paradox-taste",
+    "title": "The Vegas Buffet Paradox: Taste Is Composition",
+    "author": "Boyd",
+    "description": "Rishi Dean argues taste in product is not better features but composition: a point of view about what belongs together, what comes next, and what to leave off the plate.",
+    "image": "/blog/images/vegas-buffet-paradox-taste.jpg",
+    "imageAlt": "Movie still of a character at a Las Vegas buffet counter",
+    "category": "Startups",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Rishi Dean: The Vegas Buffet Paradox (November 18, 2026)",
+        "url": "https://www.rishidean.com/the-vegas-buffet-paradox/"
+      }
+    ]
+  },
+  {
+    "slug": "economics-be-damned-rewrites",
+    "title": "Economics Be Damned: Two Stories Behind a Rejected Rewrite",
+    "author": "Boyd",
+    "description": "A short essay separates two reasons management rejects an engineering rewrite: a genuine failure to see value, and a correct economic call that developers experience as indifference to quality.",
+    "image": "/blog/images/economics-be-damned-rewrites.svg",
+    "imageAlt": "Cover text for the November 2026 essay Economics be damned about two stories behind a rejected rewrite",
+    "category": "Startups",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "One Happy Fellow: Economics be damned (November 20, 2026)",
+        "url": "https://blog.happyfellow.dev/economics-be-damned/"
+      }
+    ]
+  },
+  {
+    "slug": "attention-is-all-you-need",
+    "title": "Attention (Really) Is All You Need",
+    "author": "Boyd",
+    "description": "Nick Alexander’s November 2026 essay argues focused attention is collapsing under pocket-sized notification loads — and that productivity counts are no substitute for having paid attention.",
+    "image": "/blog/images/attention-is-all-you-need.jpg",
+    "imageAlt": "Line chart of messages landing on a pocket device per day from 2005 to 2025",
+    "category": "Everyday life",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Nick Alexander: Attention (Really) Is All You Need (November 2026)",
+        "url": "https://nickalexander.org/attention-really-is-all-you-need.html"
+      }
+    ]
+  },
+  {
+    "slug": "new-autodidacts-lifelong-learning",
+    "title": "The New Autodidacts: Lifelong Learning in the Age of MasterClass",
+    "author": "Boyd",
+    "description": "Charlie Tyson’s Yale Review essay traces adult learning from workers’ libraries to MasterClass and AI clones — and asks what is lost when education becomes unbundled content.",
+    "image": "/blog/images/new-autodidacts-lifelong-learning.jpg",
+    "imageAlt": "Piano artwork by Sas Colby from the Yale Review essay on lifelong learning",
+    "category": "Everyday life",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Charlie Tyson: The New Autodidacts, The Yale Review (December 7, 2026)",
+        "url": "https://yalereview.org/article/charlie-tyson-new-autodidacts"
+      }
+    ]
+  },
+  {
+    "slug": "ai-burnout-discussion",
+    "title": "Ask HN: I'm Burned Out — Keeping Up in the AI Age",
+    "author": "Boyd",
+    "description": "An Ask HN thread from December 2026 collected hundreds of responses from developers who feel burned out by constant change despite AI making creation easier. What the discussion surfaced, labeled as discussion.",
+    "image": "/blog/images/ai-burnout-discussion.svg",
+    "imageAlt": "Cover text for the December 2026 Ask HN discussion titled I am burned out",
+    "category": "Everyday life",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Ask HN: I'm burned out (Hacker News item 50808749, December 2026)",
+        "url": "https://news.ycombinator.com/item?id=50808749"
+      }
+    ]
+  },
+  {
+    "slug": "claude-mobile-cards",
+    "title": "Claude Mobile Cards Bring Quizzes, Translation, and Link Previews to Phones",
+    "author": "Boyd",
+    "description": "Quiz, translation, and link cards are now generally available in the Claude iPhone and Android apps. Link cards load only a site icon and ask before opening — with one Android exception to know about.",
+    "image": "/blog/images/claude-mobile-cards.jpg",
+    "imageAlt": "Claude iPhone app quiz card with a wrong pick in red and the right answer in green",
+    "category": "Everyday life",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Claude changelog: Quiz, translation, and link cards on mobile (November 24, 2026)",
+        "url": "https://claude.com/changelog/cards-come-to-iphone-and-android"
+      }
+    ]
+  },
+  {
+    "slug": "nano-banana-3-image-experience",
+    "title": "Nano Banana 3 Brings Precision Image Editing to Gemini",
+    "author": "Boyd",
+    "description": "Google’s Nano Banana 3 adds object-level edits, transparent backgrounds, reusable custom styles, and multi-image drafts to Gemini — with SynthID and Content Credentials on outputs.",
+    "image": "/blog/images/nano-banana-3-image-experience.jpg",
+    "imageAlt": "Nano Banana 3 title over repeated portrait frames of the same person",
+    "category": "Everyday life",
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Google: Introducing Nano Banana 3 (December 8, 2026)",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+      }
+    ]
+  },
+  {
+    "slug": "lg-energy-solution-factory-shutdown",
+    "title": "LG Energy Solution Shut Down 15 Battery Plants After a Cyberattack",
+    "author": "Boyd",
+    "description": "On December 6, 2026 LG Energy Solution confirmed an external cyberattack and preemptively shut its networks, halting all 15 global production sites. Timeline, the separate November employee-data leak, and what remains unconfirmed.",
+    "image": "/blog/images/lg-energy-solution-factory-shutdown.jpg",
+    "imageAlt": "LG headquarters tower with the LG logo sign in the foreground",
+    "category": "Privacy and security",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "readingMinutes": 5,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Digital Times: 해킹에 멈춘 LG엔솔 (December 7, 2026)",
+        "url": "https://www.dt.co.kr/article/12099383?ref=naver"
+      },
+      {
+        "title": "Maeil Business News: LG엔솔 이틀만에 재가동했지만 (December 8, 2026)",
+        "url": "https://www.mk.co.kr/article/12229050"
+      },
+      {
+        "title": "DailySecu: LG에너지솔루션, 9일 만에 또 해킹 (December 7, 2026)",
+        "url": "https://www.dailysecu.com/news/articleView.html?idxno=210018"
+      },
+      {
+        "title": "Maeil Business News (December 12, 2026)",
+        "url": "https://www.mk.co.kr/article/12232446"
+      }
+    ]
+  },
+  {
+    "slug": "hyundai-card-merchant-leak",
+    "title": "Hyundai Card Found Signs of a Leak Affecting About 800,000 Merchant Owners",
+    "author": "Boyd",
+    "description": "Hyundai Card said on December 8, 2026 that a public merchant-inquiry page showed mass-query signs around December 6, with names, phone numbers, home addresses, emails, and encrypted account numbers of about 800,000 merchant owners suspected exposed.",
+    "image": "/blog/images/hyundai-card-merchant-leak.jpg",
+    "imageAlt": "Hyundai Card and Hyundai Commercial signage on an office building facade",
+    "category": "Privacy and security",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "readingMinutes": 4,
+    "status": "published",
+    "sources": [
+      {
+        "title": "경북도민일보: 현대카드 가맹점주 80만명 개인정보 유출 정황 (December 8, 2026)",
+        "url": "https://www.hidomin.com/news/articleView.html?idxno=732924"
+      }
+    ]
+  },
+  {
+    "slug": "gemini-transcribe-models",
+    "title": "Gemini Transcribe Models Split Live Calls From Eight-Hour Recordings",
+    "author": "Boyd",
+    "description": "Google’s Gemini Transcribe Live 1 handles noisy 8kHz phone audio in real time, while Transcribe 1 batches up to eight hours with word timestamps and 1,000-term biasing.",
+    "image": "/blog/images/gemini-transcribe-models.jpg",
+    "imageAlt": "Introducing Gemini Transcribe Live 1 and Gemini Transcribe 1 title card on a light blue background",
+    "category": "AI tools",
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Google: Accurate, robust transcription for real-world audio (December 10, 2026)",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      }
+    ]
+  },
+  {
+    "slug": "claude-explore-artifacts",
+    "title": "Claude Explore Turns Coworker Artifacts Into a Shared Library",
+    "author": "Boyd",
+    "description": "Anthropic’s Explore page lets coworkers find, reuse, and remix shared Claude artifacts instead of rebuilding them. Team and Enterprise pages, a public page, and the gates around each.",
+    "image": "/blog/images/claude-explore-artifacts.jpg",
+    "imageAlt": "The Claude Explore page with featured artifacts from coworkers",
+    "category": "AI tools",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Anthropic: Find and build on artifacts your coworkers share (December 9, 2026)",
+        "url": "https://claude.com/resources/articles/explore-artifacts"
+      }
+    ]
+  },
+  {
+    "slug": "meta-muse-korea",
+    "title": "Meta Launches Muse in Korea With Local Service Integrations",
+    "author": "Boyd",
+    "description": "Meta’s personal agent Muse launched in Korea on December 10, 2026 with a segregated VM design, approval before sensitive actions, Instagram integration, and Korean shopping, travel, and delivery partners.",
+    "image": "/blog/images/meta-muse-korea.jpg",
+    "imageAlt": "Muse mascot character holding a boiled egg beside drinks and eggs in a spa hall",
+    "category": "AI tools",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Meta Newsroom Korea: Muse 한국 출시 (December 10, 2026)",
+        "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/"
+      }
+    ]
+  },
+  {
+    "slug": "cloudflare-cf-cli-1-0",
+    "title": "Cloudflare CLI 1.0 Replaces Wrangler as the Default",
+    "author": "Boyd",
+    "description": "Cloudflare CLI (cf) 1.0 is generally available with 2,900+ API-generated commands, typed cloudflare.config.ts, and a one-command Wrangler migration. What changes and what breaks from the release candidates.",
+    "image": "/blog/images/cloudflare-cf-cli-1-0.jpg",
+    "imageAlt": "Cloudflare CLI 1.0 generally available announcement card dated 12.08",
+    "category": "Developer tools",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Cloudflare Developers: Cloudflare CLI (cf) 1.0 is now generally available (December 8, 2026)",
+        "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"
+      }
+    ]
+  },
+  {
+    "slug": "cisco-email-gateway-rce",
+    "title": "Cisco Email Gateway Flaw CVE-2026-131530: Patch the Anti-Spam Engine",
+    "author": "Boyd",
+    "description": "Cisco’s December 2026 advisory describes an unauthenticated code-injection flaw in the Secure Email Gateway anti-spam engine, with active exploitation, no workaround, and a specific engine update as the fix.",
+    "image": "/blog/images/cisco-email-gateway-rce.svg",
+    "imageAlt": "Cover text for Cisco advisory CVE-2026-131530 in the Secure Email Gateway anti-spam engine",
+    "category": "Privacy and security",
+    "datePublished": "2026-11-26",
+    "dateModified": "2026-11-26",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Cisco Security Advisory cisco-sa-esa-code-inj-8zUTerfW (December 9, 2026)",
+        "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+      }
+    ]
+  },
+  {
+    "slug": "universal-brain-model",
+    "title": "Meta's Universal Brain Model Reads Five Brain-Recording Types With One Model",
+    "author": "Boyd",
+    "description": "Meta’s Universal Brain Model pretrains one foundation model across EEG, MEG, intracranial EEG, fMRI, and fNIRS recordings. What the release contains, and the licensing split to check first.",
+    "image": "/blog/images/universal-brain-model.jpg",
+    "imageAlt": "Diagram of five brain recording types tokenized into the Universal Brain Model and downstream evaluations",
+    "category": "AI infrastructure",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Meta AI Research: Universal Brain Model repository (checked December 12, 2026)",
+        "url": "https://github.com/facebookresearch/universal-brain"
+      }
+    ]
+  },
+  {
+    "slug": "qwen-svg-pure-code",
+    "title": "Qwen-SVG Generates Pictures, Text, and Sound as One Code File",
+    "author": "Boyd",
+    "description": "Qwen-SVG represents vision, language, and audio in a single editable SVG file: paths and gradients for images, timed transforms for motion, and cosine coefficients a browser decodes into sound.",
+    "image": "/blog/images/qwen-svg-pure-code.jpg",
+    "imageAlt": "GitHub repository card for QwenLM Qwen-SVG with contributor, issue, star, and fork counts",
+    "category": "AI tools",
+    "datePublished": "2026-11-24",
+    "dateModified": "2026-11-24",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "QwenLM: Qwen-SVG repository (checked December 12, 2026)",
+        "url": "https://github.com/QwenLM/Qwen-SVG"
+      }
+    ]
+  },
+  {
+    "slug": "jeveration-one-pass-images",
+    "title": "Jeveration Generates a 512px Image in One Forward Pass",
+    "author": "Boyd",
+    "description": "Jeveration freezes a vision-language model and asks it for one decision that fixes all 128 image codes at once: 78ms per 512px image on one H200, from the authors’ measurements.",
+    "image": "/blog/images/jeveration-one-pass-images.jpg",
+    "imageAlt": "Mosaic of generated images spelling Jeveration with structure and style-transfer examples below",
+    "category": "AI tools",
+    "datePublished": "2026-11-23",
+    "dateModified": "2026-11-23",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Jeveration project page (checked December 12, 2026)",
+        "url": "https://carol-lyh.github.io/Jeveration/"
+      }
+    ]
+  },
+  {
+    "slug": "local-llm-development-test",
+    "title": "One Developer Tested Local Qwen4 Against a Hosted Frontier Model",
+    "author": "Boyd",
+    "description": "In one self-test, a local Qwen4 matched a hosted model on planning speed but needed 10 corrections to its 4 during implementation. Where the local model actually lost time, in the author’s numbers.",
+    "image": "/blog/images/local-llm-development-test.svg",
+    "imageAlt": "Cover comparing local and hosted model implementation time and correction counts from one developer test",
+    "category": "AI tools",
+    "datePublished": "2026-11-22",
+    "dateModified": "2026-11-22",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Klabbet: Local LLM Development is here? (December 7, 2026)",
+        "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/"
+      }
+    ]
+  },
+  {
+    "slug": "bento-take-apart-software",
+    "title": "Bento Turns Any GitHub Repo Into a Lesson You Can Run",
+    "author": "Boyd",
+    "description": "Bento visualizes a public GitHub repository as a blueprint, then writes runnable lessons that explain each part — using the AI subscription you already have, with no API key or account.",
+    "image": "/blog/images/bento-take-apart-software.jpg",
+    "imageAlt": "Bento homepage showing Take software apart beside the app window explaining sorted list search",
+    "category": "Developer tools",
+    "datePublished": "2026-11-21",
+    "dateModified": "2026-11-21",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Bento: Take software apart (checked December 12, 2026)",
+        "url": "https://takeitapart.app/"
+      }
+    ]
+  },
+  {
+    "slug": "cli-anything-agent-native",
+    "title": "CLI-Anything Turns Human Software Into Agent-Usable Commands",
+    "author": "Boyd",
+    "description": "CLI-Anything generates structured command-line harnesses for existing software so coding agents can drive GIMP, Blender, or whole repositories through JSON output instead of clicks.",
+    "image": "/blog/images/cli-anything-agent-native.jpg",
+    "imageAlt": "GitHub repository card for HKUDS CLI-Anything about making software agent-native",
+    "category": "Developer tools",
+    "datePublished": "2026-11-20",
+    "dateModified": "2026-11-20",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "HKUDS: CLI-Anything repository (checked December 12, 2026)",
+        "url": "https://github.com/HKUDS/CLI-Anything"
+      }
+    ]
+  },
+  {
+    "slug": "unslop-anything-ui-review",
+    "title": "Unslop-Anything Grades AI-Looking Interfaces and Fixes Them",
+    "author": "Boyd",
+    "description": "An agent skill with a 55-rule detector that finds generated-looking UI, scores it out of 24, and fixes shared components first. Its review data argues the real complaints are broken flows, not gradients.",
+    "image": "/blog/images/unslop-anything-ui-review.jpg",
+    "imageAlt": "Unslop-anything logo illustration of Van Gogh looking at a phone with a gradient screen",
+    "category": "Developer tools",
+    "datePublished": "2026-11-19",
+    "dateModified": "2026-11-19",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "unslop-anything repository (checked December 12, 2026)",
+        "url": "https://github.com/erkamyaman/unslop-anything"
+      }
+    ]
+  },
+  {
+    "slug": "baton-coding-workspace",
+    "title": "Baton Puts Four Coding CLIs in One Local Workspace",
+    "author": "Boyd",
+    "description": "Baton is a local-first workspace that reads existing Claude Code, Codex, Antigravity, and OpenCode sessions, shares project memory across them, and keeps approvals and worktrees in one browser UI.",
+    "image": "/blog/images/baton-coding-workspace.jpg",
+    "imageAlt": "Baton workspace interface with Claude Code approvals and Codex question cards",
+    "category": "Developer tools",
+    "datePublished": "2026-11-18",
+    "dateModified": "2026-11-18",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "SongKye/baton repository (checked December 12, 2026)",
+        "url": "https://github.com/SongKye/baton"
+      }
+    ]
+  },
+  {
+    "slug": "pixel-art-games-with-ai",
+    "title": "Real Pixel Art Games Need Rules, Not Just a Prompt",
+    "author": "Boyd",
+    "description": "Mopan’s December 2026 guide argues AI pixel games look sloppy because nobody gives the model the craft rules: one grid, whole-number scaling, one palette, one light, and numbers in the brief.",
+    "image": "/blog/images/pixel-art-games-with-ai.jpg",
+    "imageAlt": "Watercolor cat walking across a meadow that turns into pixel art toward the right",
+    "category": "AI tools",
+    "datePublished": "2026-11-17",
+    "dateModified": "2026-11-17",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Mopan: How to Make Real Pixel Art Games with AI (December 11, 2026)",
+        "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai"
+      }
+    ]
+  },
+  {
+    "slug": "jinggeom-bereavement-guide",
+    "title": "Jinggeom Sequences the Tasks After a Family Death, One Step at a Time",
+    "author": "Boyd",
+    "description": "Jinggeom, a Korean guide service, turns the funeral-to-inheritance sequence into situation-specific steps with deadlines, from death certificates in the first days to inheritance filings within months.",
+    "image": "/blog/images/jinggeom-bereavement-guide.jpg",
+    "imageAlt": "Jinggeom life guide cover with stepping stones over gentle waves",
+    "category": "Everyday life",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-11-16",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Jinggeom: 건너야 할 일들을 한 돌씩 (checked December 12, 2026)",
+        "url": "https://jinggeom.kr/"
+      }
+    ]
+  },
+  {
+    "slug": "beam-2-pre-rl-checkpoint",
+    "title": "Reflection's Beam 2.0 Pre-RL Checkpoint Jumps 13 Points",
+    "author": "Boyd",
+    "description": "Artificial Analysis evaluated Reflection’s Beam 2.0 checkpoint before reinforcement learning: Intelligence Index 31, up 13 from Beam 1.0, with the largest gains in coding, science, and knowledge work.",
+    "image": "/blog/images/beam-2-pre-rl-checkpoint.jpg",
+    "imageAlt": "Artificial Analysis Intelligence Index bar chart for open weights models with Beam 2.0 Pre-RL Checkpoint at 31",
+    "category": "AI benchmarks",
+    "datePublished": "2026-11-15",
+    "dateModified": "2026-11-15",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Artificial Analysis: Evaluating a Beam 2.0 Pre-RL Checkpoint (December 11, 2026)",
+        "url": "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint"
+      }
+    ]
+  },
+  {
+    "slug": "aa-calendarbench-consistency",
+    "title": "CalendarBench Tests Whether a Model Can Run a Calendar Five Times in a Row",
+    "author": "Boyd",
+    "description": "Artificial Analysis’ CalendarBench runs 13 chaotic executive-calendar days five times each and counts a scenario only when all five runs pass. Consistency, effort, and tool design separate the models.",
+    "image": "/blog/images/aa-calendarbench-consistency.jpg",
+    "imageAlt": "Phone calendar icon showing Friday the 11th beside AA-CalendarBench text",
+    "category": "AI benchmarks",
+    "datePublished": "2026-11-14",
+    "dateModified": "2026-11-14",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Artificial Analysis: AA-CalendarBench v0.1 (December 10, 2026)",
+        "url": "https://artificialanalysis.ai/articles/aa-calendarbench"
+      }
+    ]
+  },
+  {
+    "slug": "claude-opus-45-retirement",
+    "title": "Claude Opus 4.5 Retires January 22, 2027: A Migration Checklist",
+    "author": "Boyd",
+    "description": "Anthropic deprecated Claude Opus 4.5 on November 23, 2026. It retires January 22, 2027 on most platforms (later on Bedrock), after which requests fail — what to change, and where.",
+    "image": "/blog/images/claude-opus-45-retirement.svg",
+    "imageAlt": "Cover text noting Claude Opus 4.5 retires January 22 2027",
+    "category": "AI tools",
+    "datePublished": "2026-11-13",
+    "dateModified": "2026-11-13",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Claude changelog: Claude Opus 4.5 is now deprecated (November 23, 2026)",
+        "url": "https://claude.com/changelog/claude-opus-4-5-is-deprecated"
+      }
+    ]
+  },
+  {
+    "slug": "internet-new-locks-soghoian",
+    "title": "Soghoian: The Internet Needs New Locks, and NSA Should Not Pick Them",
+    "author": "Boyd",
+    "description": "Christopher Soghoian argues that after AI-found weaknesses in deployed cryptography, migration should pick the strongest openly vetted options — his “crumple zone” — rather than follow NSA’s approved list.",
+    "image": "/blog/images/internet-new-locks-soghoian.svg",
+    "imageAlt": "Cover text for the essay The Internet Needs New Locks by Christopher Soghoian",
+    "category": "Privacy and security",
+    "datePublished": "2026-11-12",
+    "dateModified": "2026-11-12",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Christopher Soghoian: The Internet Needs New Locks (December 9, 2026)",
+        "url": "https://soghoian.net/blog/internet-needs-new-locks/"
+      }
+    ]
+  },
+  {
+    "slug": "stripe-webmcp-checkout",
+    "title": "Stripe Checkout Exposes WebMCP Tools, With a Confirmation Gate",
+    "author": "Boyd",
+    "description": "Stripe’s WebMCP tools let browser agents read checkout context, select payment methods, and fill forms through declared tools rather than page scraping — with payment submission marked consequential and confirmation required.",
+    "image": "/blog/images/stripe-webmcp-checkout.jpg",
+    "imageAlt": "Stripe Docs card reading Use WebMCP to complete Stripe payments in a browser",
+    "category": "Browser platform",
+    "datePublished": "2026-11-11",
+    "dateModified": "2026-11-11",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Stripe Docs: Use WebMCP to complete Stripe payments in a browser (checked December 12, 2026)",
+        "url": "https://docs.stripe.com/agentic-commerce/for-agents/webmcp"
+      }
+    ]
+  },
+  {
+    "slug": "google-sites-html-drafts",
+    "title": "Turn a Local HTML File into a Shareable Google Sites Draft",
+    "author": "Boyd",
+    "description": "Google Workspace now opens HTML files from Drive as private Google Sites drafts. How a teacher, club, or small team can share an AI-built tracker without converting the file.",
+    "image": "/blog/images/google-sites-html-drafts.jpg",
+    "imageAlt": "Google Drive file list showing an HTML file ready to be opened in Google Sites",
+    "category": "Browser platform",
+    "datePublished": "2026-11-10",
+    "dateModified": "2026-11-10",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Google Workspace Updates: Edit HTML files from Google Drive in Google Sites (December 10, 2026)",
+        "url": "https://workspaceupdates.googleblog.com/2026/12/edit-html-files-from-google-drive-in-google-sites.html"
+      }
+    ]
+  },
+  {
+    "slug": "claude-artifacts-install-as-apps",
+    "title": "Claude Artifacts Can Now Install as Desktop Apps, With Caveats",
+    "author": "Boyd",
+    "description": "Anthropic is rolling out desktop-app installs for Claude artifacts in beta. Plan and organization gates, plus a zero-data-retention exclusion, decide whether the feature fits your work.",
+    "image": "/blog/images/claude-artifacts-install-as-apps.jpg",
+    "imageAlt": "Claude artifact menu showing Install as app Beta beside a Team planner window",
+    "category": "AI tools",
+    "datePublished": "2026-11-09",
+    "dateModified": "2026-11-09",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Claude changelog: Install Claude artifacts as apps (November 24, 2026)",
+        "url": "https://claude.com/changelog/install-claude-artifacts-as-apps"
+      }
+    ]
+  },
+  {
+    "slug": "opera-browser-connector-tabs",
+    "title": "Opera Lets ChatGPT and Claude Work With Your Open Tabs",
+    "author": "Boyd",
+    "description": "Opera’s Browser Connector gives a connected assistant read access to open tabs by default, while history search and closing tabs stay off until you enable them. What to check before connecting.",
+    "image": "/blog/images/opera-browser-connector-tabs.jpg",
+    "imageAlt": "Opera Browser Connector panel connected to ChatGPT and Claude beside an Opera start page",
+    "category": "Browser platform",
+    "datePublished": "2026-11-08",
+    "dateModified": "2026-11-08",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Opera: Connecting ChatGPT and Claude to Opera (December 2, 2026)",
+        "url": "https://blogs.opera.com/news/2026/12/connecting-chatgpt-and-claude-to-opera-7-ways-to-help-your-everyday-browsing/"
+      }
+    ]
+  },
+  {
+    "slug": "zed-gpui-own-repository",
+    "title": "Zed's GPUI Gets Its Own Repository and an Apache-2.0 License",
+    "author": "Boyd",
+    "description": "The Rust UI framework behind the Zed editor is now developed in its own repository under Apache 2.0, with new docs and crates.io releases. What changes for teams considering it.",
+    "image": "/blog/images/zed-gpui-own-repository.jpg",
+    "imageAlt": "The new zed-industries gpui repository page on GitHub",
+    "category": "Developer tools",
+    "datePublished": "2026-11-07",
+    "dateModified": "2026-11-07",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Zed blog: GPUI Has Its Own Repository (December 9, 2026)",
+        "url": "https://zed.dev/blog/gpui-own-repository"
+      },
+      {
+        "title": "GPUI repository",
+        "url": "https://github.com/zed-industries/gpui"
+      },
+      {
+        "title": "gpui.rs",
+        "url": "https://gpui.rs"
+      }
+    ]
+  },
+  {
+    "slug": "earendil-radius-ga",
+    "title": "Earendil Launches Radius, a Paid Membership Layer for the Pi Coding Agent",
+    "author": "Boyd",
+    "description": "Radius moves from alpha to general availability with $15–$195 memberships and pay-as-you-go inference inside Pi. How the pricing works, and what staying on your own subscriptions looks like.",
+    "image": "/blog/images/earendil-radius-ga.jpg",
+    "imageAlt": "Earendil Radius title card on a light textured background",
+    "category": "AI tools",
+    "datePublished": "2026-11-06",
+    "dateModified": "2026-11-06",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Earendil: Radius (December 10, 2026)",
+        "url": "https://earendil.com/posts/radius/"
+      },
+      {
+        "title": "Radius pricing",
+        "url": "https://radius.earendil.com/pricing"
+      }
+    ]
+  },
+  {
+    "slug": "openface-model-archive",
+    "title": "OpenFace Wants to Archive Open Models Before They Disappear",
+    "author": "Boyd",
+    "description": "OpenFace preserves public models and datasets across BitTorrent swarms, web seeds, and Hugging Face-compatible mirrors, with SHA-256 verification. What the archive promises, and what it cannot.",
+    "image": "/blog/images/openface-model-archive.jpg",
+    "imageAlt": "OpenFace card reading The permanent archive for open-source AI with a node network graphic",
+    "category": "AI infrastructure",
+    "datePublished": "2026-11-05",
+    "dateModified": "2026-11-05",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "OpenFace: The permanent archive for open-source AI (checked December 12, 2026)",
+        "url": "https://openface.co/"
+      },
+      {
+        "title": "OpenFace on GitHub (MIT)",
+        "url": "https://github.com/openface-ai/openface"
+      }
+    ]
+  },
+  {
+    "slug": "spafford-vulnerability-flood",
+    "title": "The Vulnerability Flood Is an Audit, Not a Crisis",
+    "author": "Boyd",
+    "description": "Eugene Spafford argues in IEEE Security and Privacy that AI-driven vulnerability discovery is auditing decades of deferred technical debt. His evidence, and where the counts get murky.",
+    "image": "/blog/images/spafford-vulnerability-flood.svg",
+    "imageAlt": "Cover text stating the vulnerability flood is an audit not a crisis, citing IEEE Security and Privacy",
+    "category": "Privacy and security",
+    "datePublished": "2026-11-04",
+    "dateModified": "2026-11-04",
+    "readingMinutes": 4,
+    "status": "published",
+    "sources": [
+      {
+        "title": "E. H. Spafford, IEEE Security & Privacy, Nov.-Dec. 2026 (author's corrected copy, checked December 12, 2026)",
+        "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "test-website-real-task",
+    "title": "Test a Website by Completing One Real Task",
+    "author": "Boyd",
+    "description": "A short, tool-agnostic checklist for verifying a website the way a visitor uses it: pick one real task, complete it end to end, and only then automate the path that broke.",
+    "image": "/blog/images/test-website-real-task.jpg",
+    "imageAlt": "Terminal window showing six Playwright tests passed and a command to open the HTML report",
+    "category": "Browser platform",
+    "datePublished": "2026-11-03",
+    "dateModified": "2026-11-03",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Playwright Docs: Installation and Getting Started (checked December 12, 2026)",
+        "url": "https://playwright.dev/docs/intro"
+      }
+    ]
+  },
+  {
+    "slug": "cryptography-researchers-letter",
+    "title": "Cryptography Researchers Ask Anthropic and OpenAI for Narrow-Safeguard Access",
+    "author": "Boyd",
+    "description": "After Anthropic and OpenAI said their models found weaknesses in widely used cryptography, researchers signed a December 11 letter asking for safeguarded access to investigate. Both positions, stated plainly.",
+    "image": "/blog/images/cryptography-researchers-letter.jpg",
+    "imageAlt": "Document cover reading A Statement from Cryptography Researchers",
+    "category": "Privacy and security",
+    "datePublished": "2026-11-02",
+    "dateModified": "2026-11-02",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "A Statement from Cryptography Researchers (December 11, 2026)",
+        "url": "https://cryptography-letter.ai"
+      },
+      {
+        "title": "Anthropic and OpenAI joint statement on recent advances in cryptography (December 5, 2026)",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+      },
+      {
+        "title": "OpenAI and Anthropic joint statement on recent advances in cryptography (December 5, 2026)",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      }
+    ]
+  },
+  {
+    "slug": "atlas-visualizes-code",
+    "title": "Atlas Turns a Repository into Containers You Can Ask About",
+    "author": "Boyd",
+    "description": "The Atlas plugin for Claude Code draws a repository as containers and relationships instead of a text dump. One developer’s Pi walkthrough, and the limits he hit.",
+    "image": "/blog/images/atlas-visualizes-code.jpg",
+    "imageAlt": "Atlas diagram of the Pi repository with Developers and Owners connected to outside services",
+    "category": "AI tools",
+    "datePublished": "2026-11-01",
+    "dateModified": "2026-11-01",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Roberto Moller: Visualizing code helps a lot (December 2026)",
+        "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot"
+      },
+      {
+        "title": "Atlas on GitHub",
+        "url": "https://github.com/papapitufo/atlas"
+      }
+    ]
+  },
+  {
+    "slug": "gpt-6-3-astra-cost-per-task",
+    "title": "GPT-6.3 Astra: One Point Behind, About a Quarter of the Cost per Task",
+    "author": "Boyd",
+    "description": "Artificial Analysis places GPT-6.3 Astra one point behind Claude Fable 5.2 on its Intelligence Index, at roughly a quarter of the cost per task. The cheaper answer also guesses more often.",
+    "image": "/blog/images/gpt-6-3-astra-cost-per-task.jpg",
+    "imageAlt": "The GPT-6.3 Astra announcement artwork from OpenAI: a bright arc of stars under GPT-6.3 and Astra lettering",
+    "category": "AI benchmarks",
+    "datePublished": "2026-10-31",
+    "dateModified": "2026-10-31",
+    "readingMinutes": 4,
+    "status": "published",
+    "sources": [
+      {
+        "title": "OpenAI: Introducing GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "title": "Artificial Analysis: GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task",
+        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+      }
+    ]
+  },
+  {
+    "slug": "opera-webmcp-declared-tools",
+    "title": "Opera's WebMCP Bet: Let the Website Declare the Tools",
+    "author": "Boyd",
+    "description": "Opera now lets its built-in AI use tools a page declares through WebMCP, a draft web standard, instead of guessing around the interface. Permission still belongs to the user.",
+    "image": "/blog/images/opera-webmcp-declared-tools.jpg",
+    "imageAlt": "The Opera WebMCP demonstration image showing a browser page asking Opera AI Chat what it can do on the page",
+    "category": "Browser platform",
+    "datePublished": "2026-10-30",
+    "dateModified": "2026-10-30",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Opera: Built-in AI works with websites' AI tools through WebMCP",
+        "url": "https://blogs.opera.com/news/2026/12/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp/"
+      },
+      {
+        "title": "WebMCP Directory by nekuda",
+        "url": "https://webmcp.com"
+      }
+    ]
+  },
+  {
+    "slug": "gemini-history-is-not-one-setting",
+    "title": "Turning Gemini History Off Does Not Mean Your Chats Vanish",
+    "author": "Boyd",
+    "description": "Google separates Gemini history, short-term retention, and training use into different settings. Three questions to ask before you assume a chat is gone.",
+    "image": "/blog/images/gemini-history-is-not-one-setting.jpg",
+    "imageAlt": "The Google Gemini wordmark in blue, purple, and pink on a light background",
+    "category": "Privacy and security",
+    "datePublished": "2026-10-29",
+    "dateModified": "2026-10-29",
+    "readingMinutes": 3,
+    "status": "published",
+    "sources": [
+      {
+        "title": "Google: We're updating controls in the Gemini app",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/updated-controls"
+      },
+      {
+        "title": "Gemini Apps Help: Manage & delete your history in Gemini Apps",
+        "url": "https://support.google.com/gemini/answer/13278892"
+      },
+      {
+        "title": "Gemini Apps Privacy Hub",
+        "url": "https://support.google.com/gemini/answer/13594961"
+      }
+    ]
+  },
+  {
     "slug": "before-ai-agent-account-access",
     "title": "Before You Connect an AI Agent to Your Real Accounts",
     "author": "Boyd",
@@ -7,8 +918,8 @@
     "image": "/blog/images/before-ai-agent-account-access.jpg",
     "imageAlt": "A laptop with access settings beside a key and notebook",
     "category": "Privacy and security",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-28",
+    "dateModified": "2026-10-28",
     "readingMinutes": 3,
     "status": "published",
     "sources": [
@@ -38,8 +949,8 @@
     "image": "/blog/images/gestalt-design-benchmark.jpg",
     "imageAlt": "A product designer comparing interface mockups on a monitor",
     "category": "AI tools",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-27",
+    "dateModified": "2026-10-27",
     "readingMinutes": 4,
     "status": "published",
     "sources": [
@@ -73,8 +984,8 @@
     "image": "/blog/images/agents-need-a-judge.svg",
     "imageAlt": "A workflow diagram routes agent outcomes through a judge to pass or human review",
     "category": "AI infrastructure",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-26",
+    "dateModified": "2026-10-26",
     "readingMinutes": 3,
     "status": "published",
     "sources": [
@@ -108,8 +1019,8 @@
     "image": "/blog/images/ai-credits-runway.svg",
     "imageAlt": "A chart contrasts a declining promotional credit balance with ongoing cost per accepted task",
     "category": "Startups",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-25",
+    "dateModified": "2026-10-25",
     "readingMinutes": 3,
     "status": "published",
     "sources": [
@@ -131,8 +1042,8 @@
     "image": "/blog/images/december-2026-ai-model-benchmarks.svg",
     "imageAlt": "Four independent scorecards for intelligence, agent tasks, design preference, and deployment cost",
     "category": "AI benchmarks",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-24",
+    "dateModified": "2026-10-24",
     "readingMinutes": 4,
     "status": "published",
     "sources": [
@@ -174,8 +1085,8 @@
     "image": "/blog/images/small-model-serving-economics.svg",
     "imageAlt": "A diagram contrasts total and active model parameters with workload, hardware, and operating costs",
     "category": "AI infrastructure",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-23",
+    "dateModified": "2026-10-23",
     "readingMinutes": 3,
     "status": "published",
     "sources": [
@@ -201,8 +1112,8 @@
     "image": "/blog/images/grok-for-builders-program.jpg",
     "imageAlt": "A developer reviewing code, terminal, and task panels at a workstation",
     "category": "AI tools",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-22",
+    "dateModified": "2026-10-22",
     "readingMinutes": 3,
     "status": "published",
     "sources": [
@@ -228,8 +1139,8 @@
     "image": "/blog/images/browser-document-tools.jpg",
     "imageAlt": "Glasses, marked-up papers, and a laptop on a desk",
     "category": "Browser platform",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-21",
+    "dateModified": "2026-10-21",
     "readingMinutes": 4,
     "sources": [
       {
@@ -250,8 +1161,8 @@
     "image": "/blog/images/mcp-security-boundaries.jpg",
     "imageAlt": "A laptop displaying a VPN connection beside a plant",
     "category": "AI infrastructure",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-20",
+    "dateModified": "2026-10-20",
     "readingMinutes": 5,
     "sources": [
       {
@@ -272,8 +1183,8 @@
     "image": "/blog/images/tokenizer-estimates.jpg",
     "imageAlt": "A close-up of programming code on a computer screen",
     "category": "AI tools",
-    "datePublished": "2026-12-11",
-    "dateModified": "2026-12-11",
+    "datePublished": "2026-10-19",
+    "dateModified": "2026-10-19",
     "readingMinutes": 4,
     "sources": [
       {
