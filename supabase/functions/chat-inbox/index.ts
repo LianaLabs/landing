@@ -416,30 +416,27 @@ Deno.serve(async req => {
     if (!session || !email || !/^\d{6}$/u.test(code)) {
       return json(req, { error: 'invalid_code' }, 400);
     }
-    const otps = await db(
-      `consultation_otps?email=eq.${encodeURIComponent(email)}&consumed_at=is.null&order=created_at.desc&select=id,code_hash,attempts,expires_at&limit=1`,
-    );
-    const otp = Array.isArray(otps.data) ? otps.data[0] : null;
-    if (!isRecord(otp) || typeof otp.id !== 'string') {
+    const actorHash = await hmac(serviceKey, `ip:${clientIp(req)}`);
+    if (await rateLimited(actorHash, 'otp', 10)) {
       return json(req, { error: 'invalid_code' }, 400);
     }
-    const now = Date.now();
-    const expired = typeof otp.expires_at !== 'string' || Date.parse(otp.expires_at) < now;
-    const attempts = typeof otp.attempts === 'number' ? otp.attempts : 0;
+    await recordEvent(actorHash, 'otp');
+    // Attempt counting + one-time consumption happen atomically in the RPC
+    // (row lock + advisory lock), so concurrent verifies cannot bypass the
+    // 5-attempt limit the way separate check/patch requests could.
     const expected = await hmac(serviceKey, `otp:${email}:${code}`);
-    if (expired || attempts >= 5 || otp.code_hash !== expected) {
-      await db(`consultation_otps?id=eq.${otp.id}`, {
-        method: 'PATCH',
-        headers: { Prefer: 'return=minimal' },
-        body: JSON.stringify({ attempts: attempts + 1 }),
-      });
+    const verified = await db('rpc/verify_consultation_otp', {
+      method: 'POST',
+      body: JSON.stringify({ p_email: email, p_code_hash: expected }),
+    });
+    if (!verified.ok) {
+      console.error('chat-inbox: otp verify rpc failed', verified.status);
+      return json(req, { error: 'service_unavailable' }, 503);
+    }
+    const verdict = isRecord(verified.data) ? verified.data : {};
+    if (verdict.ok !== true) {
       return json(req, { error: 'invalid_code' }, 400);
     }
-    await db(`consultation_otps?id=eq.${otp.id}`, {
-      method: 'PATCH',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ consumed_at: new Date().toISOString() }),
-    });
 
     const merged = await db('rpc/merge_consultation_sessions', {
       method: 'POST',

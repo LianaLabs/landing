@@ -82,4 +82,4 @@ PR을 올리기 전에 로컬에서 전부 통과시킨다. CI도 PR에서 같�
 
 ## 문의
 
-[boyd@lianalabs.org](mailto:boyd@lianalabs.org)
+[문의 페이지](https://lianalabs.org/contact/)에서 메시지를 보내세요. (이메일: boyd@lianalabs.org)

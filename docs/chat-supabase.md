@@ -43,6 +43,7 @@
   AI 사용량 합계(병합 시 합산, 초기화 금지), 만료.
 - `consultation_messages`: 세션별 `client_id` 멱등 이벤트.
 - `consultation_otps`: 코드 해시, 만료(5분), 시도 횟수, 일회성 소비.
+  검증은 `verify_consultation_otp` RPC가 행 잠금으로 시도 횟수 확인·증가·소비를 원자 처리한다(마이그레이션 `...000001`).
 - `consultation_submissions`: 상담 접수·문의 공용 멱등 기록(`client_id` unique).
 - `merge_consultation_sessions` RPC: 검증된 세션만 원자적으로 병합.
 - `purge_consultation_data` + pg_cron 일일 정리.

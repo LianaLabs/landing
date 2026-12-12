@@ -436,6 +436,13 @@ Deno.serve(async req => {
       return json(req, { error: 'invalid_request' }, 400);
     }
     const visitorHash = await hmac(serviceKey, `empathy:${visitorId}`);
+    // Abuse limit is keyed by a short-lived HMAC of the client IP (same
+    // transient actor pattern as OTP/contact; rate-limit events are purged
+    // after 24h and the raw IP is never stored). Keying the limit by the
+    // visitor UUID alone would let a regenerated UUID reset the bucket.
+    // The empathy subject itself stays visitor-hash based (one per visitor
+    // per request, atomic in the RPC); VPN rotation can still evade the
+    // IP bucket, which is accepted under the no-raw-IP constraint.
     const result = await db(
       'rpc/record_tool_request_empathy',
       {},
@@ -444,7 +451,7 @@ Deno.serve(async req => {
         body: JSON.stringify({
           p_request_id: requestId,
           p_visitor_hash: visitorHash,
-          p_actor_hash: visitorHash,
+          p_actor_hash: ipHash,
         }),
       },
     );

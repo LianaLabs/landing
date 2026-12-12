@@ -818,7 +818,12 @@ assert.match(chatInboxFunction, /action === 'session_start'/u);
 assert.match(chatInboxFunction, /action === 'otp_verify'/u);
 assert.match(chatInboxFunction, /action === 'submit_consultation'/u);
 assert.match(chatInboxFunction, /action === 'contact_submit'/u);
+assert.match(chatInboxFunction, /rpc\/verify_consultation_otp/u);
 assert.doesNotMatch(chatInboxFunction, /conversations\?email/u);
+assert.match(homePage, /data-service-price/u);
+assert.doesNotMatch(homePage, /Final cost confirmed after consultation/u);
+const serviceData = await readFile(path.join(root, 'service-data.js'), 'utf8');
+assert.match(serviceData, /export const PRICE_NOTE/u);
 const toolsIndex = await readFile(path.join(root, 'tools/index.html'), 'utf8');
 assert.match(
   toolsIndex,

@@ -13,7 +13,7 @@
  *   includes: { en: string[], ko: string[] }, priceNote: { en: string, ko: string } }} ServiceDef
  */
 
-const PRICE_NOTE = {
+export const PRICE_NOTE = {
   en: 'Final scope, cost and schedule are confirmed after a direct consultation.',
   ko: '최종 범위·비용·일정은 직접 상담 후 확정됩니다.',
 };
