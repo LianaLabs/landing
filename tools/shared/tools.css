@@ -4520,3 +4520,28 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
     opacity: 1;
   }
 }
+
+/* Contact-style request layout: compact consent fieldset inside the inquiry panel. */
+.request-board-page .request-consent-section {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.request-board-page .request-consent-section legend {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.request-board-page .request-browse-note {
+  margin: 16px 0 0;
+  color: var(--tool-muted);
+  font-size: 14px;
+}
+
+/* With the thread closed, the list spans the full row instead of leaving an empty column. */
+.request-board-page .request-board-feed-layout:has(> .request-thread[hidden]) .request-list-column {
+  grid-column: 1 / -1;
+}

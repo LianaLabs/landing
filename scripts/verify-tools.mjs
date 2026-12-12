@@ -676,8 +676,8 @@ for (const post of posts) {
 const requestBoardPage = await readFile(path.join(root, 'dist/tools/requests/index.html'), 'utf8');
 assert.match(
   requestBoardPage,
-  /<div class="wrap request-hero-inner">\s*<div class="request-hero-content hero-text">\s*<div class="request-hero-copy">[\s\S]*?<div\s+class="request-hero-visual"/u,
-  'the request-board hero keeps its copy and interface inside one aligned hero-text grid',
+  /<div class="wrap inquiry-layout">[\s\S]*?<div\s+class="inquiry-panel"[^>]*>[\s\S]*?<form[^>]*id="request-form"/u,
+  'the request board uses the contact inquiry layout with the form in the panel column',
 );
 assert.match(requestBoardPage, /id="request-form"/u);
 assert.match(requestBoardPage, /name="authorEmail"[\s\S]*type="email"/u);
