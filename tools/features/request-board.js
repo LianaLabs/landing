@@ -85,6 +85,10 @@ function statusLabel(request) {
   const status = typeof request.status === 'string' ? request.status : 'reviewing';
   return STATUS_LABELS[status] ?? STATUS_LABELS.reviewing;
 }
+function statusKey(request) {
+  const status = typeof request.status === 'string' ? request.status : 'reviewing';
+  return status in STATUS_LABELS ? status : 'reviewing';
+}
 function getRelationCount(request, field) {
   const relation = request[field];
   return Array.isArray(relation) && Number.isFinite(Number(relation[0]?.count))
@@ -143,7 +147,7 @@ function createRequestCard(request) {
   const count = getReplyCount(request);
   replies.textContent = `${count} ${count === 1 ? 'reply' : 'replies'}`;
   const status = document.createElement('span');
-  status.className = `request-status request-status--${request.status === 'done' ? 'done' : 'open'}`;
+  status.className = `request-status request-status--${statusKey(request)}`;
   status.textContent = statusLabel(request);
   const empathy = document.createElement('span');
   empathy.textContent = `♥ ${getRelationCount(request, 'tool_request_empathy')}`;
@@ -318,7 +322,7 @@ function renderThread(request, focusHeading = false) {
   threadTitle.textContent = request.title;
   threadMeta.textContent = `Posted by ${request.author_name} · ${formatDate(request.created_at)}`;
   const statusBadge = document.createElement('span');
-  statusBadge.className = 'request-status';
+  statusBadge.className = `request-status request-status--${statusKey(request)}`;
   statusBadge.textContent = statusLabel(request);
   threadMeta.append(document.createTextNode(' · '), statusBadge);
   threadBody.textContent = request.body;

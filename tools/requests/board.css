@@ -249,6 +249,22 @@ html {
   color: var(--forest);
   font-weight: 650;
 }
+.request-status--reviewing {
+  background: #f0dfba;
+  color: #6d4c0d;
+}
+.request-status--planned {
+  background: #d7e3ee;
+  color: #2c4a66;
+}
+.request-status--done {
+  background: var(--forest);
+  color: var(--paper);
+}
+.request-status--unavailable {
+  background: #e8d5cf;
+  color: #7a3327;
+}
 .request-card,
 .request-thread {
   overflow-wrap: anywhere;
