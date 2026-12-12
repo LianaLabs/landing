@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 // Root JS is copied only for the site's own scripts; tooling configs
 // (eslint.config.js, ...) must not leak into the deployable output.
-const siteFilePattern = /\.(?:css|html|mp4|pdf|png|webp)$/;
+const siteFilePattern = /\.(?:css|html|ico|mp4|pdf|png|webmanifest|webp)$/;
 const siteScripts = new Set(['studio.js', 'chat.js', 'supabase-client.js', 'public-cache.js']);
 
 async function exists(target) {
