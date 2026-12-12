@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Local LLM versus frontier model implementation time</title>
+  <desc id="desc">Cover comparing one developer test: local Qwen4 took 89 minutes and 10 corrections, frontier GPT Terra took 58 minutes and 4 corrections.</desc>
+  <rect width="1600" height="900" fill="#263d31"/>
+  <rect x="120" y="150" width="1360" height="600" rx="22" fill="#fffdf7"/>
+  <g font-family="Arial, sans-serif" font-weight="700">
+    <text x="190" y="250" fill="#718071" font-size="22" letter-spacing="4">ONE DEVELOPER TEST · DECEMBER 7, 2026</text>
+    <text x="190" y="370" fill="#26362d" font-size="60">Local LLM development</text>
+    <text x="190" y="448" fill="#26362d" font-size="60">is here?</text>
+    <text x="190" y="540" fill="#6e786f" font-size="27">89 minutes and 10 corrections local vs 58 minutes and 4 hosted.</text>
+    <text x="190" y="582" fill="#6e786f" font-size="27">The gap was guessing requirements, not writing code.</text>
+    <text x="190" y="672" fill="#375b43" font-size="24">MIKAEL · KLABBET BLOG</text>
+  </g>
+</svg>

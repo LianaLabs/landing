@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Economics be damned</title>
+  <desc id="desc">Cover text for the One Happy Fellow essay on two stories behind rejected rewrites, from November 2026.</desc>
+  <rect width="1600" height="900" fill="#263d31"/>
+  <rect x="120" y="150" width="1360" height="600" rx="22" fill="#fffdf7"/>
+  <g font-family="Arial, sans-serif" font-weight="700">
+    <text x="190" y="250" fill="#718071" font-size="22" letter-spacing="4">ONE HAPPY FELLOW · NOVEMBER 20, 2026</text>
+    <text x="190" y="380" fill="#26362d" font-size="72">Economics be damned</text>
+    <text x="190" y="500" fill="#6e786f" font-size="28">Two stories behind a rejected rewrite.</text>
+    <text x="190" y="545" fill="#6e786f" font-size="28">Sometimes the economics are right. Sometimes they are not.</text>
+    <text x="190" y="672" fill="#375b43" font-size="24">CODE QUALITY, OUTAGES, AND WHO PAYS</text>
+  </g>
+</svg>
