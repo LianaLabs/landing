@@ -44,9 +44,13 @@ function submissionId() {
   return pendingSubmissionId;
 }
 
+form.addEventListener('input', () => {
+  pendingSubmissionId = '';
+});
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
+  if (submitButton.disabled || !form.reportValidity()) return;
   if (!privacyConsent.checked) {
     statusEl.textContent = 'Please read the Privacy Notice and consent before sending.';
     privacyConsent.focus();
@@ -59,6 +63,12 @@ form.addEventListener('submit', async event => {
   }
   const values = new FormData(form);
   const text = (/** @type {string} */ name) => String(values.get(name) ?? '').trim();
+  const controls = form.querySelectorAll(
+    'input:not(:disabled), select:not(:disabled), textarea:not(:disabled)',
+  );
+  for (const control of controls) {
+    control.setAttribute('disabled', '');
+  }
   submitButton.disabled = true;
   statusEl.textContent = 'Sending…';
   try {
@@ -85,7 +95,8 @@ form.addEventListener('submit', async event => {
         internationalTransferConsentAt: new Date().toISOString(),
       }),
     });
-    if (!response.ok) throw new Error(`send_failed_${response.status}`);
+    if (!response.ok || !(await response.json()).emailed)
+      throw new Error(`send_failed_${response.status}`);
     pendingSubmissionId = '';
     form.reset();
     updateExample();
@@ -94,6 +105,7 @@ form.addEventListener('submit', async event => {
     statusEl.textContent =
       'Sending failed. Your message is kept on this page — check your connection and try again.';
   } finally {
+    for (const control of controls) control.removeAttribute('disabled');
     submitButton.disabled = false;
   }
 });

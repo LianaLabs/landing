@@ -43,8 +43,8 @@ export const SERVICES = [
     href: '/tools/requests/',
     name: { en: 'Request a new free tool', ko: '새 무료 도구 요청' },
     summary: {
-      en: 'Suggest a simple browser-only tool on the public request board.',
-      ko: '간단한 브라우저 전용 도구를 공개 요청 게시판에 제안합니다.',
+      en: 'Suggest a simple browser tool. Your request is public and your email stays private.',
+      ko: '간단한 브라우저 도구를 제안하세요. 요청은 공개되고 이메일은 비공개입니다.',
     },
     includes: {
       en: [

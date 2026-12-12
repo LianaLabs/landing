@@ -69,9 +69,13 @@
     <script src="studio.js" defer></script>
     <script type="module" src="chat.js"></script>
     <script type="module">
-      import { PRICE_NOTE } from '/service-data.js';
-      for (const el of document.querySelectorAll('[data-service-price]')) {
-        el.textContent = PRICE_NOTE.en;
+      import { SERVICES } from '/service-data.js';
+      for (const service of SERVICES) {
+        const card = document.querySelector(`[data-service="${service.id}"]`);
+        if (!card) continue;
+        card.querySelector('[data-service-scope]').textContent = service.summary.en;
+        const price = card.querySelector('[data-service-price]');
+        if (price) price.textContent = service.priceNote.en;
       }
     </script>
     <script src="/business-info.js" defer></script>
@@ -357,18 +361,20 @@
           </p>
         </div>
         <div class="services-grid">
-          <article class="service-card">
+          <article class="service-card" data-service="free-tools">
             <p class="eyebrow">Free · ready to use</p>
             <h3>Existing browser tools</h3>
-            <p>QR codes, converters, text tools and more — running in your browser, no account.</p>
+            <p data-service-scope>
+              QR codes, converters, text tools and more — running in your browser, no account.
+            </p>
             <a class="project-link" href="/tools/"
               >Browse free tools <span aria-hidden="true">↗</span></a
             >
           </article>
-          <article class="service-card">
+          <article class="service-card" data-service="free-request">
             <p class="eyebrow">Free · request</p>
             <h3>Request a new free tool</h3>
-            <p>
+            <p data-service-scope>
               Simple browser-only tools are reviewed on our public board. Your request text is
               public; your email stays private.
             </p>
@@ -376,28 +382,34 @@
               >Post a request <span aria-hidden="true">↗</span></a
             >
           </article>
-          <article class="service-card">
+          <article class="service-card" data-service="custom-tool">
             <p class="eyebrow">Paid · custom tool</p>
             <h3>Tools for your paperwork</h3>
-            <p>Built around your files and templates, like spreadsheet to PDF quotes.</p>
+            <p data-service-scope>
+              Built around your files and templates, like spreadsheet to PDF quotes.
+            </p>
             <p class="service-price-note" data-service-price></p>
             <a class="project-link" href="/contact/?project=automation"
               >Discuss a custom tool <span aria-hidden="true">↗</span></a
             >
           </article>
-          <article class="service-card">
+          <article class="service-card" data-service="website">
             <p class="eyebrow">Paid · website</p>
             <h3>Websites</h3>
-            <p>Portfolios, product pages and business sites that make your work easy to browse.</p>
+            <p data-service-scope>
+              Portfolios, product pages and business sites that make your work easy to browse.
+            </p>
             <p class="service-price-note" data-service-price></p>
             <a class="project-link" href="/contact/?project=website"
               >Discuss a website <span aria-hidden="true">↗</span></a
             >
           </article>
-          <article class="service-card">
+          <article class="service-card" data-service="app">
             <p class="eyebrow">Paid · app</p>
             <h3>Web &amp; mobile apps</h3>
-            <p>Field notes, photos and locations kept in one record for your team.</p>
+            <p data-service-scope>
+              Field notes, photos and locations kept in one record for your team.
+            </p>
             <p class="service-price-note" data-service-price></p>
             <a class="project-link" href="/contact/?project=app"
               >Discuss an app <span aria-hidden="true">↗</span></a

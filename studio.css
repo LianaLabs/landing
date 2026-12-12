@@ -1108,7 +1108,7 @@ td:last-child {
   display: flex;
   flex-direction: column;
   width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100vh - 140px));
+  height: min(560px, calc(100dvh - 140px));
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -1138,8 +1138,8 @@ td:last-child {
 .chat-close {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -1159,7 +1159,15 @@ td:last-child {
   color: var(--muted);
   font-size: 13px;
 }
+.chat-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .chat-meta button {
+  flex: none;
+  min-height: 44px;
   padding: 6px 2px;
   border: 0;
   background: none;
@@ -1174,6 +1182,20 @@ td:last-child {
   flex-direction: column;
   flex: 1;
   min-height: 0;
+}
+.chat-flow {
+  min-height: 0;
+  max-height: 72%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+}
+.chat-body > .chat-helper:empty {
+  display: none;
+}
+.chat-body > .chat-helper[role='status'] {
+  padding: 8px 16px;
+  background: var(--sage);
 }
 .chat-email {
   display: flex;
@@ -1370,13 +1392,15 @@ td:last-child {
   resize: vertical;
 }
 .flow-form input:focus,
-.flow-form textarea:focus {
+.flow-form textarea:focus,
+.flow-option:focus-visible {
   border-color: var(--forest);
-  outline: 2px solid var(--sage);
-  outline-offset: 0;
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
 }
 .flow-consent {
   display: grid;
+  min-height: 44px;
   grid-template-columns: 18px minmax(0, 1fr);
   align-items: start;
   gap: 8px;
@@ -1433,7 +1457,6 @@ td:last-child {
   margin-top: 2px;
   font-size: 12.5px;
   font-weight: 400;
-  opacity: 0.85;
 }
 .flow-actions {
   display: flex;
@@ -1631,7 +1654,7 @@ td:last-child {
     bottom: 84px;
     left: 12px;
     width: auto;
-    height: min(600px, calc(100vh - 120px));
+    height: min(600px, calc(100dvh - 120px));
   }
   .chat-teaser {
     right: 14px;

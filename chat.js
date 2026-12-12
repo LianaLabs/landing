@@ -22,7 +22,7 @@ const PRIVACY_NOTICE_VERSION = '2026-12-12';
 
 /** @typedef {'en' | 'ko'} Locale */
 /** @typedef {'start' | 'language' | 'service' | 'budget' | 'timeline' | 'summary' | 'branch' | 'submitted'} Step */
-/** @typedef {{ id: string, role: 'user' | 'agent' | 'system', kind: string, text: string, ts: number }} FlowMessage */
+/** @typedef {{ id: string, role: 'user' | 'agent' | 'system', kind: string, text: string, ts: number, synced?: boolean }} FlowMessage */
 /** @typedef {{ email: string, locale: Locale, step: Step, serviceId: string, budgetId: string, timelineId: string, note: string, messages: FlowMessage[], sessionId: string, accessKey: string, expiresAt: number, submittedAt: number, consent: { privacy: number, transfer: number }, pendingSubmissionId: string }} ConsultState */
 
 const STRINGS = {
@@ -50,6 +50,8 @@ const STRINGS = {
     timelineQuestion: 'Is there a target timing? This is a preference, not a promise.',
     summaryQuestion: 'Here is your summary. Add anything helpful, then send it to us.',
     back: 'Back',
+    changed: 'Selection updated. Earlier answers are shown above.',
+    received: 'Your inquiry has been sent.',
     submit: 'Send to Liana Labs',
     sending: 'Sending…',
     submitted: 'Received — thank you. We will reply by email. You can keep adding details below.',
@@ -93,6 +95,8 @@ const STRINGS = {
     timelineQuestion: '희망 시기가 있나요? 확정 약속이 아닌 참고용이에요.',
     summaryQuestion: '요약을 확인해 주세요. 도움이 될 내용을 더한 뒤 보내 주세요.',
     back: '뒤로',
+    changed: '선택을 변경했어요. 위 기록은 변경 전 답변입니다.',
+    received: '문의가 접수됐어요.',
     submit: 'Liana Labs로 보내기',
     sending: '보내는 중…',
     submitted: '접수됐어요. 감사합니다. 이메일로 답장드릴게요. 아래에서 내용을 더 보낼 수 있어요.',
@@ -149,6 +153,7 @@ function loadState() {
       state.expiresAt > 0 &&
       state.expiresAt < Date.now()
     ) {
+      localStorage.removeItem(STORAGE_KEY);
       return emptyState();
     }
     return state;
@@ -160,7 +165,14 @@ function loadState() {
 let state = loadState();
 let isOpen = false;
 let restoreMode = false;
-let syncChain = Promise.resolve();
+/** @type {Promise<boolean> | null} */
+let syncing = null;
+
+// A replacement consultation must never inherit an old key, transcript or request.
+function replaceConsultation() {
+  state = emptyState();
+  syncing = null;
+}
 
 const fab = /** @type {HTMLButtonElement} */ (document.getElementById('chatFab'));
 const panel = /** @type {HTMLElement} */ (document.getElementById('chatPanel'));
@@ -193,14 +205,14 @@ function isConfigured() {
 
 /**
  * @param {Record<string, unknown>} body
- * @param {{ session?: boolean }} [options]
+ * @param {string} [accessKey]
  */
-async function callChat(body, options = {}) {
+async function callChat(body, accessKey) {
   const headers = {
     'Content-Type': 'application/json',
     apikey: SUPABASE_ANON_KEY,
     Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    ...(options.session && state.accessKey ? { 'x-session-key': state.accessKey } : {}),
+    ...(accessKey ? { 'x-session-key': accessKey } : {}),
   };
   const response = await fetch(`${SUPABASE_URL}/functions/v1/chat-inbox`, {
     method: 'POST',
@@ -216,29 +228,79 @@ async function callChat(body, options = {}) {
   return data;
 }
 
-async function ensureSession() {
-  if (state.accessKey && state.sessionId) return true;
-  if (!state.email || !state.consent.privacy) return false;
-  if (!isConfigured()) return false;
-  try {
-    const data = await callChat({
-      action: 'session_start',
-      email: state.email,
-      locale: state.locale,
-      privacyConsent: true,
-      internationalTransferConsent: true,
-      privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
-      privacyConsentAt: new Date(state.consent.privacy).toISOString(),
-      internationalTransferConsentAt: new Date(state.consent.transfer).toISOString(),
-    });
-    state.sessionId = typeof data?.sessionId === 'string' ? data.sessionId : '';
-    state.accessKey = typeof data?.accessKey === 'string' ? data.accessKey : '';
-    state.expiresAt = typeof data?.expiresAt === 'string' ? Date.parse(data.expiresAt) : 0;
-    saveState();
-    return Boolean(state.accessKey);
-  } catch {
-    return false;
+/** @param {unknown} value */
+function updateExpiry(value) {
+  const expiry = typeof value === 'string' ? Date.parse(value) : NaN;
+  if (Number.isFinite(expiry)) state.expiresAt = expiry;
+}
+
+// Starting the session and replaying its history share one in-flight operation.
+// The state object is also the identity boundary for all asynchronous responses.
+function synchronize() {
+  if (!syncing) {
+    const owner = state;
+    // Group the answer and its next question into the same request.
+    syncing = Promise.resolve()
+      .then(() => owner === state && flushHistory(owner))
+      .finally(() => {
+        if (owner === state) syncing = null;
+      });
   }
+  return syncing;
+}
+
+/** @param {ConsultState} owner */
+async function flushHistory(owner) {
+  if (!owner.email || !owner.consent.privacy || !owner.consent.transfer || !isConfigured())
+    return false;
+  try {
+    if (!owner.accessKey || !owner.sessionId) {
+      const data = await callChat({
+        action: 'session_start',
+        email: owner.email,
+        locale: owner.locale,
+        privacyConsent: true,
+        internationalTransferConsent: true,
+        privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
+        privacyConsentAt: new Date(owner.consent.privacy).toISOString(),
+        internationalTransferConsentAt: new Date(owner.consent.transfer).toISOString(),
+      });
+      if (owner !== state || !data?.sessionId || !data.accessKey) return false;
+      owner.sessionId = data.sessionId;
+      owner.accessKey = data.accessKey;
+      updateExpiry(data.expiresAt);
+      saveState();
+    }
+    while (owner === state) {
+      // Bound each replay below the function's 32 KiB request limit, including
+      // JSON escaping. Include new answers entered while the last batch saved.
+      const batch = [];
+      let length = 0;
+      for (const message of owner.messages) {
+        if (message.synced || message.kind.startsWith('once:') || message.kind === 'local')
+          continue;
+        length += message.text.length;
+        if (length > 4400 || batch.length === 16) break;
+        batch.push(message);
+      }
+      if (!batch.length) return true;
+      const data = await callChat(
+        {
+          action: 'flow_save',
+          locale: owner.locale,
+          events: batch.map(({ id, role, kind, text }) => ({ clientId: id, role, kind, text })),
+        },
+        owner.accessKey,
+      );
+      if (owner !== state || !Number.isInteger(data?.saved)) return false;
+      for (const message of batch) message.synced = true;
+      updateExpiry(data?.expiresAt);
+      saveState();
+    }
+  } catch {
+    // Leave all unacknowledged events pending, including across a reload.
+  }
+  return false;
 }
 
 /**
@@ -246,41 +308,19 @@ async function ensureSession() {
  * @param {string} kind
  * @param {string} text
  */
-/**
- * @param {'user' | 'agent' | 'system'} role
- * @param {string} kind
- * @param {string} text
- * @param {string} [id]
- */
-function appendMessage(role, kind, text, id) {
-  const message = { id: id ?? createId(), role, kind, text, ts: Date.now() };
-  state.messages.push(message);
+function appendMessage(role, kind, text) {
+  state.messages.push({ id: createId(), role, kind, text, ts: Date.now() });
+  if (!state.accessKey) state.expiresAt = Date.now() + 7 * 24 * 3600_000;
   saveState();
-  renderMessages();
-  if (role !== 'system' || kind !== 'local') {
-    // Best-effort server sync; local flow never blocks on it.
-    syncChain = syncChain.then(async () => {
-      if (!(await ensureSession())) return;
-      try {
-        await callChat(
-          {
-            action: 'flow_save',
-            locale: state.locale,
-            events: [{ clientId: message.id, role, kind, text }],
-          },
-          { session: true },
-        );
-      } catch {
-        // Offline: events remain in local history and are shown as kept.
-      }
-    });
-  }
-  return message;
+  void synchronize();
 }
 
 function renderMessages() {
   messagesEl.replaceChildren();
-  for (const message of state.messages) {
+  const history = state.messages.length
+    ? state.messages
+    : [{ role: 'agent', text: t('greeting'), ts: Date.now() }];
+  for (const message of history) {
     const row = document.createElement('div');
     row.className = `chat-row chat-row--${message.role}`;
     const bubble = document.createElement('div');
@@ -345,7 +385,7 @@ function backButton(targetStep) {
   button.type = 'button';
   button.addEventListener('click', () => {
     state.step = targetStep;
-    saveState();
+    appendMessage('system', 'system', t('back'));
     renderAll(true);
   });
   return button;
@@ -361,7 +401,6 @@ function errorLine(text) {
 function renderStart() {
   const form = el('form', 'flow-form');
   form.setAttribute('novalidate', '');
-  appendMessageOnce('greeting', 'agent', t('greeting'));
 
   if (restoreMode) {
     renderRestoreForm(form);
@@ -428,29 +467,17 @@ function renderStart() {
       return;
     }
     err.hidden = true;
+    if (state.email && state.email !== email) replaceConsultation();
     state.email = email;
     state.consent = { privacy: Date.now(), transfer: Date.now() };
     state.step = 'language';
     saveState();
     appendMessage('user', 'answer', email);
-    void ensureSession();
     appendMessage('agent', 'step', t('langQuestion'));
     renderAll(true);
   });
 
   flowEl.replaceChildren(form);
-}
-
-/**
- * @param {string} key
- * @param {'user' | 'agent' | 'system'} role
- * @param {string} text
- */
-function appendMessageOnce(key, role, text) {
-  if (!state.messages.some(message => message.kind === `once:${key}`)) {
-    state.messages.push({ id: createId(), role, kind: `once:${key}`, text, ts: Date.now() });
-    saveState();
-  }
 }
 
 /**
@@ -466,7 +493,7 @@ function consentRow(_kind, text, showLink) {
   const span = el('span', '', text);
   if (showLink && _kind === 'privacy') {
     const link = document.createElement('a');
-    link.href = '/legal/?lang=en#privacy';
+    link.href = `/legal/?lang=${state.locale}#privacy`;
     link.target = '_blank';
     link.rel = 'noreferrer';
     link.textContent = state.locale === 'ko' ? '개인정보 처리방침' : 'Privacy Notice';
@@ -490,6 +517,8 @@ function renderRestoreForm(form) {
   emailInput.maxLength = 254;
   emailInput.placeholder = 'you@example.com';
   emailInput.value = state.email;
+  // Restore into the current consultation only for its original email.
+  emailInput.readOnly = Boolean(state.email);
   form.append(emailLabel, emailInput);
 
   const consent = consentRow('privacy', t('privacyConsent'), true);
@@ -517,6 +546,10 @@ function renderRestoreForm(form) {
   verifyButton.hidden = true;
   codeWrap.append(codeLabel, codeInput, verifyButton);
   form.append(sendButton, codeWrap);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    (codeWrap.hidden ? sendButton : verifyButton).click();
+  });
 
   const backWrap = el('div', 'flow-restore');
   const backToggle = el('button', 'flow-restore-toggle', t('back'));
@@ -546,13 +579,19 @@ function renderRestoreForm(form) {
       return;
     }
     err.hidden = true;
-    state.email = email;
-    state.consent = { privacy: Date.now(), transfer: Date.now() };
+    if (state.email && state.email !== email) return;
+    const owner = state;
+    owner.email = email;
+    owner.consent = { privacy: Date.now(), transfer: Date.now() };
+    if (!owner.expiresAt) owner.expiresAt = Date.now() + 7 * 24 * 3600_000;
     saveState();
-    sendButton.disabled = true;
+    emailInput.readOnly = true;
+    sendButton.disabled = verifyButton.disabled = true;
     try {
-      if (!(await ensureSession())) throw new Error('offline');
-      await callChat({ action: 'otp_request', email }, { session: true });
+      if (!(await synchronize()) || owner !== state || !form.isConnected)
+        throw new Error('offline');
+      await callChat({ action: 'otp_request', email }, owner.accessKey);
+      if (owner !== state || !form.isConnected) return;
       codeWrap.hidden = false;
       verifyButton.hidden = false;
       codeInput.focus();
@@ -560,20 +599,27 @@ function renderRestoreForm(form) {
       err.textContent = t('failedCode');
       err.hidden = false;
     } finally {
-      sendButton.disabled = false;
+      sendButton.disabled = verifyButton.disabled = false;
     }
   });
 
   verifyButton.addEventListener('click', async () => {
     const email = emailInput.value.trim().toLowerCase();
     const code = codeInput.value.trim();
-    verifyButton.disabled = true;
+    if (email !== state.email || !consent.input.checked || !transfer.input.checked) {
+      err.textContent = !consent.input.checked ? t('needPrivacy') : t('needTransfer');
+      err.hidden = false;
+      return;
+    }
+    const owner = state;
+    verifyButton.disabled = sendButton.disabled = backToggle.disabled = true;
     try {
-      const data = await callChat({ action: 'otp_verify', email, code }, { session: true });
-      state.sessionId = typeof data?.sessionId === 'string' ? data.sessionId : state.sessionId;
-      state.accessKey = typeof data?.accessKey === 'string' ? data.accessKey : state.accessKey;
-      state.expiresAt =
-        typeof data?.expiresAt === 'string' ? Date.parse(data.expiresAt) : state.expiresAt;
+      const data = await callChat({ action: 'otp_verify', email, code }, owner.accessKey);
+      if (owner !== state) return;
+      if (data?.sessionId !== owner.sessionId || !data.accessKey)
+        throw new Error('invalid_session');
+      state.accessKey = data.accessKey;
+      updateExpiry(data.expiresAt);
       const serverMessages = Array.isArray(data?.messages) ? data.messages : [];
       const known = new Set(state.messages.map(message => message.id));
       for (const raw of serverMessages) {
@@ -582,6 +628,7 @@ function renderRestoreForm(form) {
         if (!clientId || known.has(clientId)) continue;
         state.messages.push({
           id: clientId,
+          synced: true,
           role: raw.role === 'user' || raw.role === 'agent' ? raw.role : 'system',
           kind: typeof raw.kind === 'string' ? raw.kind : 'note',
           text: typeof raw.text === 'string' ? raw.text : '',
@@ -594,12 +641,13 @@ function renderRestoreForm(form) {
       restoreMode = false;
       if (state.step === 'start') state.step = 'language';
       appendMessage('system', 'system', t('restored'));
+      appendMessage('agent', 'step', t('langQuestion'));
       renderAll(true);
     } catch {
       err.textContent = t('invalidCode');
       err.hidden = false;
     } finally {
-      verifyButton.disabled = false;
+      verifyButton.disabled = sendButton.disabled = backToggle.disabled = false;
     }
   });
 }
@@ -612,6 +660,7 @@ function renderRestoreForm(form) {
 function optionsView(question, buttons, backStep) {
   const wrap = el('div', 'flow-options');
   const heading = el('p', 'chat-greeting', question);
+  if (state.step === 'budget') wrap.append(el('p', 'flow-summary', serviceScope()));
   const list = el('div', 'flow-form');
   list.style.borderTop = '0';
   list.style.padding = '0';
@@ -626,7 +675,6 @@ function optionsView(question, buttons, backStep) {
 }
 
 function renderLanguage() {
-  appendMessageOnce('lang', 'agent', t('langQuestion'));
   const buttons = [
     optionButton(
       '한국어로 상담하기',
@@ -649,10 +697,8 @@ function chooseLocale(locale) {
   const changed = state.locale !== locale;
   state.locale = locale;
   if (changed) {
-    // Re-ask the service question in the new language; prior answers stay
-    // in history as records.
-    state.messages = state.messages.filter(message => !message.kind.startsWith('once:'));
-    saveState();
+    if (state.serviceId) appendMessage('system', 'system', t('changed'));
+    state.pendingSubmissionId = '';
   }
   appendMessage('user', 'answer', locale === 'ko' ? '한국어' : 'English');
   state.step = 'service';
@@ -662,7 +708,6 @@ function chooseLocale(locale) {
 }
 
 function renderService() {
-  appendMessageOnce('service', 'agent', t('serviceQuestion'));
   const buttons = SERVICES.map(service => {
     const def = serviceById(service.id);
     return optionButton(
@@ -675,16 +720,25 @@ function renderService() {
   optionsView(t('serviceQuestion'), buttons, 'language');
 }
 
+function serviceScope() {
+  const def = serviceById(/** @type {import('./service-data.js').ServiceId} */ (state.serviceId));
+  return def ? [...def.includes[state.locale], def.priceNote[state.locale]].join('\n') : '';
+}
+
 /** @param {string} serviceId */
 function chooseService(serviceId) {
   const def = serviceById(/** @type {import('./service-data.js').ServiceId} */ (serviceId));
   if (state.serviceId && state.serviceId !== serviceId) {
+    appendMessage('system', 'system', t('changed'));
     state.budgetId = '';
     state.timelineId = '';
+    state.note = '';
+    state.pendingSubmissionId = '';
   }
   state.serviceId = serviceId;
   saveState();
   appendMessage('user', 'answer', def?.name[state.locale] ?? serviceId);
+  appendMessage('agent', 'step', serviceScope());
   if (def?.kind === 'branch') {
     state.step = 'branch';
     saveState();
@@ -700,7 +754,7 @@ function chooseService(serviceId) {
 function renderBranch() {
   const def = serviceById(/** @type {import('./service-data.js').ServiceId} */ (state.serviceId));
   const wrap = el('div', 'flow-options');
-  wrap.append(el('p', 'chat-greeting', t('branchNote')));
+  wrap.append(el('p', 'flow-summary', serviceScope()), el('p', 'chat-greeting', t('branchNote')));
   if (def?.href) {
     const link = el('a', 'flow-option', def.name[state.locale]);
     link.href = def.href;
@@ -711,7 +765,7 @@ function renderBranch() {
   other.type = 'button';
   other.addEventListener('click', () => {
     state.step = 'service';
-    saveState();
+    appendMessage('system', 'system', t('otherService'));
     renderAll(true);
   });
   actions.append(other);
@@ -720,12 +774,16 @@ function renderBranch() {
 }
 
 function renderBudget() {
-  appendMessageOnce('budget', 'agent', t('budgetQuestion'));
   const buttons = BUDGET_OPTIONS.map(option =>
     optionButton(
       option.label[state.locale],
       '',
       () => {
+        if (state.budgetId && state.budgetId !== option.id) {
+          appendMessage('system', 'system', t('changed'));
+          state.timelineId = '';
+          state.pendingSubmissionId = '';
+        }
         state.budgetId = option.id;
         saveState();
         appendMessage('user', 'answer', option.label[state.locale]);
@@ -741,12 +799,15 @@ function renderBudget() {
 }
 
 function renderTimeline() {
-  appendMessageOnce('timeline', 'agent', t('timelineQuestion'));
   const buttons = TIMELINE_OPTIONS.map(option =>
     optionButton(
       option.label[state.locale],
       '',
       () => {
+        if (state.timelineId && state.timelineId !== option.id) {
+          appendMessage('system', 'system', t('changed'));
+          state.pendingSubmissionId = '';
+        }
         state.timelineId = option.id;
         saveState();
         appendMessage('user', 'answer', option.label[state.locale]);
@@ -790,6 +851,7 @@ function renderSummary(submittedView = false) {
   note.value = state.note;
   note.addEventListener('input', () => {
     state.note = note.value;
+    state.pendingSubmissionId = '';
     saveState();
   });
   form.append(noteLabel, note);
@@ -813,23 +875,28 @@ function renderSummary(submittedView = false) {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    submitButton.disabled = true;
+    if (submitButton.disabled) return;
+    const owner = state;
+    for (const button of actions.querySelectorAll('button')) button.disabled = true;
+    note.readOnly = true;
     const original = submitButton.textContent;
     submitButton.textContent = t('sending');
     err.hidden = true;
     try {
-      if (!(await ensureSession())) throw new Error('offline');
+      if (!(await synchronize()) || owner !== state) throw new Error('offline');
       if (!state.pendingSubmissionId) state.pendingSubmissionId = createId();
+      saveState();
       const def = serviceById(
         /** @type {import('./service-data.js').ServiceId} */ (state.serviceId),
       );
-      await callChat(
+      const data = await callChat(
         {
           action: 'submit_consultation',
           clientSubmissionId: state.pendingSubmissionId,
           summary: {
             service: def?.name.en ?? state.serviceId,
             serviceId: state.serviceId,
+            scope: serviceScope(),
             budget: state.budgetId,
             timeline: state.timelineId,
             note: state.note.trim(),
@@ -837,20 +904,28 @@ function renderSummary(submittedView = false) {
             email: state.email,
           },
         },
-        { session: true },
+        owner.accessKey,
       );
+      if (owner !== state) return;
+      if (!data?.emailed) throw new Error('mail_failed');
       if (state.note.trim()) appendMessage('user', 'note', state.note.trim());
+      state.note = '';
       state.submittedAt = Date.now();
-      state.expiresAt = Date.now() + 365 * 24 * 3600_000;
+      updateExpiry(data.expiresAt);
       state.pendingSubmissionId = '';
       state.step = 'submitted';
       saveState();
       appendMessage('system', 'system', t('submitted'));
       renderAll(true);
+      helperEl.textContent = t('received');
+      setTimeout(() => {
+        if (owner === state) helperEl.textContent = '';
+      }, 3500);
     } catch {
       err.textContent = t('failedSubmit');
       err.hidden = false;
-      submitButton.disabled = false;
+      for (const button of actions.querySelectorAll('button')) button.disabled = false;
+      note.readOnly = false;
       submitButton.textContent = original;
     }
   });
@@ -894,18 +969,27 @@ function renderAll(focusFirst = false) {
   metaRow.hidden = !state.email;
   resetButton.textContent = t('reset');
   const label = document.getElementById('chatEmailLabel');
-  if (label) label.textContent = state.email ? `${t('continueSession')} · ${state.email}` : '';
+  if (label) label.textContent = state.email ? `${state.email} · ${t('continueSession')}` : '';
+  helperEl.setAttribute('role', 'status');
   helperEl.textContent = isConfigured() ? '' : t('offline');
-  renderMessages();
   renderControls();
-  if (focusFirst && isOpen) {
-    const target = flowEl.querySelector('input, textarea, button, a.flow-option');
-    if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+  flowEl.scrollTop = 0;
+  renderMessages();
+  if (focusFirst && isOpen) focusFlow();
+}
+
+function focusFlow() {
+  const target = flowEl.querySelector(
+    'input, textarea, button, a.flow-option, .chat-greeting, .flow-summary',
+  );
+  if (target instanceof HTMLElement) {
+    if (target.tagName === 'P') target.tabIndex = -1;
+    target.focus({ preventScroll: true });
   }
 }
 
 function resetConsultation() {
-  state = emptyState();
+  replaceConsultation();
   restoreMode = false;
   saveState();
   renderAll(true);
@@ -919,7 +1003,11 @@ function setOpen(open) {
   fab.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
   if (open) {
     dismissTeaser();
-    renderAll(true);
+    if (state.expiresAt && state.expiresAt <= Date.now()) resetConsultation();
+    if (state.messages.some(message => !message.synced)) void synchronize();
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    flowEl.scrollTop = 0;
+    focusFlow();
   } else {
     fab.focus();
   }
