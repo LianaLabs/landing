@@ -55,6 +55,22 @@ function upsertLink(html, rel, href, attributes = '') {
     : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
+const iconLinkBlock = [
+  '<link rel="icon" href="/favicon.ico" sizes="any" />',
+  '<link rel="icon" type="image/png" sizes="16x16" href="/liana-symbol-16.png" />',
+  '<link rel="icon" type="image/png" sizes="32x32" href="/liana-symbol-32.png" />',
+  '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />',
+  '<link rel="manifest" href="/site.webmanifest" />',
+].join('\n    ');
+
+function upsertIconLinks(html) {
+  if (html.includes('href="/favicon.ico"')) return html;
+  const existing = /(<link\s+rel=["'](?:apple-touch-icon|icon|manifest)["'][^>]*>\s*)+/iu;
+  return existing.test(html)
+    ? html.replace(existing, `${iconLinkBlock}\n    `)
+    : html.replace('</head>', `    ${iconLinkBlock}\n  </head>`);
+}
+
 function publicHtmlPath(dist, route) {
   return route === '/'
     ? path.join(dist, 'index.html')
@@ -108,6 +124,8 @@ function enhancePage(html, route, origin, config) {
     );
   }
 
+  result = upsertIconLinks(result);
+  result = upsertMeta(result, 'name', 'theme-color', '#faf8f1');
   result = upsertMeta(result, 'name', 'content-language', config.language);
   result = upsertMeta(result, 'name', 'geo.region', config.geo.region);
   result = upsertMeta(result, 'name', 'geo.placename', config.geo.placename);
@@ -116,6 +134,7 @@ function enhancePage(html, route, origin, config) {
   result = upsertMeta(result, 'property', 'og:url', canonical);
   result = upsertMeta(result, 'property', 'og:image', image);
   result = upsertMeta(result, 'property', 'og:locale', config.locale);
+  result = upsertMeta(result, 'property', 'og:site_name', config.siteName);
   result = upsertMeta(result, 'name', 'twitter:card', 'summary_large_image');
   result = upsertMeta(result, 'name', 'twitter:title', title);
   result = upsertMeta(result, 'name', 'twitter:description', description);
@@ -144,6 +163,12 @@ function enhancePage(html, route, origin, config) {
           '@id': organizationId,
           name: config.siteName,
           url: origin,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${origin}/liana-symbol-512.png`,
+            width: 512,
+            height: 512,
+          },
           email: config.organization.email,
           address: {
             '@type': 'PostalAddress',

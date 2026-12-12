@@ -258,3 +258,9 @@
 - [x] 실제 Chrome의 1440/1024/768/390/320px 너비와 320×568 상담 스크롤·키보드, 모션 감소·WebGL 손실 대체, 지연된 세션 응답 폐기, 이메일 정정, 오프라인 복구, 제출 실패 후 동일 ID 재시도, OTP 실패·복원·새로고침을 검사했다. 게시판은 목록 오류 후 재시도, 검색·빈 결과·유사 요청·동의·작성·답글·텍스트 렌더링, A 공감 중 B로 전환 및 중복 클릭을 확인했다. 실제 공개 쓰기나 메일은 보내지 않았다.
 - [x] [1440px](pr-9/requests-1440.png) 및 [390px](pr-9/requests-390.png)에서 헤더 아래 제목 여백은 56px/24px, 좌측은 120px/24px이다. 제목 잘림과 가로 넘침은 없고 데스크톱 폼과 푸터 두 번째 열은 x=630으로 일치한다. 허용 로컬 포트에서 브라우저로 실제 목록 200과 배열 응답을 확인했다.
 - [ ] 메인 `GATE: OPEN 59`와 기존 면제는 그대로다. 게시판 `consistency --quick` 17 FAIL·11 WARN이 남았다. 기능 화면에 장식용 이미지가 없는 항목 4건, 첫 화면·섹션·푸터 높이 및 빈 목록 여백 8건, 여러 구역·제목 동시 표시 4건, 작성 폼 안쪽 제목의 왼쪽 위치 1건이다. `layout/check.mjs` 6개 화면에서 hero-fold 6, screen-short 5, screen-height 2, neighbour 5가 남았다. 동의 양식을 한 화면에 압축하거나 빈 목록을 늘리지 않는 사전 설계를 유지한다. 공통 그리드·버튼·포커스·대비·충돌·320px 넘침 항목은 통과했다.
+
+### 18. 검색 결과 로고·메타태그 보완 — PR #10에서 이식 (2026-12-12)
+
+- [x] 진단: Google 검색 결과에 사이트 로고 대신 범용 지구본 아이콘이 표시됨. 원인은 ① 홈페이지 파비콘 링크가 상대경로(`liana-symbol.png`)이고 `sizes` 없음 ② 루트 `/favicon.ico` 부재 ③ Organization 구조화 데이터에 `logo` 없음 ④ `og:site_name` 없음. (검색 결과의 `http://` 표기는 구 캐시로 보이며 canonical은 https로 정상)
+- [x] 수정: `favicon.ico`(16/32/48), `liana-symbol-16/32/192/512.png`, `apple-touch-icon.png`(180, 종이색 배경), `site.webmanifest` 생성. 빌드 복사 패턴에 `ico|webmanifest` 추가. SEO 생성기가 전 페이지에 아이콘 링크 블록(ico+16+32+apple-touch+manifest)과 `og:site_name`, `theme-color`를 주입하고 Organization에 `logo` ImageObject(512)를 넣도록 갱신. 홈페이지 소스 아이콘 링크를 절대경로로 수정
+- [x] 검증: 빌드 후 `dist/index.html`·`dist/blog/index.html` 아이콘 링크와 JSON-LD logo 확인, 런타임에서 새 에셋 전부 200. 전체 검사(`format:check`, `lint`, `typecheck`, `build`, `verify:tools`) 통과

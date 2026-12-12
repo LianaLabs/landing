@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 // Root JS is copied only for the site's own scripts; tooling configs
 // (eslint.config.js, ...) must not leak into the deployable output.
-const siteFilePattern = /\.(?:css|glb|html|mp4|pdf|png|webp)$/;
+const siteFilePattern = /\.(?:css|glb|html|ico|mp4|pdf|png|webmanifest|webp)$/;
 const siteScripts = new Set([
   'studio.js',
   'studio-scene.js',
