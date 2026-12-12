@@ -98,6 +98,14 @@ export async function checkBoard({ call, evaluate, check, shot, base, sleep }) {
       await check(
         "Math.abs($('h1').getBoundingClientRect().left - $('.site-nav').getBoundingClientRect().left)<1",
       );
+      if (width > 900) {
+        await check(
+          "Math.abs($('.inquiry-panel').getBoundingClientRect().left - $('.site-footer-support').getBoundingClientRect().left)<1",
+        );
+        await check(
+          "$('#request-name').getBoundingClientRect().top === $('#request-email').getBoundingClientRect().top",
+        );
+      }
       if (width === 1440 || width === 390) {
         await shot('board-' + width);
       }

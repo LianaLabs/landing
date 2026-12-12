@@ -163,11 +163,16 @@ html {
 @media (min-width: 861px) {
   .request-board-main .inquiry-layout,
   .request-discussions:has(.request-thread:not([hidden])) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 24px;
   }
-  .request-intro {
-    max-width: 440px;
+  .request-intro,
+  .request-discussions:has(.request-thread:not([hidden])) .request-list-column {
+    grid-column: 1 / 6;
+  }
+  .request-board-main .inquiry-panel,
+  .request-thread {
+    grid-column: 6 / -1;
   }
 }
 .request-list,
