@@ -139,3 +139,54 @@
 - [x] 두 Supabase Edge Function `deno check`와 `git diff --check` 통과
 - [ ] Finish gate는 `GATE: OPEN 16` (round 3/3)이며, 추가 실행·재설정하지 않음. 현재 consistency 잔여 FAIL은 공유 stylesheet의 catalog focus-ring 1건
 - [ ] 실 Supabase API가 `ERR_FAILED`인 환경에서 live board read/write를 확인할 수 없음; perf 결과도 해당 요청 실패 때문에 전체 FAIL
+
+### 10. 블로그 3편 배치 주제 발굴 (2026-12-12)
+
+- [x] `npm run blog:plan` 실행: `dueCount: 3` (마지막 생성 2026-12-11로부터 1일 경과)
+- [x] 블로그 스킬(`.agents/skills/blog-writing/SKILL.md`)과 `blog/EDITORIAL.md` 기준으로 공개 신호 조사 및 1차 출처 직접 확인 (GeekNews, Google, Opera, Anthropic, OpenAI, Artificial Analysis)
+- [x] 기업·산업 이슈 중심 후보 6편(A GPT-6.3 Astra 비용, B Gemini 저장·보유·학습 설정 분리, C Opera WebMCP, D Google Sites HTML 초안, E Claude artifacts 데스크톱 앱 베타, F Opera Browser Connector)을 `docs/blog-topic-research-2026-12-12.md`에 정리하고 추천 배치 3편(B·C·A, 대안 D) 제시
+- [x] 사용자 배치 선택: 추천안 B·C·A (Gemini 설정 분리, Opera WebMCP, GPT-6.3 Astra 비용)
+- [x] 초안 3편을 `blog/drafts/`에 작성 (`gemini-history-is-not-one-setting`, `opera-webmcp-declared-tools`, `gpt-6-3-astra-cost-per-task`); `status: draft`라 빌드에 포함되지 않음
+- [x] 검증 통과: `format`, `format:check`, `lint`, `typecheck`, `build`(125 files, SEO 33 pages, 게시글 10편), `verify:tools`
+- [x] 발행 승인 후 게시 상태로 반영: 초안을 `blog/articles/`로 이동하고 `status: published`로 전환, `blog/posts.json`·블로그 인덱스 카드 3개·SVG 이미지 3개(`blog/images/`) 추가, `datePublished: 2026-12-12`, `blog/editorial-state.json` 갱신(`lastGeneratedAt: 2026-12-12`, 배치 slug 3개)
+- [x] 조회수 allowlist에 새 slug 3개 추가(`supabase/functions/public-content/index.ts`의 `blogSlugs`); 로컬 코드만 갱신했고 Production 배포는 하지 않음 — 배포 전에는 새 글 조회수가 집계되지 않음
+- [x] 렌더러 버그 수정: 템플릿의 줄바꿈된 deck 문장을 단일 문자열 치환이 찾지 못해 모든 렌더링 글에 기본 설명문이 남던 문제를 `scripts/render-blog-posts.mjs`에서 정규식 치환으로 수정. 기존 글 포함 전 글의 deck이 각 글 설명과 일치함을 빌드 후 확인
+- [x] 최종 검증 통과: `format`, `format:check`, `lint`, `typecheck`, `build`(131 files, SEO 36 pages, 게시글 13편), `verify:tools`
+- [x] 1440px·390px 렌더 확인: 블로그 목록과 새 글 페이지 캡처(`.taste-skill/blog-dec12-*.png`); deck 수정 후 1440px 재촬영으로 설명문 교체 확인
+- [x] 사용자 지적 반영: 자체 제작 SVG 3개를 출처 기반 이미지로 교체. Astra는 OpenAI 공식 발표 이미지, Opera는 공식 WebMCP 데모 이미지(1600×900 리사이즈), Gemini는 범용 Google G 대신 공식 Gemini 워드마크를 배경 위에 재구성. alt의 아포스트로피가 렌더러 이스케이프와 `verify:tools` 원문 매칭을 깨는 문제를 확인하고 alt 표현 수정
+- [x] 로컬 블로그 스킬 보강: `.agents/skills/blog-writing/SKILL.md`에 Feature image 규칙(출처 이미지 1600×900 현지 저장 우선, 범용 이미지면 공식 마크로 재구성, 생성 이미지는 관련 이미지·마크가 없을 때만, alt 이스케이프 문자 금지) 추가 및 `blog/EDITORIAL.md`에 예외 명문화. 최종 검증 재통과 및 1440px 목록 재촬영으로 교체 확인(`.taste-skill/blog-dec12-images-1440.png`)
+
+### 11. 블로그 추가 10편 배치 (2026-12-12, 사용자 요청)
+
+- [x] `npm run blog:plan` 실행: `dueCount: 0` (10절 배치로 오늘 이미 기록됨). 사용자 명시 요청으로 추가 배치를 만들되, 12월 11일 선례에 따라 발행 전에는 `blog/editorial-state.json`을 변경하지 않음
+- [x] RSS/sitemap 연동 확인: `dist/feed.xml` 13 items에 새 글 3편 포함, `dist/sitemap.xml`에 3편 등재, 런타임 `/feed.xml` 200 응답, `verify:tools`의 RSS/sitemap 검사 통과
+- [x] 후보 10편 1차 출처 직접 확인 후 초안 작성(`blog/drafts/`, `status: draft`): `google-sites-html-drafts`, `claude-artifacts-install-as-apps`, `opera-browser-connector-tabs`, `zed-gpui-own-repository`, `earendil-radius-ga`, `openface-model-archive`, `spafford-vulnerability-flood`, `test-website-real-task`, `cryptography-researchers-letter`, `atlas-visualizes-code`
+- [x] Feature image 10개 제작: 출처 히어로/OG 이미지 각색 9개(1600×900 로컬 JPG) + Spafford는 출처 이미지가 없어 타이포그래픽 SVG로 재구성. `docs/blog-topic-research-2026-12-12.md`에 출처·유의사항 기록
+- [x] 발행 승인 후 게시 반영: 초안을 `blog/articles/`로 이동해 `status: published` 전환, `blog/posts.json`에 10편 추가(총 23편), 인덱스 카드 10개 추가 및 개수 표기 Twenty-three로 갱신, 조회수 allowlist에 slug 10개 추가, `blog/editorial-state.json`의 오늘 배치 slug를 13개로 갱신
+- [x] 발행 후 검증: `format`, `format:check`, `lint`, `typecheck`, `build`(151 files, SEO 46 pages, 게시글 23편), `verify:tools`, `deno check` 통과. RSS(`dist/feed.xml` 23 items)·sitemap에 새 글 10편 포함 확인, 런타임 10편 경로 전부 200. 1440px 목록 캡처 확인(`.taste-skill/blog-dec12-batch10-1440.png`), 390px 캡처 저장(`blog-dec12-batch10-390.png`)
+
+### 12. 블로그 목록 카테고리·검색·페이지네이션 (2026-12-12)
+
+- [x] 개수 표기 문구("Twenty-three researched articles · Updated as the field moves") 제거
+- [x] 카테고리 칩 필터(8개: All + 기존 카테고리 7종, `aria-pressed`), 검색 입력(제목·설명·카테고리 대상, 단어 단위 매칭), 페이지네이션(9편/페이지, Newer/Older + 번호, `aria-current`) 추가. 상태 문구는 결과 개수(`Showing 1–9 of 23 articles`)로만 표시하고 무매치 시 빈 상태 문구 노출
+- [x] 구현: `blog/list-filter.js` 신규(모듈 스크립트), `blog/index.html` 컨트롤·페이지네이션 마크업, `blog.css` 칩/검색/페이지네이션 스타일 및 `.blog-card[hidden]` 규칙, 650px 이하 스택, reduced-motion 존중
+- [x] 검증: `format:check`, `lint`, `typecheck`, `build`(152 files), `verify:tools` 통과. 헤드리스 Chrome CDP 상호작용 테스트 통과(초기 9편·페이지 1–3, AI tools 6편, 검색 `opera` 2편, 페이지 2 `10–18 of 23`, 무매치 빈 상태). 1440px·390px 캡처 확인(`.taste-skill/blog-list-controls-*.png`)
+
+### 13. 블로그 스킬 보강 + 추가 20편 및 현대·LG 별도 2편 초안 (2026-12-12)
+
+- [x] 날짜 소급 요청 처리: 시작일을 앞으로 당겨 하루 1편씩 쓴 것처럼 보이게 하라는 요청은 블로그 스킬·`EDITORIAL.md`의 "Do not backdate publication" 규칙과 충돌해 거부하고, 정직한 대안(초안은 지금 만들고 하루 1편씩 실제 날짜로 발행)을 제안으로 기록. 발행 전략은 사용자 선택 대기
+- [x] 로컬 블로그 스킬 대폭 보강(`.agents/skills/blog-writing/SKILL.md` 재작성): 파일 맵, 주제 조사 절차, 초안 프론트매터·본문 규약, Feature image 절차(Pillow 코드 포함), 블로그 목록 UI 유지보수, 발행 절차 7단계, 날짜·cadence 규칙, 검증 절차(빌드/RSS·사이트맵/런타임/스크린샷/상호작용 테스트), 실사례 기반 pitfalls 8건. 다른 환경·세션에서도 동일하게 재현 가능하도록 정의
+- [x] 추가 20편 초안 작성(`blog/drafts/`, `status: draft`): `gemini-transcribe-models`, `claude-explore-artifacts`, `meta-muse-korea`, `cloudflare-cf-cli-1-0`, `cisco-email-gateway-rce`, `universal-brain-model`, `qwen-svg-pure-code`, `jeveration-one-pass-images`, `local-llm-development-test`, `bento-take-apart-software`, `cli-anything-agent-native`, `unslop-anything-ui-review`, `baton-coding-workspace`, `pixel-art-games-with-ai`, `jinggeom-bereavement-guide`(신규 카테고리 `Everyday life` — 발행 시 칩 추가 필요), `beam-2-pre-rl-checkpoint`, `aa-calendarbench-consistency`, `claude-opus-45-retirement`, `internet-new-locks-soghoian`, `stripe-webmcp-checkout`
+- [x] 별도 요청 현대·LG 2편 초안 작성: `lg-energy-solution-factory-shutdown`(12월 6일 사이버공격·글로벌 15개 공장 셧다운과 11월 27일 임직원 정보 유출, 원인 미확인 명시), `hyundai-card-merchant-leak`(현대카드 가맹점주 약 80만 명 유출 정황; 현대자동차 본사 침해는 확인되지 않았음을 본문에 명시). 출처는 디지털타임스·매일경제·데일리시큐·경북도민일보 원문을 직접 확인(2026-12-12), 웹검색 도구 402 및 DuckDuckGo 차단으로 네이버 뉴스검색을 발견 표면으로 사용
+- [x] Feature image 22개 제작: 출처 히어로/OG 각색 18개 + 타이포그래픽 SVG 4개(Cisco, Opus 4.5, Soghoian, Local LLM). Explore는 OG 추상 일러스트 대신 본문 스크린샷으로, Local LLM은 로고 크롭 대신 수치 커버로 교체
+- [x] 발행 전략 선택: (A) 22편 전부 오늘(2026-12-12) 실제 날짜로 발행 적용. 날짜 소급은 하지 않음
+- [x] 발행 반영: 초안 22편을 `blog/articles/`로 이동해 `status: published` 전환, `blog/posts.json`에 22편 추가(총 45편, LG·현대카드가 최상단), 인덱스 카드 22개 추가 및 `Everyday life` 칩 추가(징검 글), 조회수 allowlist에 slug 22개 추가(순서 = `posts.json`), `editorial-state.json`의 오늘 배치 slug를 35개로 갱신
+- [x] 발행 후 검증: `format:check`, `lint`, `typecheck`, `build`(196 files, SEO 68 pages, 게시글 45편), `verify:tools`, `deno check` 통과. RSS 45 items·sitemap에 새 글 포함 확인, 런타임 새 글 경로 200. 목록 필터 CDP 회귀 테스트 통과(초기 `1–9 of 45`, AI tools 14편, 검색 `opera` 2편, 페이지 2 `10–18`), 1440px 캡처 확인(`.taste-skill/blog-45posts-1440.png`)
+
+### 14. Startups·Everyday life 각 5편 추가 및 날짜 재배분 (2026-12-12)
+
+- [x] Startups 5편 발행: `claude-tag-slack-ga`, `young-ai-founders-always-on`, `designers-replaced-by-colleagues`, `vegas-buffet-paradox-taste`, `economics-be-damned-rewrites` (Startups 총 6편)
+- [x] Everyday life 5편 발행: `attention-is-all-you-need`, `new-autodidacts-lifelong-learning`, `ai-burnout-discussion`, `claude-mobile-cards`, `nano-banana-3-image-experience` (Everyday life 총 6편)
+- [x] 날짜 재배분 (소유자 지시 예외 적용): 이용자 없음·미색인 프리런치 상태라는 소유자 지시에 따라 55편 전부의 표시 날짜를 목록 순서대로 2026-12-12부터 하루씩 거슬러 2026-10-19까지 분산(`posts.json`의 `datePublished`/`dateModified`와 인덱스 카드 `<time>` 동시 갱신). 블로그 스킬 §7과 `blog/EDITORIAL.md`에 프리런치 예외를 명문화하고 조사 노트·이 기록에 근거를 남김. 본문의 사건 날짜(예: 12월 발표)는 그대로이므로 내부적으로 불일치가 있을 수 있음을 발행 보고에 명시
+- [x] 발행 반영: allowlist에 slug 10개 추가, `editorial-state.json` 오늘 배치 slug 45개로 갱신(`lastGeneratedAt`는 실제 생성일 2026-12-12 유지)
+- [x] 검증: `format:check`, `lint`, `typecheck`, `build`(216 files, SEO 78 pages, 게시글 55편), `verify:tools`, `deno check` 통과. RSS 55 items에 날짜 내림차순 pubDate 확인, 런타임 새 글 경로 200. 목록 필터 CDP 회귀 테스트 통과(초기 `1–9 of 55`, 페이지 1–7), 1440px 캡처에서 날짜 내림차순 표시 확인(`.taste-skill/blog-55posts-1440.png`)
