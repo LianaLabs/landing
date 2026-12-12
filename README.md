@@ -24,6 +24,7 @@ supabase/migrations/  Supabase 데이터베이스 변경
 business-info.ts      사업자 정보 변수 (푸터 표시)
 scripts/build.mjs     dist/ 복사 + 깨진 참조 검사
 scripts/dev.mjs       로컬 개발 서버 (npm run dev)
+scripts/check-browser.mjs 로컬 브라우저 검증 (npm run check:browser)
 .openai/hosting.json  정적 호스팅 설정 (배포 디렉터리: dist)
 wrangler.jsonc        Cloudflare 정적 자산 및 PR 미리보기 설정
 ```
@@ -50,17 +51,18 @@ npm run dev   # http://localhost:4173 (절대 경로 링크 때문에 서버 실
 
 PR을 올리기 전에 로컬에서 전부 통과시킨다. CI도 PR에서 같은 검증을 실행한다.
 
-| 명령어                 | 설명                                        |
-| ---------------------- | ------------------------------------------- |
-| `npm run format`       | Prettier 포맷팅 적용                        |
-| `npm run format:check` | 포맷 검사                                   |
-| `npm run lint`         | ESLint 검사                                 |
-| `npm run typecheck`    | `tsc --noEmit` (JS + JSDoc, strict)         |
-| `npm run build`        | `dist/` 생성 + 참조 존재 검사               |
-| `npm run verify:tools` | 도구 로직·sandbox·RSS·sitemap 스모크 테스트 |
-| `npm run blog:plan`    | 다음 블로그 초안 수와 권장 날짜 확인        |
-| `npm run seo:generate` | 현재 빌드의 sitemap/RSS/robots 생성         |
-| `npm run check`        | 위 검증 4종 한 번에 실행                    |
+| 명령어                  | 설명                                                                                         |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| `npm run format`        | Prettier 포맷팅 적용                                                                         |
+| `npm run format:check`  | 포맷 검사                                                                                    |
+| `npm run lint`          | ESLint 검사                                                                                  |
+| `npm run typecheck`     | `tsc --noEmit` (JS + JSDoc, strict)                                                          |
+| `npm run build`         | `dist/` 생성 + 참조 존재 검사                                                                |
+| `npm run verify:tools`  | 도구 로직·sandbox·RSS·sitemap 스모크 테스트                                                  |
+| `npm run blog:plan`     | 다음 블로그 초안 수와 권장 날짜 확인                                                         |
+| `npm run seo:generate`  | 현재 빌드의 sitemap/RSS/robots 생성                                                          |
+| `npm run check`         | 위 검증 4종 한 번에 실행                                                                     |
+| `npm run check:browser` | UI 변경 시 로컬 Chrome으로 너비별 렌더·핵심 인터랙션 확인 (스크립트가 개발 서버를 자체 기동) |
 
 포맷·린트 검사는 앱 소스 전체에 적용한다. 로컬 브라우저 검증 산출물 `.taste-skill/`과 원본 바이트를 유지해야 하는 vendored `tools/assets/moments/lib.js`만 검사 대상에서 제외한다.
 
