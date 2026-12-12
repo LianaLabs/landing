@@ -1,5 +1,5 @@
 // Keep all board writes inside the test page. The real list is checked separately on demand.
-function installBoard(page) {
+export function installBoard(page) {
   const original = page.fetch.bind(page);
   const posts = ['Invoice totals', 'Booking calendar'].map((title, i) => ({
     id: String(i + 1),
@@ -12,7 +12,7 @@ function installBoard(page) {
     tool_request_empathy: [{ count: i ? 7 : 0 }],
     tool_request_replies: [],
   }));
-  // Pagination phase: 45 posts so page size 20 spans three pages.
+  // Pagination phase: 45 posts so page size 4 spans twelve pages.
   if (page.localStorage.getItem('liana.boardTestPaged') === '1') {
     for (let i = 3; i <= 45; i++) {
       posts.push({
@@ -196,7 +196,7 @@ export async function checkBoard({ call, evaluate, check, shot, base, sleep }) {
     await waitFor("$('.request-reply-body')?.textContent==='<b>Useful</b>'");
     await check("!$('.request-reply-body b') && document.documentElement.scrollWidth<=innerWidth");
     await shot('board-thread-320');
-    // Pagination phase: 45 mock posts, page size 20, server-side search.
+    // Pagination phase: 45 mock posts, page size 4 (12 pages), server-side search.
     await call('Emulation.setDeviceMetricsOverride', {
       width: 1440,
       height: 900,
@@ -211,28 +211,30 @@ export async function checkBoard({ call, evaluate, check, shot, base, sleep }) {
     await evaluate(
       "window.$ = selector => document.querySelector(selector); board.fail=false; $('#refresh-requests').click()",
     );
-    await waitFor("document.querySelectorAll('.request-card').length===20");
+    await waitFor("document.querySelectorAll('.request-card').length===4");
     await check(
-      "$('#request-page-status').textContent==='Page 1 of 3' && !$('#request-pager').hidden && $('#request-newer').disabled && /Showing 1–20 of 45 requests/.test($('#request-count').textContent)",
+      "$('#request-page-status').textContent==='Page 1 of 12' && !$('#request-pager').hidden && $('#request-newer').disabled && /Showing 1–4 of 45 requests/.test($('#request-count').textContent)",
     );
     await evaluate("$('#request-older').click()");
     await waitFor(
-      "document.querySelectorAll('.request-card').length===20 && $('#request-page-status').textContent==='Page 2 of 3'",
+      "document.querySelectorAll('.request-card').length===4 && $('#request-page-status').textContent==='Page 2 of 12'",
     );
-    await check("document.querySelector('.request-card-title').textContent==='Request 21'");
-    await evaluate("$('#request-older').click()");
-    await waitFor(
-      "document.querySelectorAll('.request-card').length===5 && $('#request-page-status').textContent==='Page 3 of 3'",
+    await check("document.querySelector('.request-card-title').textContent==='Request 5'");
+    for (let page = 3; page <= 12; page++) {
+      await evaluate("$('#request-older').click()");
+      await waitFor(`$('#request-page-status').textContent==='Page ${page} of 12'`);
+    }
+    await check(
+      "document.querySelectorAll('.request-card').length===1 && $('#request-older').disabled",
     );
-    await check("$('#request-older').disabled");
     await evaluate("$('#request-newer').click()");
-    await waitFor("$('#request-page-status').textContent==='Page 2 of 3'");
+    await waitFor("$('#request-page-status').textContent==='Page 11 of 12'");
     await evaluate(
       "$('#request-search').value='Request 4'; $('#request-search').dispatchEvent(new Event('input'))",
     );
     await waitFor("/matching/.test($('#request-count').textContent)");
     await check(
-      "$('#request-count').textContent.includes('7 requests matching') && document.querySelectorAll('.request-card').length===7",
+      "$('#request-count').textContent.includes('7 requests matching') && document.querySelectorAll('.request-card').length===4 && $('#request-page-status').textContent==='Page 1 of 2'",
     );
     await evaluate("localStorage.removeItem('liana.boardTestPaged')");
   } finally {

@@ -269,7 +269,7 @@
 
 - PR #10 이식: 아이콘/SEO 커밋 `c9c489b`를 cherry-pick(`64b2cc2`)으로 옮기고 #10을 닫았다. 요청 레이아웃 커밋은 #9 구현이 대체해 유지하지 않았다. 근거는 #10 종료 코멘트에 남겼다.
 - 푸터: 26개 파일에 인라인 복제돼 있던 푸터를 `scripts/site-footer.mjs` 단일 소스로 고정했다. 페이지는 `<!-- site-footer -->` 플레이스홀더(변형 blog/contact/legal)만 두고 빌드와 개발 서버가 치환한다. `verify:tools`가 빌드 산출물의 모든 푸터가 컴포넌트와 일치하는지 검사한다 (SEO가 주입하는 legal 링크는 제외하고 대조).
-- 게시판 페이지네이션: `board_list`에 limit(기본 20·최대 50)/offset/q(정제 후 PostgREST or 필터)와 count=exact 총수를 추가했다. 프론트는 20건/페이지, Newer/Older와 "Page X of Y", 서버 검색(디바운스 300ms), 첫 페이지·무검색만 캐시한다. 총수가 없는 구 배포 응답이면 기존 50건 단일 페이지 모드로 폴백한다. 함수 배포 전까지 프리뷰에서는 기존 동작(첫 50건)이다.
+- 게시판 페이지네이션: `board_list`에 limit(기본 20·최대 50)/offset/q(정제 후 PostgREST or 필터)와 count=exact 총수를 추가했다. 프론트는 4건/페이지, Newer/Older와 "Page X of Y", 서버 검색(디바운스 300ms), 첫 페이지·무검색만 캐시한다. 총수가 없는 구 배포 응답이면 기존 50건 단일 페이지 모드로 폴백한다. 함수 배포 전까지 프리뷰에서는 기존 동작(첫 50건)이다.
 - 운영자 처리: 별도 관리자 UI는 없다. Dashboard Table Editor에서 `tool_requests.status`(reviewing/planned/done/unavailable)와 `tool_url`을 갱신하는 절차를 `docs/public-content-supabase.md`에 명문화했다.
 - 오버스크롤: `studio.css`와 `tools/shared/tools.css`의 html에 `overscroll-behavior: none`을 적용해 상·하단에서 러버밴드로 당겨지지 않고 끝에 멈춘다.
 - 입력 정렬: 두 입력 상단은 현재 코드에서 동일함을 실측으로 확인했다 (1440/1024/768px). 기존 회귀 검사(`check-board.mjs`)의 정렬 단언을 유지한다.

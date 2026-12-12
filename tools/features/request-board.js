@@ -34,7 +34,7 @@ const olderButton = /** @type {HTMLButtonElement} */ (document.getElementById('r
 const pageStatus = /** @type {HTMLElement} */ (document.getElementById('request-page-status'));
 let selectedRequestId = '';
 let lastRequests = [];
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 4;
 let boardPage = 1;
 let boardQuery = '';
 /** Total known only after a paged response; null keeps legacy single-page mode. */
