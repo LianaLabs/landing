@@ -206,7 +206,8 @@ Deno.serve(async req => {
     const action = url.searchParams.get('action') ?? 'board_list';
     if (action === 'board_list') {
       const result = await db('tool_requests', {
-        select: 'id,title,body,author_name,created_at,tool_request_replies(count)',
+        select:
+          'id,title,body,author_name,created_at,status,tool_url,tool_request_replies(count),tool_request_empathy(count)',
         order: 'created_at.desc',
         limit: '50',
       });
@@ -227,7 +228,7 @@ Deno.serve(async req => {
       if (!uuidPattern.test(id)) return json(req, { error: 'invalid_request' }, 400);
       const result = await db('tool_requests', {
         select:
-          'id,title,body,author_name,created_at,tool_request_replies(id,author_name,body,created_at)',
+          'id,title,body,author_name,created_at,status,tool_url,tool_request_replies(id,author_name,body,created_at),tool_request_empathy(count)',
         id: `eq.${id}`,
         'tool_request_replies.order': 'created_at.asc',
         limit: '1',
@@ -361,7 +362,7 @@ Deno.serve(async req => {
           p_public_post_consent: payload.publicPostConsent,
           p_email_consent: payload.emailConsent,
           p_international_transfer_consent: payload.internationalTransferConsent,
-          p_policy_version: '2026-12-11',
+          p_policy_version: '2026-12-12',
         }),
       },
     );
@@ -424,6 +425,45 @@ Deno.serve(async req => {
       return json(req, { error: 'service_unavailable' }, 503);
     }
     return json(req, { reply: result.data }, 201);
+  }
+
+  // Visitor-UUID empathy: the browser sends only a random UUID; the server
+  // stores HMAC hashes of it and never the raw UUID or the client IP.
+  if (payload.action === 'empathize') {
+    const requestId = typeof payload.requestId === 'string' ? payload.requestId : '';
+    const visitorId = typeof payload.visitorId === 'string' ? payload.visitorId : '';
+    if (!uuidPattern.test(requestId) || !visitorIdPattern.test(visitorId)) {
+      return json(req, { error: 'invalid_request' }, 400);
+    }
+    const visitorHash = await hmac(serviceKey, `empathy:${visitorId}`);
+    const result = await db(
+      'rpc/record_tool_request_empathy',
+      {},
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          p_request_id: requestId,
+          p_visitor_hash: visitorHash,
+          p_actor_hash: visitorHash,
+        }),
+      },
+    );
+    if (!result.ok) {
+      const detail = JSON.stringify(result.data ?? '');
+      if (detail.includes('rate_limited')) {
+        return json(req, { error: 'rate_limited' }, 429, { 'Retry-After': '3600' });
+      }
+      if (detail.includes('not_found') || result.status === 404) {
+        return json(req, { error: 'not_found' }, 404);
+      }
+      console.error('public-content: empathy failed', result.status);
+      return json(req, { error: 'service_unavailable' }, 503);
+    }
+    const data = isRecord(result.data) ? result.data : {};
+    return json(req, {
+      count: Number(data.count) || 0,
+      reacted: data.reacted === true,
+    });
   }
 
   return json(req, { error: 'unknown_action' }, 400);

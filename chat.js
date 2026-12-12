@@ -1,90 +1,157 @@
 /**
- * Liana Labs chat widget (ChannelTalk-style, bottom-right).
+ * Liana Labs guided consultation widget.
  *
- * Flow: the visitor enters an email first (validated). Messages are kept in
- * localStorage per email. When Supabase is configured below, messages are
- * sent through the `chat-inbox` Edge Function (see docs/chat-supabase.md)
- * and agent replies are polled back into this panel. Until then the widget
- * is fully usable locally and says so instead of pretending to deliver.
+ * Flow (localized KO/EN): reply email (required to start, but never a
+ * credential) + consents -> language -> service -> budget preference ->
+ * timeline preference -> summary -> operator email submission. Free-tool
+ * branches link straight to /tools/ and /tools/requests/. There is no AI
+ * action in this build; the service-data contract is ready for it later.
+ *
+ * The server issues a secret access key at session start; only its hash is
+ * stored server-side. Restoring previous consultations goes through a
+ * Resend OTP: the same restore guidance is shown to everyone, and only
+ * OTP-verified sessions of the verified email are merged. Local state
+ * mirrors the server retention (7 days open / 1 year submitted) and is
+ * cleared on expiry.
  */
+import { BUDGET_OPTIONS, SERVICES, TIMELINE_OPTIONS, serviceById } from './service-data.js';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase-client.js';
-const STORAGE_KEY = 'liana.chat.v1';
-const POLL_MS = 30000;
-const PRIVACY_NOTICE_VERSION = '2026-12-11';
-const BUSINESS_EMAIL = 'boyd@lianalabs.org';
 
-/** @typedef {'user' | 'agent' | 'system'} ChatRole */
-/** @typedef {{ id: string, role: ChatRole, text: string, ts: number }} ChatMessage */
-/** @typedef {{ activeEmail: string, byEmail: Record<string, ChatMessage[]>, conversationIdByEmail: Record<string, string>, lastReadTs: number, privacyConsentAt: number, internationalTransferConsentAt: number, privacyNoticeVersion: string }} ChatState */
+const STORAGE_KEY = 'liana.consultation.v1';
+const PRIVACY_NOTICE_VERSION = '2026-12-12';
 
-const fab = /** @type {HTMLButtonElement} */ (document.getElementById('chatFab'));
-const panel = /** @type {HTMLElement} */ (document.getElementById('chatPanel'));
-const badge = /** @type {HTMLElement} */ (document.getElementById('chatBadge'));
-const closeButton = /** @type {HTMLButtonElement} */ (document.getElementById('chatClose'));
-const metaRow = /** @type {HTMLElement} */ (document.getElementById('chatMeta'));
-const emailLabel = /** @type {HTMLElement} */ (document.getElementById('chatEmailLabel'));
-const changeEmailButton = /** @type {HTMLButtonElement} */ (
-  document.getElementById('chatChangeEmail')
-);
-const emailForm = /** @type {HTMLFormElement} */ (document.getElementById('chatEmailForm'));
-const emailInput = /** @type {HTMLInputElement} */ (document.getElementById('chatEmail'));
-const emailError = /** @type {HTMLElement} */ (document.getElementById('chatEmailError'));
-const privacyConsent = /** @type {HTMLInputElement} */ (
-  document.getElementById('chatPrivacyConsent')
-);
-const transferConsent = /** @type {HTMLInputElement} */ (
-  document.getElementById('chatTransferConsent')
-);
-const mainView = /** @type {HTMLElement} */ (document.getElementById('chatMain'));
-const messagesEl = /** @type {HTMLElement} */ (document.getElementById('chatMessages'));
-const sendForm = /** @type {HTMLFormElement} */ (document.getElementById('chatSendForm'));
-const textInput = /** @type {HTMLInputElement} */ (document.getElementById('chatText'));
-const helperEl = /** @type {HTMLElement} */ (document.getElementById('chatHelper'));
+/** @typedef {'en' | 'ko'} Locale */
+/** @typedef {'start' | 'language' | 'service' | 'budget' | 'timeline' | 'summary' | 'branch' | 'submitted'} Step */
+/** @typedef {{ id: string, role: 'user' | 'agent' | 'system', kind: string, text: string, ts: number }} FlowMessage */
+/** @typedef {{ email: string, locale: Locale, step: Step, serviceId: string, budgetId: string, timelineId: string, note: string, messages: FlowMessage[], sessionId: string, accessKey: string, expiresAt: number, submittedAt: number, consent: { privacy: number, transfer: number }, pendingSubmissionId: string }} ConsultState */
 
-function isConfigured() {
-  return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
-}
+const STRINGS = {
+  en: {
+    greeting: 'Hi — a few quick questions so we can reply with the right next step.',
+    emailLabel: 'Email address (for our reply)',
+    emailHint: 'Your email is only for our reply. It does not unlock anything by itself.',
+    privacyConsent:
+      'I consent to using my email and messages to provide this consultation. Read the',
+    transferConsent:
+      'I consent to processing by Supabase in Mumbai, India and, for email delivery, Resend in the United States.',
+    start: 'Start consultation',
+    restoreToggle: 'Load a previous consultation',
+    restoreHint:
+      'We will email you a 6-digit code. After verifying, your previous consultation is merged into this one.',
+    sendCode: 'Email me a code',
+    codeLabel: '6-digit code',
+    verify: 'Verify and load',
+    invalidEmail: 'Enter a valid email address, like you@example.com.',
+    needPrivacy: 'Please read the Privacy Notice and consent to consultation data use.',
+    needTransfer: 'Please consent to the stated overseas data processing to continue.',
+    langQuestion: 'Which language do you prefer?',
+    serviceQuestion: 'What would you like to make?',
+    budgetQuestion: 'Is there a budget range in mind? “Not sure yet” is fine.',
+    timelineQuestion: 'Is there a target timing? This is a preference, not a promise.',
+    summaryQuestion: 'Here is your summary. Add anything helpful, then send it to us.',
+    back: 'Back',
+    submit: 'Send to Liana Labs',
+    sending: 'Sending…',
+    submitted: 'Received — thank you. We will reply by email. You can keep adding details below.',
+    sendMore: 'Send more details',
+    newConsultation: 'New consultation',
+    branchNote: 'This path continues on the linked page:',
+    otherService: 'Choose a different service instead',
+    failedSubmit:
+      'Sending failed. Your answers are kept here — check your connection and try again.',
+    failedCode: 'We could not send the code right now. Your current consultation is unchanged.',
+    invalidCode: 'That code did not work or has expired. Request a new code and try again.',
+    restored: 'Previous consultation loaded and merged above.',
+    offline: 'You can answer on this device; sending needs a connection.',
+    summaryService: 'Service',
+    summaryBudget: 'Budget preference',
+    summaryTimeline: 'Timing preference',
+    summaryEmail: 'Reply email',
+    noteLabel: 'Anything else? (optional)',
+    notePlaceholder: 'For example, who will use it and what takes too long today…',
+    reset: 'New consultation',
+    continueSession: 'Guided consultation',
+  },
+  ko: {
+    greeting: '안녕하세요 — 알맞은 다음 단계를 안내해 드리기 위해 몇 가지 질문만 드릴게요.',
+    emailLabel: '이메일 주소 (답장용)',
+    emailHint: '이메일은 답장을 위해서만 쓰이며, 그 자체로 조회 열쇠가 되지는 않습니다.',
+    privacyConsent: '상담 제공을 위해 제 이메일과 메시지 사용에 동의합니다. 확인:',
+    transferConsent: '인도 뭄바이 Supabase 및 미국 Resend(이메일 발송) 처리에 동의합니다.',
+    start: '상담 시작하기',
+    restoreToggle: '이전 상담 불러오기',
+    restoreHint: '6자리 코드를 이메일로 보내드립니다. 인증하면 이전 상담이 이 상담과 합쳐집니다.',
+    sendCode: '코드로 받기',
+    codeLabel: '6자리 코드',
+    verify: '인증하고 불러오기',
+    invalidEmail: '유효한 이메일을 입력해 주세요. 예: you@example.com',
+    needPrivacy: '개인정보 처리방침을 읽고 상담 데이터 사용에 동의해 주세요.',
+    needTransfer: '안내된 국외 처리에 동의해 주세요.',
+    langQuestion: '어떤 언어로 상담할까요?',
+    serviceQuestion: '무엇을 만들고 싶으신가요?',
+    budgetQuestion: '예산 범위를 생각해 두신 게 있나요? “아직 모르겠어요”도 괜찮아요.',
+    timelineQuestion: '희망 시기가 있나요? 확정 약속이 아닌 참고용이에요.',
+    summaryQuestion: '요약을 확인해 주세요. 도움이 될 내용을 더한 뒤 보내 주세요.',
+    back: '뒤로',
+    submit: 'Liana Labs로 보내기',
+    sending: '보내는 중…',
+    submitted: '접수됐어요. 감사합니다. 이메일로 답장드릴게요. 아래에서 내용을 더 보낼 수 있어요.',
+    sendMore: '내용 더 보내기',
+    newConsultation: '새 상담 시작',
+    branchNote: '이 경로는 연결된 페이지에서 이어집니다:',
+    otherService: '다른 서비스로 다시 선택',
+    failedSubmit: '보내지 못했어요. 답변은 여기에 남아 있으니 연결을 확인하고 다시 시도해 주세요.',
+    failedCode: '지금은 코드를 보낼 수 없어요. 현재 상담은 변경되지 않았어요.',
+    invalidCode: '코드가 맞지 않거나 만료됐어요. 새 코드를 요청해 다시 시도해 주세요.',
+    restored: '이전 상담을 불러와 위에 합쳤어요.',
+    offline: '이 기기에서는 계속 답변할 수 있고, 보내기는 연결이 필요해요.',
+    summaryService: '서비스',
+    summaryBudget: '예산 선호',
+    summaryTimeline: '시기 선호',
+    summaryEmail: '답장 이메일',
+    noteLabel: '더 알려주실 게 있나요? (선택)',
+    notePlaceholder: '예: 누가 쓰는지, 지금 무엇이 오래 걸리는지…',
+    reset: '새 상담',
+    continueSession: '단계형 상담',
+  },
+};
 
-function createId() {
-  return crypto.randomUUID();
-}
-
-/** @returns {ChatState} */
+/** @returns {ConsultState} */
 function emptyState() {
   return {
-    activeEmail: '',
-    byEmail: {},
-    conversationIdByEmail: {},
-    lastReadTs: 0,
-    privacyConsentAt: 0,
-    internationalTransferConsentAt: 0,
-    privacyNoticeVersion: '',
+    email: '',
+    locale: 'en',
+    step: 'start',
+    serviceId: '',
+    budgetId: '',
+    timelineId: '',
+    note: '',
+    messages: [],
+    sessionId: '',
+    accessKey: '',
+    expiresAt: 0,
+    submittedAt: 0,
+    consent: { privacy: 0, transfer: 0 },
+    pendingSubmissionId: '',
   };
 }
 
-/** @returns {ChatState} */
+/** @returns {ConsultState} */
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyState();
     const parsed = JSON.parse(raw);
     if (typeof parsed !== 'object' || parsed === null) return emptyState();
-    return {
-      activeEmail: typeof parsed.activeEmail === 'string' ? parsed.activeEmail : '',
-      byEmail: typeof parsed.byEmail === 'object' && parsed.byEmail !== null ? parsed.byEmail : {},
-      conversationIdByEmail:
-        typeof parsed.conversationIdByEmail === 'object' && parsed.conversationIdByEmail !== null
-          ? parsed.conversationIdByEmail
-          : {},
-      lastReadTs: typeof parsed.lastReadTs === 'number' ? parsed.lastReadTs : 0,
-      privacyConsentAt: typeof parsed.privacyConsentAt === 'number' ? parsed.privacyConsentAt : 0,
-      internationalTransferConsentAt:
-        typeof parsed.internationalTransferConsentAt === 'number'
-          ? parsed.internationalTransferConsentAt
-          : 0,
-      privacyNoticeVersion:
-        typeof parsed.privacyNoticeVersion === 'string' ? parsed.privacyNoticeVersion : '',
-    };
+    const state = { ...emptyState(), ...parsed };
+    if (
+      typeof state.expiresAt === 'number' &&
+      state.expiresAt > 0 &&
+      state.expiresAt < Date.now()
+    ) {
+      return emptyState();
+    }
+    return state;
   } catch {
     return emptyState();
   }
@@ -92,56 +159,133 @@ function loadState() {
 
 let state = loadState();
 let isOpen = false;
+let restoreMode = false;
+let syncChain = Promise.resolve();
 
-function hasCurrentConsent() {
-  return Boolean(
-    state.privacyConsentAt &&
-    state.internationalTransferConsentAt &&
-    state.privacyNoticeVersion === PRIVACY_NOTICE_VERSION,
-  );
+const fab = /** @type {HTMLButtonElement} */ (document.getElementById('chatFab'));
+const panel = /** @type {HTMLElement} */ (document.getElementById('chatPanel'));
+const metaRow = /** @type {HTMLElement} */ (document.getElementById('chatMeta'));
+const resetButton = /** @type {HTMLButtonElement} */ (document.getElementById('chatReset'));
+const messagesEl = /** @type {HTMLElement} */ (document.getElementById('chatMessages'));
+const flowEl = /** @type {HTMLElement} */ (document.getElementById('chatFlow'));
+const helperEl = /** @type {HTMLElement} */ (document.getElementById('chatHelper'));
+
+/** @param {keyof typeof STRINGS.en} key */
+function t(key) {
+  return STRINGS[state.locale][key] ?? STRINGS.en[key];
 }
 
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Storage can be unavailable (private mode); the chat still works in-memory.
+    // Private mode: consultation still works in memory.
   }
 }
 
-/** @returns {ChatMessage[]} */
-function activeMessages() {
-  if (!state.activeEmail) return [];
-  const list = state.byEmail[state.activeEmail];
-  if (!Array.isArray(list)) {
-    state.byEmail[state.activeEmail] = [];
-    return state.byEmail[state.activeEmail];
-  }
-  return /** @type {ChatMessage[]} */ (list);
+function createId() {
+  return crypto.randomUUID();
+}
+
+function isConfigured() {
+  return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 }
 
 /**
- * @param {ChatRole} role
+ * @param {Record<string, unknown>} body
+ * @param {{ session?: boolean }} [options]
+ */
+async function callChat(body, options = {}) {
+  const headers = {
+    'Content-Type': 'application/json',
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    ...(options.session && state.accessKey ? { 'x-session-key': state.accessKey } : {}),
+  };
+  const response = await fetch(`${SUPABASE_URL}/functions/v1/chat-inbox`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(body),
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    const message =
+      data && typeof data.error === 'string' ? data.error : `request_failed_${response.status}`;
+    throw new Error(message);
+  }
+  return data;
+}
+
+async function ensureSession() {
+  if (state.accessKey && state.sessionId) return true;
+  if (!state.email || !state.consent.privacy) return false;
+  if (!isConfigured()) return false;
+  try {
+    const data = await callChat({
+      action: 'session_start',
+      email: state.email,
+      locale: state.locale,
+      privacyConsent: true,
+      internationalTransferConsent: true,
+      privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
+      privacyConsentAt: new Date(state.consent.privacy).toISOString(),
+      internationalTransferConsentAt: new Date(state.consent.transfer).toISOString(),
+    });
+    state.sessionId = typeof data?.sessionId === 'string' ? data.sessionId : '';
+    state.accessKey = typeof data?.accessKey === 'string' ? data.accessKey : '';
+    state.expiresAt = typeof data?.expiresAt === 'string' ? Date.parse(data.expiresAt) : 0;
+    saveState();
+    return Boolean(state.accessKey);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * @param {'user' | 'agent' | 'system'} role
+ * @param {string} kind
+ * @param {string} text
+ */
+/**
+ * @param {'user' | 'agent' | 'system'} role
+ * @param {string} kind
  * @param {string} text
  * @param {string} [id]
- * @returns {ChatMessage}
  */
-function appendMessage(role, text, id) {
-  const message = { id: id ?? createId(), role, text, ts: Date.now() };
-  activeMessages().push(message);
+function appendMessage(role, kind, text, id) {
+  const message = { id: id ?? createId(), role, kind, text, ts: Date.now() };
+  state.messages.push(message);
   saveState();
   renderMessages();
+  if (role !== 'system' || kind !== 'local') {
+    // Best-effort server sync; local flow never blocks on it.
+    syncChain = syncChain.then(async () => {
+      if (!(await ensureSession())) return;
+      try {
+        await callChat(
+          {
+            action: 'flow_save',
+            locale: state.locale,
+            events: [{ clientId: message.id, role, kind, text }],
+          },
+          { session: true },
+        );
+      } catch {
+        // Offline: events remain in local history and are shown as kept.
+      }
+    });
+  }
   return message;
 }
 
 function renderMessages() {
-  messagesEl.textContent = '';
-  for (const message of activeMessages()) {
+  messagesEl.replaceChildren();
+  for (const message of state.messages) {
     const row = document.createElement('div');
     row.className = `chat-row chat-row--${message.role}`;
     const bubble = document.createElement('div');
     bubble.className = 'chat-bubble';
-    appendBusinessEmailLink(bubble, message.text);
+    bubble.textContent = message.text;
     const time = document.createElement('span');
     time.className = 'chat-time';
     time.textContent = new Date(message.ts).toLocaleTimeString([], {
@@ -152,71 +296,6 @@ function renderMessages() {
     messagesEl.append(row);
   }
   messagesEl.scrollTop = messagesEl.scrollHeight;
-}
-
-/**
- * @param {HTMLElement} target
- * @param {string} text
- */
-function appendBusinessEmailLink(target, text) {
-  target.replaceChildren();
-  const emailIndex = text.indexOf(BUSINESS_EMAIL);
-  if (emailIndex < 0) {
-    target.textContent = text;
-    return;
-  }
-  target.append(document.createTextNode(text.slice(0, emailIndex)));
-  const link = document.createElement('a');
-  link.href = `mailto:${BUSINESS_EMAIL}`;
-  link.textContent = BUSINESS_EMAIL;
-  target.append(link, document.createTextNode(text.slice(emailIndex + BUSINESS_EMAIL.length)));
-}
-
-function updateBadge() {
-  const unread = state.activeEmail
-    ? activeMessages().filter(message => message.role === 'agent' && message.ts > state.lastReadTs)
-        .length
-    : 0;
-  badge.hidden = unread === 0;
-  badge.textContent = unread > 99 ? '99+' : String(unread);
-}
-
-function syncView() {
-  const hasEmail = Boolean(state.activeEmail && hasCurrentConsent());
-  emailForm.hidden = hasEmail;
-  mainView.hidden = !hasEmail;
-  metaRow.hidden = !hasEmail;
-  emailLabel.textContent = state.activeEmail;
-  const helperText = hasEmail
-    ? isConfigured()
-      ? 'Replies from us appear in this chat.'
-      : `Chat is not connected yet — please email ${BUSINESS_EMAIL}.`
-    : '';
-  appendBusinessEmailLink(helperEl, helperText);
-  renderMessages();
-  updateBadge();
-}
-
-/** @param {boolean} open */
-function setOpen(open) {
-  isOpen = open;
-  panel.hidden = !open;
-  fab.setAttribute('aria-expanded', String(open));
-  fab.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
-  if (open) {
-    dismissTeaser();
-    state.lastReadTs = Date.now();
-    saveState();
-    syncView();
-    if (state.activeEmail && hasCurrentConsent()) {
-      textInput.focus();
-      void pollReplies();
-    } else {
-      emailInput.focus();
-    }
-  } else {
-    fab.focus();
-  }
 }
 
 /** @param {string} value */
@@ -231,87 +310,623 @@ function isValidEmail(value) {
 }
 
 /**
- * Send one message through the Supabase Edge Function (chat-inbox).
- * Throws on any failure so the caller can show a fallback notice.
- * @param {ChatMessage} message
+ * @template {keyof HTMLElementTagNameMap} T
+ * @param {T} tag
+ * @param {string} [className]
+ * @param {string} [text]
+ * @returns {HTMLElementTagNameMap[T]}
  */
-async function sendToEdgeFunction(message) {
-  const response = await fetch(`${SUPABASE_URL}/functions/v1/chat-inbox`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    },
-    body: JSON.stringify({
-      action: 'send',
-      email: state.activeEmail,
-      text: message.text,
-      clientId: message.id,
-      privacyConsent: true,
-      internationalTransferConsent: true,
-      privacyNoticeVersion: state.privacyNoticeVersion,
-      privacyConsentAt: new Date(state.privacyConsentAt).toISOString(),
-      internationalTransferConsentAt: new Date(state.internationalTransferConsentAt).toISOString(),
-    }),
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/**
+ * @param {string} label
+ * @param {string} hint
+ * @param {() => void} onClick
+ * @param {boolean} [pressed]
+ */
+function optionButton(label, hint, onClick, pressed = false) {
+  const button = el('button', 'flow-option');
+  button.type = 'button';
+  button.setAttribute('aria-pressed', String(pressed));
+  button.append(document.createTextNode(label));
+  if (hint) button.append(el('small', '', hint));
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+/** @param {Step} targetStep */
+function backButton(targetStep) {
+  const button = el('button', 'flow-back', `← ${t('back')}`);
+  button.type = 'button';
+  button.addEventListener('click', () => {
+    state.step = targetStep;
+    saveState();
+    renderAll(true);
   });
-  if (!response.ok) throw new Error(`send failed: ${response.status}`);
-  const data = await response.json().catch(() => null);
-  const conversationId = data && typeof data.conversationId === 'string' ? data.conversationId : '';
-  if (conversationId) {
-    state.conversationIdByEmail[state.activeEmail] = conversationId;
+  return button;
+}
+
+/** @param {string} text */
+function errorLine(text) {
+  const line = el('p', 'chat-error', text);
+  line.setAttribute('role', 'alert');
+  return line;
+}
+
+function renderStart() {
+  const form = el('form', 'flow-form');
+  form.setAttribute('novalidate', '');
+  appendMessageOnce('greeting', 'agent', t('greeting'));
+
+  if (restoreMode) {
+    renderRestoreForm(form);
+    flowEl.replaceChildren(form);
+    return;
+  }
+
+  const emailId = 'chatFlowEmail';
+  const emailLabel = el('label', '', t('emailLabel'));
+  emailLabel.htmlFor = emailId;
+  const emailInput = document.createElement('input');
+  emailInput.id = emailId;
+  emailInput.type = 'email';
+  emailInput.autocomplete = 'email';
+  emailInput.inputMode = 'email';
+  emailInput.maxLength = 254;
+  emailInput.placeholder = 'you@example.com';
+  emailInput.required = true;
+  emailInput.value = state.email;
+  form.append(emailLabel, emailInput, el('p', 'chat-helper', t('emailHint')));
+
+  const privacy = consentRow('privacy', t('privacyConsent'), true);
+  const transfer = consentRow('transfer', t('transferConsent'), true);
+  form.append(privacy.row, transfer.row);
+
+  const err = errorLine('');
+  err.hidden = true;
+  form.append(err);
+
+  const startButton = el('button', 'action', t('start'));
+  startButton.type = 'submit';
+  form.append(startButton);
+
+  const restoreWrap = el('div', 'flow-restore');
+  const restoreToggle = el('button', 'flow-restore-toggle', t('restoreToggle'));
+  restoreToggle.type = 'button';
+  restoreToggle.addEventListener('click', () => {
+    restoreMode = true;
+    renderAll(true);
+  });
+  restoreWrap.append(restoreToggle);
+  form.append(restoreWrap);
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    emailInput.value = emailInput.value.trim();
+    const email = emailInput.value.toLowerCase();
+    if (!isValidEmail(email)) {
+      err.textContent = t('invalidEmail');
+      err.hidden = false;
+      emailInput.focus();
+      return;
+    }
+    if (!privacy.input.checked) {
+      err.textContent = t('needPrivacy');
+      err.hidden = false;
+      privacy.input.focus();
+      return;
+    }
+    if (!transfer.input.checked) {
+      err.textContent = t('needTransfer');
+      err.hidden = false;
+      transfer.input.focus();
+      return;
+    }
+    err.hidden = true;
+    state.email = email;
+    state.consent = { privacy: Date.now(), transfer: Date.now() };
+    state.step = 'language';
+    saveState();
+    appendMessage('user', 'answer', email);
+    void ensureSession();
+    appendMessage('agent', 'step', t('langQuestion'));
+    renderAll(true);
+  });
+
+  flowEl.replaceChildren(form);
+}
+
+/**
+ * @param {string} key
+ * @param {'user' | 'agent' | 'system'} role
+ * @param {string} text
+ */
+function appendMessageOnce(key, role, text) {
+  if (!state.messages.some(message => message.kind === `once:${key}`)) {
+    state.messages.push({ id: createId(), role, kind: `once:${key}`, text, ts: Date.now() });
     saveState();
   }
 }
 
-/** Poll the Edge Function for agent replies addressed to the active email. */
-async function pollReplies() {
-  const conversationId = state.conversationIdByEmail[state.activeEmail];
-  if (!isConfigured() || !state.activeEmail || !hasCurrentConsent() || !conversationId) {
-    return;
+/**
+ * @param {'privacy' | 'transfer'} _kind
+ * @param {string} text
+ * @param {boolean} showLink
+ */
+function consentRow(_kind, text, showLink) {
+  const row = el('label', 'flow-consent');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.required = true;
+  const span = el('span', '', text);
+  if (showLink && _kind === 'privacy') {
+    const link = document.createElement('a');
+    link.href = '/legal/?lang=en#privacy';
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.textContent = state.locale === 'ko' ? '개인정보 처리방침' : 'Privacy Notice';
+    span.append(document.createTextNode(' '), link, document.createTextNode('.'));
   }
-  try {
-    const params = new URLSearchParams({
-      email: state.activeEmail,
-      conversationId,
-    });
-    const response = await fetch(`${SUPABASE_URL}/functions/v1/chat-inbox?${params.toString()}`, {
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      },
-    });
-    if (!response.ok) return;
-    const data = await response.json().catch(() => null);
-    const incoming = data && Array.isArray(data.messages) ? data.messages : [];
-    const list = activeMessages();
-    const known = new Set(list.map(message => message.id));
-    let changed = false;
-    for (const raw of incoming) {
-      if (!raw || typeof raw.id !== 'string' || typeof raw.text !== 'string') continue;
-      if (known.has(raw.id)) continue;
-      /** @type {ChatRole} */
-      const role = raw.role === 'agent' || raw.role === 'system' ? raw.role : 'user';
-      list.push({
-        id: raw.id,
-        role,
-        text: raw.text,
-        ts: typeof raw.ts === 'number' ? raw.ts : Date.now(),
-      });
-      changed = true;
+  row.append(input, span);
+  return { row, input };
+}
+
+/** @param {HTMLElement} form */
+function renderRestoreForm(form) {
+  form.append(el('p', 'chat-greeting', t('restoreHint')));
+  const emailId = 'chatRestoreEmail';
+  const emailLabel = el('label', '', t('emailLabel'));
+  emailLabel.htmlFor = emailId;
+  const emailInput = document.createElement('input');
+  emailInput.id = emailId;
+  emailInput.type = 'email';
+  emailInput.autocomplete = 'email';
+  emailInput.inputMode = 'email';
+  emailInput.maxLength = 254;
+  emailInput.placeholder = 'you@example.com';
+  emailInput.value = state.email;
+  form.append(emailLabel, emailInput);
+
+  const consent = consentRow('privacy', t('privacyConsent'), true);
+  const transfer = consentRow('transfer', t('transferConsent'), true);
+  form.append(consent.row, transfer.row);
+
+  const err = errorLine('');
+  err.hidden = true;
+  form.append(err);
+
+  const codeWrap = el('div', '');
+  codeWrap.hidden = true;
+  const codeId = 'chatRestoreCode';
+  const codeLabel = el('label', '', t('codeLabel'));
+  codeLabel.htmlFor = codeId;
+  const codeInput = document.createElement('input');
+  codeInput.id = codeId;
+  codeInput.inputMode = 'numeric';
+  codeInput.autocomplete = 'one-time-code';
+  codeInput.maxLength = 6;
+  const sendButton = el('button', 'action', t('sendCode'));
+  sendButton.type = 'button';
+  const verifyButton = el('button', 'flow-back', t('verify'));
+  verifyButton.type = 'button';
+  verifyButton.hidden = true;
+  codeWrap.append(codeLabel, codeInput, verifyButton);
+  form.append(sendButton, codeWrap);
+
+  const backWrap = el('div', 'flow-restore');
+  const backToggle = el('button', 'flow-restore-toggle', t('back'));
+  backToggle.type = 'button';
+  backToggle.addEventListener('click', () => {
+    restoreMode = false;
+    renderAll(true);
+  });
+  backWrap.append(backToggle);
+  form.append(backWrap);
+
+  sendButton.addEventListener('click', async () => {
+    const email = emailInput.value.trim().toLowerCase();
+    if (!isValidEmail(email)) {
+      err.textContent = t('invalidEmail');
+      err.hidden = false;
+      return;
     }
-    if (changed) {
-      list.sort((a, b) => a.ts - b.ts);
+    if (!consent.input.checked) {
+      err.textContent = t('needPrivacy');
+      err.hidden = false;
+      return;
+    }
+    if (!transfer.input.checked) {
+      err.textContent = t('needTransfer');
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    state.email = email;
+    state.consent = { privacy: Date.now(), transfer: Date.now() };
+    saveState();
+    sendButton.disabled = true;
+    try {
+      if (!(await ensureSession())) throw new Error('offline');
+      await callChat({ action: 'otp_request', email }, { session: true });
+      codeWrap.hidden = false;
+      verifyButton.hidden = false;
+      codeInput.focus();
+    } catch {
+      err.textContent = t('failedCode');
+      err.hidden = false;
+    } finally {
+      sendButton.disabled = false;
+    }
+  });
+
+  verifyButton.addEventListener('click', async () => {
+    const email = emailInput.value.trim().toLowerCase();
+    const code = codeInput.value.trim();
+    verifyButton.disabled = true;
+    try {
+      const data = await callChat({ action: 'otp_verify', email, code }, { session: true });
+      state.sessionId = typeof data?.sessionId === 'string' ? data.sessionId : state.sessionId;
+      state.accessKey = typeof data?.accessKey === 'string' ? data.accessKey : state.accessKey;
+      state.expiresAt =
+        typeof data?.expiresAt === 'string' ? Date.parse(data.expiresAt) : state.expiresAt;
+      const serverMessages = Array.isArray(data?.messages) ? data.messages : [];
+      const known = new Set(state.messages.map(message => message.id));
+      for (const raw of serverMessages) {
+        if (!raw || typeof raw !== 'object') continue;
+        const clientId = typeof raw.clientId === 'string' ? raw.clientId : '';
+        if (!clientId || known.has(clientId)) continue;
+        state.messages.push({
+          id: clientId,
+          role: raw.role === 'user' || raw.role === 'agent' ? raw.role : 'system',
+          kind: typeof raw.kind === 'string' ? raw.kind : 'note',
+          text: typeof raw.text === 'string' ? raw.text : '',
+          ts: typeof raw.ts === 'number' ? raw.ts : Date.now(),
+        });
+        known.add(clientId);
+      }
+      state.messages.sort((a, b) => a.ts - b.ts);
       saveState();
-      renderMessages();
-      if (!isOpen) updateBadge();
+      restoreMode = false;
+      if (state.step === 'start') state.step = 'language';
+      appendMessage('system', 'system', t('restored'));
+      renderAll(true);
+    } catch {
+      err.textContent = t('invalidCode');
+      err.hidden = false;
+    } finally {
+      verifyButton.disabled = false;
     }
-  } catch {
-    // Offline or transient failure: stay quiet and retry on the next poll.
+  });
+}
+
+/**
+ * @param {string} question
+ * @param {HTMLElement[]} buttons
+ * @param {Step | null} backStep
+ */
+function optionsView(question, buttons, backStep) {
+  const wrap = el('div', 'flow-options');
+  const heading = el('p', 'chat-greeting', question);
+  const list = el('div', 'flow-form');
+  list.style.borderTop = '0';
+  list.style.padding = '0';
+  for (const button of buttons) list.append(button);
+  wrap.append(heading, list);
+  if (backStep) {
+    const actions = el('div', 'flow-actions');
+    actions.append(backButton(backStep));
+    wrap.append(actions);
+  }
+  flowEl.replaceChildren(wrap);
+}
+
+function renderLanguage() {
+  appendMessageOnce('lang', 'agent', t('langQuestion'));
+  const buttons = [
+    optionButton(
+      '한국어로 상담하기',
+      'Korean consultation',
+      () => chooseLocale('ko'),
+      state.locale === 'ko',
+    ),
+    optionButton(
+      'Consult in English',
+      '영어 상담',
+      () => chooseLocale('en'),
+      state.locale === 'en',
+    ),
+  ];
+  optionsView(t('langQuestion'), buttons, state.email ? 'start' : null);
+}
+
+/** @param {Locale} locale */
+function chooseLocale(locale) {
+  const changed = state.locale !== locale;
+  state.locale = locale;
+  if (changed) {
+    // Re-ask the service question in the new language; prior answers stay
+    // in history as records.
+    state.messages = state.messages.filter(message => !message.kind.startsWith('once:'));
+    saveState();
+  }
+  appendMessage('user', 'answer', locale === 'ko' ? '한국어' : 'English');
+  state.step = 'service';
+  saveState();
+  appendMessage('agent', 'step', t('serviceQuestion'));
+  renderAll(true);
+}
+
+function renderService() {
+  appendMessageOnce('service', 'agent', t('serviceQuestion'));
+  const buttons = SERVICES.map(service => {
+    const def = serviceById(service.id);
+    return optionButton(
+      def?.name[state.locale] ?? service.id,
+      def?.summary[state.locale] ?? '',
+      () => chooseService(service.id),
+      state.serviceId === service.id,
+    );
+  });
+  optionsView(t('serviceQuestion'), buttons, 'language');
+}
+
+/** @param {string} serviceId */
+function chooseService(serviceId) {
+  const def = serviceById(/** @type {import('./service-data.js').ServiceId} */ (serviceId));
+  if (state.serviceId && state.serviceId !== serviceId) {
+    state.budgetId = '';
+    state.timelineId = '';
+  }
+  state.serviceId = serviceId;
+  saveState();
+  appendMessage('user', 'answer', def?.name[state.locale] ?? serviceId);
+  if (def?.kind === 'branch') {
+    state.step = 'branch';
+    saveState();
+    appendMessage('agent', 'step', `${t('branchNote')} ${def.href ?? ''}`);
+  } else {
+    state.step = 'budget';
+    saveState();
+    appendMessage('agent', 'step', t('budgetQuestion'));
+  }
+  renderAll(true);
+}
+
+function renderBranch() {
+  const def = serviceById(/** @type {import('./service-data.js').ServiceId} */ (state.serviceId));
+  const wrap = el('div', 'flow-options');
+  wrap.append(el('p', 'chat-greeting', t('branchNote')));
+  if (def?.href) {
+    const link = el('a', 'flow-option', def.name[state.locale]);
+    link.href = def.href;
+    wrap.append(link);
+  }
+  const actions = el('div', 'flow-actions');
+  const other = el('button', 'flow-option', t('otherService'));
+  other.type = 'button';
+  other.addEventListener('click', () => {
+    state.step = 'service';
+    saveState();
+    renderAll(true);
+  });
+  actions.append(other);
+  wrap.append(actions);
+  flowEl.replaceChildren(wrap);
+}
+
+function renderBudget() {
+  appendMessageOnce('budget', 'agent', t('budgetQuestion'));
+  const buttons = BUDGET_OPTIONS.map(option =>
+    optionButton(
+      option.label[state.locale],
+      '',
+      () => {
+        state.budgetId = option.id;
+        saveState();
+        appendMessage('user', 'answer', option.label[state.locale]);
+        state.step = 'timeline';
+        saveState();
+        appendMessage('agent', 'step', t('timelineQuestion'));
+        renderAll(true);
+      },
+      state.budgetId === option.id,
+    ),
+  );
+  optionsView(t('budgetQuestion'), buttons, 'service');
+}
+
+function renderTimeline() {
+  appendMessageOnce('timeline', 'agent', t('timelineQuestion'));
+  const buttons = TIMELINE_OPTIONS.map(option =>
+    optionButton(
+      option.label[state.locale],
+      '',
+      () => {
+        state.timelineId = option.id;
+        saveState();
+        appendMessage('user', 'answer', option.label[state.locale]);
+        state.step = 'summary';
+        saveState();
+        appendMessage('agent', 'step', t('summaryQuestion'));
+        renderAll(true);
+      },
+      state.timelineId === option.id,
+    ),
+  );
+  optionsView(t('timelineQuestion'), buttons, 'budget');
+}
+
+function summaryText() {
+  const def = serviceById(/** @type {import('./service-data.js').ServiceId} */ (state.serviceId));
+  const budget = BUDGET_OPTIONS.find(option => option.id === state.budgetId);
+  const timeline = TIMELINE_OPTIONS.find(option => option.id === state.timelineId);
+  return [
+    `${t('summaryService')}: ${def?.name[state.locale] ?? '-'}`,
+    `${t('summaryBudget')}: ${budget?.label[state.locale] ?? '-'}`,
+    `${t('summaryTimeline')}: ${timeline?.label[state.locale] ?? '-'}`,
+    `${t('summaryEmail')}: ${state.email}`,
+  ].join('\n');
+}
+
+function renderSummary(submittedView = false) {
+  const form = el('form', 'flow-form');
+  form.setAttribute('novalidate', '');
+  form.append(el('p', 'chat-greeting', submittedView ? t('submitted') : t('summaryQuestion')));
+  const summary = el('p', 'flow-summary', summaryText());
+  form.append(summary);
+
+  const noteId = 'chatFlowNote';
+  const noteLabel = el('label', '', t('noteLabel'));
+  noteLabel.htmlFor = noteId;
+  const note = document.createElement('textarea');
+  note.id = noteId;
+  note.maxLength = 3000;
+  note.placeholder = t('notePlaceholder');
+  note.value = state.note;
+  note.addEventListener('input', () => {
+    state.note = note.value;
+    saveState();
+  });
+  form.append(noteLabel, note);
+
+  const err = errorLine('');
+  err.hidden = true;
+  form.append(err);
+
+  const actions = el('div', 'flow-actions');
+  const submitButton = el('button', 'action', submittedView ? t('sendMore') : t('submit'));
+  submitButton.type = 'submit';
+  actions.append(submitButton);
+  if (!submittedView) actions.append(backButton('timeline'));
+  if (submittedView) {
+    const fresh = el('button', 'flow-back', t('newConsultation'));
+    fresh.type = 'button';
+    fresh.addEventListener('click', resetConsultation);
+    actions.append(fresh);
+  }
+  form.append(actions);
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    submitButton.disabled = true;
+    const original = submitButton.textContent;
+    submitButton.textContent = t('sending');
+    err.hidden = true;
+    try {
+      if (!(await ensureSession())) throw new Error('offline');
+      if (!state.pendingSubmissionId) state.pendingSubmissionId = createId();
+      const def = serviceById(
+        /** @type {import('./service-data.js').ServiceId} */ (state.serviceId),
+      );
+      await callChat(
+        {
+          action: 'submit_consultation',
+          clientSubmissionId: state.pendingSubmissionId,
+          summary: {
+            service: def?.name.en ?? state.serviceId,
+            serviceId: state.serviceId,
+            budget: state.budgetId,
+            timeline: state.timelineId,
+            note: state.note.trim(),
+            locale: state.locale,
+            email: state.email,
+          },
+        },
+        { session: true },
+      );
+      if (state.note.trim()) appendMessage('user', 'note', state.note.trim());
+      state.submittedAt = Date.now();
+      state.expiresAt = Date.now() + 365 * 24 * 3600_000;
+      state.pendingSubmissionId = '';
+      state.step = 'submitted';
+      saveState();
+      appendMessage('system', 'system', t('submitted'));
+      renderAll(true);
+    } catch {
+      err.textContent = t('failedSubmit');
+      err.hidden = false;
+      submitButton.disabled = false;
+      submitButton.textContent = original;
+    }
+  });
+
+  flowEl.replaceChildren(form);
+}
+
+function renderControls() {
+  switch (state.step) {
+    case 'start':
+      renderStart();
+      break;
+    case 'language':
+      renderLanguage();
+      break;
+    case 'service':
+      renderService();
+      break;
+    case 'budget':
+      renderBudget();
+      break;
+    case 'timeline':
+      renderTimeline();
+      break;
+    case 'branch':
+      renderBranch();
+      break;
+    case 'summary':
+      renderSummary(false);
+      break;
+    case 'submitted':
+      renderSummary(true);
+      break;
+    default:
+      state.step = 'start';
+      renderStart();
+  }
+}
+
+function renderAll(focusFirst = false) {
+  metaRow.hidden = !state.email;
+  resetButton.textContent = t('reset');
+  const label = document.getElementById('chatEmailLabel');
+  if (label) label.textContent = state.email ? `${t('continueSession')} · ${state.email}` : '';
+  helperEl.textContent = isConfigured() ? '' : t('offline');
+  renderMessages();
+  renderControls();
+  if (focusFirst && isOpen) {
+    const target = flowEl.querySelector('input, textarea, button, a.flow-option');
+    if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+  }
+}
+
+function resetConsultation() {
+  state = emptyState();
+  restoreMode = false;
+  saveState();
+  renderAll(true);
+}
+
+/** @param {boolean} open */
+function setOpen(open) {
+  isOpen = open;
+  panel.hidden = !open;
+  fab.setAttribute('aria-expanded', String(open));
+  fab.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+  if (open) {
+    dismissTeaser();
+    renderAll(true);
+  } else {
+    fab.focus();
   }
 }
 
 fab.addEventListener('click', () => setOpen(!isOpen));
+const closeButton = /** @type {HTMLButtonElement} */ (document.getElementById('chatClose'));
 closeButton.addEventListener('click', () => setOpen(false));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && isOpen) setOpen(false);
@@ -319,91 +934,9 @@ document.addEventListener('keydown', event => {
 for (const opener of document.querySelectorAll('[data-chat-open]')) {
   opener.addEventListener('click', () => setOpen(true));
 }
+resetButton.addEventListener('click', resetConsultation);
 
-emailForm.addEventListener('submit', event => {
-  event.preventDefault();
-  emailInput.value = emailInput.value.trim();
-  const email = emailInput.value.trim().toLowerCase();
-  if (!emailInput.checkValidity() || !isValidEmail(email)) {
-    emailError.textContent = 'Enter a valid email address, like you@example.com.';
-    emailError.hidden = false;
-    emailInput.setAttribute('aria-invalid', 'true');
-    emailInput.focus();
-    return;
-  }
-  if (!privacyConsent.checked) {
-    emailError.textContent = 'Please read the Privacy Notice and consent to chat data use.';
-    emailError.hidden = false;
-    privacyConsent.focus();
-    return;
-  }
-  if (!transferConsent.checked) {
-    emailError.textContent =
-      'Please consent to the stated overseas data processing to start a chat.';
-    emailError.hidden = false;
-    transferConsent.focus();
-    return;
-  }
-  emailError.hidden = true;
-  emailInput.removeAttribute('aria-invalid');
-  state.activeEmail = email;
-  state.privacyConsentAt = Date.now();
-  state.internationalTransferConsentAt = Date.now();
-  state.privacyNoticeVersion = PRIVACY_NOTICE_VERSION;
-  const existing = state.byEmail[email];
-  if (!Array.isArray(existing)) state.byEmail[email] = [];
-  const messages = state.byEmail[email];
-  if (messages.length === 0) {
-    messages.push({
-      id: createId(),
-      role: 'agent',
-      text: 'Hi — thanks for writing in. Tell us what you would like to make: a link, a file, or a few sentences is enough.',
-      ts: Date.now(),
-    });
-  }
-  state.lastReadTs = Date.now();
-  saveState();
-  syncView();
-  textInput.focus();
-  void pollReplies();
-});
-
-changeEmailButton.addEventListener('click', () => {
-  emailInput.value = state.activeEmail;
-  privacyConsent.checked = false;
-  transferConsent.checked = false;
-  state.activeEmail = '';
-  saveState();
-  syncView();
-  emailInput.focus();
-});
-
-sendForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  const text = textInput.value.trim();
-  if (!text || !state.activeEmail) return;
-  const message = appendMessage('user', text);
-  textInput.value = '';
-  if (!isConfigured()) {
-    appendMessage(
-      'system',
-      `This chat is not connected yet — please email ${BUSINESS_EMAIL} with the same message.`,
-    );
-    return;
-  }
-  try {
-    await sendToEdgeFunction(message);
-  } catch {
-    appendMessage('system', `That message did not go through. Please email ${BUSINESS_EMAIL}.`);
-  }
-});
-
-syncView();
-if (isConfigured()) {
-  setInterval(() => {
-    void pollReplies();
-  }, POLL_MS);
-}
+renderAll();
 
 // Chat teaser: a one-time nudge above the chat button.
 const teaser = /** @type {HTMLElement} */ (document.getElementById('chatTeaser'));

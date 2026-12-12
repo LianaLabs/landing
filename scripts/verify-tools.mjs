@@ -796,24 +796,29 @@ for (const language of ['en', 'ko', 'zh']) {
 }
 const legalPage = await readFile(path.join(root, 'dist/legal/index.html'), 'utf8');
 assert.match(legalPage, /legal\/legal\.js/u);
-assert.match(legalPage, /mailto:boyd@lianalabs\.org/u);
+assert.match(legalPage, /href="\/contact\/">boyd@lianalabs\.org/u);
+assert.doesNotMatch(legalPage, /mailto:/u);
 const contactPage = await readFile(path.join(root, 'contact/index.html'), 'utf8');
 assert.match(contactPage, /name="privacyConsent" type="checkbox" required/u);
 assert.match(contactPage, /id="reply"[\s\S]*?type="email"[\s\S]*?required/u);
 assert.match(contactPage, /\/legal\/\?lang=en#privacy/u);
 const homePage = await readFile(path.join(root, 'dist/index.html'), 'utf8');
-assert.match(homePage, /id="chatEmail"[\s\S]*?type="email"[\s\S]*?required/u);
-assert.match(homePage, /id="chatPrivacyConsent" type="checkbox" required/u);
-assert.match(homePage, /id="chatTransferConsent" type="checkbox" required/u);
+assert.match(homePage, /id="chatFlow"/u);
+assert.doesNotMatch(homePage, /mailto:/u);
 const chatSource = await readFile(path.join(root, 'chat.js'), 'utf8');
 assert.match(chatSource, /internationalTransferConsent/u);
+assert.match(chatSource, /session_start/u);
+assert.match(chatSource, /otp_verify/u);
 const chatInboxFunction = await readFile(
   path.join(root, 'supabase/functions/chat-inbox/index.ts'),
   'utf8',
 );
-assert.match(chatInboxFunction, /body\?\.privacyConsent !== true/u);
-assert.match(chatInboxFunction, /body\?\.internationalTransferConsent !== true/u);
-assert.match(chatInboxFunction, /privacy_notice_version/u);
+assert.match(chatInboxFunction, /consentTimesValid/u);
+assert.match(chatInboxFunction, /action === 'session_start'/u);
+assert.match(chatInboxFunction, /action === 'otp_verify'/u);
+assert.match(chatInboxFunction, /action === 'submit_consultation'/u);
+assert.match(chatInboxFunction, /action === 'contact_submit'/u);
+assert.doesNotMatch(chatInboxFunction, /conversations\?email/u);
 const toolsIndex = await readFile(path.join(root, 'tools/index.html'), 'utf8');
 assert.match(
   toolsIndex,

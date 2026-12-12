@@ -1,103 +1,61 @@
-# Chat widget — Supabase 연동 설계와 진행 상태
+# 단계형 상담 — Supabase 연동 설계와 진행 상태
 
-랜딩 페이지 우하단 채팅 위젯(`chat.js`)의 서버 연동 문서다.
+랜딩 페이지 우하단 상담 위젯(`chat.js`)과 문의 폼(`/contact/`)의 서버 연동 문서다.
 
 ## 동작 방식
 
-1. 방문자가 패널에서 이메일을 입력하고 개인정보 처리 및 국외 처리 동의에 각각 체크한다.
-   이메일별 대화는 브라우저 `localStorage`에도 보존된다.
-2. 메시지를 보내면 Edge Function `chat-inbox`가 메시지를 저장하고, 사업자 메일(`boyd@lianalabs.org`)로 알림 메일을 보낸다 (Resend 키가 있을 때).
-3. 채팅 DB는 Supabase Mumbai 리전에 있으며, Resend 알림을 켠 경우 이메일과 메시지 본문이 미국 Resend로 전달된다. 사업자가 답장하면 `messages`에 `role = 'agent'` 행으로 쌓인다. (1차: 대시보드 SQL로 수동 입력, 2차: 인바운드 메일 웹훅 자동 수집)
-4. 위젯은 30초 간격 폴링으로 자기 이메일의 새 답장을 받아 채팅창에 표시한다 (패널이 닫혀 있으면 읽지 않은 수 배지 표시).
+1. 방문자는 상담 시작 시 회신용 이메일을 입력하고 개인정보·국외 처리 동의에 체크한다.
+   이메일은 자격 증명이 아니다. 서버가 고엔트로피 접근 키를 발급하고 해시만 저장한다.
+2. 언어(KO/EN) → 서비스(무료 도구/무료 요청은 해당 페이지로 분기, 유료는 단계형 질문)
+   → 예산 선호(“아직 모르겠어요” 포함) → 시기 선호 → 요약 → 이메일 접수 순서다.
+   단계마다 뒤로 가기가 있고, 선택을 바꾸면 종속 답변이 초기화되지만 이전 문답 기록은 남는다.
+3. 접수하면 운영자에게만 전체 문답·요약·상담 ID를 담은 이메일이 전송된다(Resend).
+   고객 확인 메일은 없고, 성공 시 채팅에 접수 완료가 표시되며 추가 내용을 같은 상담으로 보낼 수 있다.
+4. 이전 상담 불러오기는 모든 사용자에게 동일하게 안내한다(존재 여부 노출 없음).
+   명시적으로 선택해 Resend 6자리 OTP(5분, 일회성, 시도·재전송 제한)를 인증하면
+   새 접근 키가 발급되고, 해당 이메일로 OTP 인증된 상담기록만 시간순으로 병합된다.
+   인증 실패 시 새 상담은 그대로 유지된다. 운영자 채팅 답변 폴링은 제거됐다.
+5. 보유 기간: 미접수 상담은 마지막 이용 후 7일, 접수 상담은 접수 후 최대 1년,
+   OTP 기록은 30일. 브라우저 로컬 상태도 같은 만료를 따른다.
 
-## 진행 상태
+가격은 이 코드에 없다. 서비스 범위·가격·기간의 단일 데이터(`service-data.js`)는
+구조만 분리해 두었고 금액은 견적 원본 확보 시 채운다. AI 상담은 이번 범위에 없다.
 
-- [x] 클라이언트 어댑터 (`chat.js`): 키가 없으면 "아직 연결 안 됨"을 정직하게 표시
-- [x] Edge Function 본구현 (`supabase/functions/chat-inbox/index.ts`): PostgREST 직접 호출, 의존성 없음. 중복 전송은 `clientId`로 차단
-- [x] Supabase 계정·프로젝트 생성 (lianalabs org, 프로젝트 `pdoqzwpmvpbvstesuinq`, 리전 ap-south-1 Mumbai)
-- [x] 스키마 적용 (`conversations`, `messages`, RLS on, anon 직접 접근 정책 없음) — SQL Editor에서 실행·확인 완료
-- [x] `chat.js`의 `SUPABASE_URL` / `SUPABASE_ANON_KEY` 입력
-- [x] Edge Function 배포 — 대시보드에서 배포 완료. 이후 main 푸시는 CI 워크플로(`.github/workflows/deploy-chat.yml`)가 자동 배포
-- [x] 메일 알림 (Resend): API 키 발급·Supabase 시크릿 등록 완료, 테스트 발송이 사업자 메일함에 도착하는 것까지 확인
-- [ ] (2차) 인바운드 답장 웹훅: 사업자 메일 답장을 위젯 메시지로 수집
-- [ ] 개인정보 동의 시각 컬럼·1년 비활성 대화 정리 cron을 포함한 `20261211020000_privacy_consent_and_retention.sql`은 아직 Production에 적용하지 않았다.
+## 클라이언트 계약 (`chat-inbox` Edge Function)
 
-## 클라이언트 계약 (chat.js)
+`POST {SUPABASE_URL}/functions/v1/chat-inbox`, 헤더 `apikey`/`Authorization`(anon) +
+세션 인증 시 `x-session-key: <accessKey>`. 모든 응답은 JSON이다.
 
-공개 프로젝트 URL과 anon key는 `supabase-client.js`에서 관리한다. 이 모듈은 사이트의 채팅과
-공개 게시판/조회수 기능이 함께 사용한다.
+| action                | 인증    | 본문                                                             | 응답                                                      |
+| --------------------- | ------- | ---------------------------------------------------------------- | --------------------------------------------------------- |
+| `session_start`       | 없음    | email, locale, 동의 2종+시각, 버전                               | `{sessionId, accessKey, expiresAt}`                       |
+| `flow_save`           | 세션 키 | events[{clientId, role, kind, text}]                             | `{saved}` (멱등)                                          |
+| `otp_request`         | 없음    | email                                                            | 항상 `{accepted:true}` 202 (존재 노출 없음)               |
+| `otp_verify`          | 세션 키 | email, code                                                      | `{sessionId, accessKey, expiresAt, merged, messages}`     |
+| `submit_consultation` | 세션 키 | clientSubmissionId, summary                                      | `{submissionId, emailed}` (멱등, 메일 실패 시 502+재시도) |
+| `contact_submit`      | 없음    | clientSubmissionId, topic/name/replyEmail/schedule/message, 동의 | `{submissionId, emailed}` (멱등)                          |
 
-```js
-export const SUPABASE_URL = 'https://<project-ref>.supabase.co';
-export const SUPABASE_ANON_KEY = '<public anon key>';
-```
+이메일만으로 상담을 조회하는 기존 GET/폴링 계약은 보안상 제거됐다.
 
-### 보내기
+## DB (마이그레이션 `20261212000000_consultation_and_board_updates.sql`)
 
-```
-POST {SUPABASE_URL}/functions/v1/chat-inbox
-Headers: apikey, Authorization: Bearer {ANON_KEY}, Content-Type: application/json
-Body: { "action": "send", "email": "...", "text": "...", "clientId": "..." }
-→ { "conversationId": "...", "message": { "id": "...", "role": "user", "text": "...", "ts": 0 } }
-```
+- `consultation_sessions`: 접근 키 해시, 이메일, OTP 인증 시각, 상태(open/submitted),
+  AI 사용량 합계(병합 시 합산, 초기화 금지), 만료.
+- `consultation_messages`: 세션별 `client_id` 멱등 이벤트.
+- `consultation_otps`: 코드 해시, 만료(5분), 시도 횟수, 일회성 소비.
+- `consultation_submissions`: 상담 접수·문의 공용 멱등 기록(`client_id` unique).
+- `merge_consultation_sessions` RPC: 검증된 세션만 원자적으로 병합.
+- `purge_consultation_data` + pg_cron 일일 정리.
+- 요청 게시판: `status`(reviewing/planned/done/unavailable), `tool_url`,
+  `tool_request_empathy`(방문자 UUID 해시만 저장, IP 미저장).
 
-### 답장 조회 (폴링)
+모든 테이블 RLS 활성화, anon 직접 접근 차단, service role 경유만 허용한다.
 
-```
-GET {SUPABASE_URL}/functions/v1/chat-inbox?email=...&conversationId=...
-Headers: apikey, Authorization: Bearer {ANON_KEY}
-→ { "messages": [{ "id": "...", "role": "agent", "text": "...", "ts": 0 }] }
-```
+## 배포 순서와 미검증
 
-`clientId`는 위젯이 만든 메시지 id로, 중복 전송 방지에 쓴다. `SUPABASE_URL`과 `SUPABASE_SERVICE_ROLE_KEY`는 Edge Function 런타임에 자동 주입되므로 별도 설정이 필요 없다.
+1. Supabase에 마이그레이션 `20261212000000` 적용(정책 버전이 2026-12-12로 바뀐다).
+2. `chat-inbox`, `public-content` 함수 배포(`.github/workflows/deploy-chat.yml`).
+3. Resend 시크릿(`RESEND_API_KEY`, `RESEND_FROM`, `CHAT_INBOX_TO`) 확인.
 
-## DB 스키마
-
-```sql
-create table if not exists conversations (
-  id uuid primary key default gen_random_uuid(),
-  email text not null unique,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists messages (
-  id uuid primary key default gen_random_uuid(),
-  conversation_id uuid not null references conversations(id) on delete cascade,
-  role text not null check (role in ('user', 'agent', 'system')),
-  body text not null,
-  client_id text unique,
-  external_email_id text unique,
-  created_at timestamptz not null default now()
-);
-
-alter table conversations enable row level security;
-alter table messages enable row level security;
--- 클라이언트에는 anon 직접 접근을 열지 않는다. Edge Function(service role)만 접근.
-```
-
-개인정보 동의와 보유기간 마이그레이션은 `conversations.privacy_consent_at`,
-`conversations.international_transfer_consent_at`, `conversations.privacy_notice_version` 컬럼을
-추가한다. 새 채팅 메시지는 두 동의와 현재 고지 버전이 있어야 함수가 저장한다. 매일 실행되는
-정리 함수는 마지막 메시지가 1년 넘게 지난 대화를 삭제한다. 이 마이그레이션은 로컬 코드에만
-있으며 적용 전까지 운영 동작이 바뀌지 않는다.
-
-## 배포와 답변 입력
-
-- 함수 배포: main CI(`deploy-chat.yml`)가 Supabase CLI로 배포한다. 사전 준비는 GitHub 레포 Secrets에 `SUPABASE_ACCESS_TOKEN`(Supabase 대시보드 Account Settings > Access Tokens에서 발급)을 등록하는 것뿐이다. 시크릿이 없으면 워크플로는 경고를 남기고 건너뛴다. 대시보드 에디터에 직접 붙여넣어 배포해도 된다.
-- 수동 답장 (1차): 대시보드 SQL Editor에서 실행.
-
-```sql
-insert into messages (conversation_id, role, body)
-select id, 'agent', '답장 내용'
-from conversations
-where email = 'visitor@example.com';
-```
-
-- 개인정보 삭제 요청: 요청자 확인 후 다음 SQL로 채팅과 이메일을 함께 삭제한다. 마이그레이션의 일일 정리 작업은 1년 비활성 대화도 자동 삭제한다.
-
-```sql
-delete from conversations
-where email = 'verified-visitor@example.com';
-```
-
-- 메일 알림 (2차): Resend API 키를 Edge Function 시크릿에 설정하면, 사용자 메시지가 사업자 메일로도 발송된다. 답장 메일의 인바운드 웹훅 수집은 추후 단계다.
+미검증: 운영 마이그레이션 적용, 운영 Resend 실제 발송, OTP 실전 흐름, cron 실행.
+실제 고객 상담 데이터는 없다는 사용자 확인이 있으나 삭제·초기화는 하지 않는다.

@@ -62,7 +62,7 @@ async function loadPolicy(language) {
     const emailRow = document.createElement('span');
     emailRow.append(`${policy.controller.emailLabel}: `);
     const emailLink = document.createElement('a');
-    emailLink.href = 'mailto:boyd@lianalabs.org';
+    emailLink.href = '/contact/';
     emailLink.textContent = 'boyd@lianalabs.org';
     emailRow.append(emailLink);
     controller.append(controllerTitle, controllerName, representative, address, emailRow);

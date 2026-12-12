@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../studio.css" />
     <link rel="stylesheet" href="../site-header.css" />
     <link rel="stylesheet" href="../site-footer.css" />
-    <script src="contact.js" defer></script>
+    <script type="module" src="contact.js"></script>
     <script src="/business-info.js" defer></script>
   </head>
   <body class="inquiry-page" id="top">
@@ -39,9 +39,9 @@
           A short description is enough. Tell us who needs it and what you’d like them to be able to
           do. We’ll reply by email.
         </p>
-        <a class="inquiry-email" href="mailto:boyd@lianalabs.org">
-          <span>Prefer email?</span>
-          <strong>boyd@lianalabs.org <span aria-hidden="true">↗</span></strong>
+        <a class="inquiry-email" href="#inquiry-form-title">
+          <span>Prefer to write directly?</span>
+          <strong>Use the form below <span aria-hidden="true">↗</span></strong>
         </a>
         <div class="inquiry-guidance">
           <h2>Helpful details</h2>
@@ -57,12 +57,7 @@
           <p class="inquiry-kicker">Start here</p>
           <h2 id="inquiry-form-title">Share a few details.</h2>
         </header>
-        <form
-          class="inquiry-form"
-          action="mailto:boyd@lianalabs.org"
-          method="post"
-          enctype="text/plain"
-        >
+        <form class="inquiry-form" id="contact-form" novalidate>
           <div class="inquiry-field">
             <label for="topic">What are you planning?</label>
             <select id="topic" name="topic" required>
@@ -116,21 +111,28 @@
             <span>
               I have read the
               <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer">Privacy Notice</a>
-              and consent to Liana Labs using these details to review and respond to my inquiry.
-              This page only prepares a draft; nothing is sent until I choose to send it in my email
-              app. My email provider and the recipient’s provider may process the message under
-              their own terms.
+              and consent to Liana Labs using these details to review and respond to my inquiry. The
+              form sends your details to Liana Labs through our secure web form; we reply by email.
             </span>
           </label>
+          <label class="inquiry-consent">
+            <input id="inquiry-transfer" name="transferConsent" type="checkbox" required />
+            <span>
+              I consent to processing by Supabase in Mumbai, India and, for email delivery, Resend
+              in the United States.
+            </span>
+          </label>
+          <label class="inquiry-honeypot" aria-hidden="true" hidden>
+            Leave this field blank
+            <input name="website" type="text" tabindex="-1" autocomplete="off" />
+          </label>
           <p class="inquiry-helper" id="send-help">
-            Your name, email, and project details are included in an email draft. Review it and
-            choose whether to send.
+            Your details are sent only to Liana Labs so we can reply. Nothing is posted publicly.
           </p>
           <div class="inquiry-actions">
             <button type="submit" aria-describedby="send-help">
-              Open email draft <span aria-hidden="true">↗</span>
+              Send inquiry <span aria-hidden="true">↗</span>
             </button>
-            <button type="button" class="inquiry-copy" hidden>Copy message</button>
           </div>
           <p class="inquiry-status" role="status"></p>
         </form>
@@ -165,7 +167,7 @@
                 <div>
                   <dt>Email</dt>
                   <dd>
-                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                    <a href="/contact/" data-business="email">boyd@lianalabs.org</a>
                   </dd>
                 </div>
               </dl>

@@ -17,7 +17,7 @@ for (const element of document.querySelectorAll('[data-business]')) {
   if (typeof value !== 'string') continue;
   element.textContent = value;
   if (field === 'email' && element instanceof HTMLAnchorElement) {
-    element.href = 'mailto:' + value;
+    element.href = '/contact/';
   }
 }
 `;

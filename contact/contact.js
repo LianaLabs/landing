@@ -1,10 +1,16 @@
-const form = /** @type {HTMLFormElement} */ (document.querySelector('.inquiry-form'));
-const copy = /** @type {HTMLButtonElement} */ (form.querySelector('.inquiry-copy'));
-const statusEl = /** @type {HTMLElement} */ (form.querySelector('.inquiry-status'));
-const replyInput = /** @type {HTMLInputElement} */ (form.querySelector('#reply'));
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../supabase-client.js';
 
+const PRIVACY_NOTICE_VERSION = '2026-12-12';
+
+const form = /** @type {HTMLFormElement} */ (document.querySelector('.inquiry-form'));
+const statusEl = /** @type {HTMLElement} */ (form.querySelector('.inquiry-status'));
+const submitButton = /** @type {HTMLButtonElement} */ (form.querySelector('button[type="submit"]'));
+const replyInput = /** @type {HTMLInputElement} */ (form.querySelector('#reply'));
 const topic = /** @type {HTMLSelectElement} */ (form.querySelector('#topic'));
 const messageInput = /** @type {HTMLTextAreaElement} */ (form.querySelector('#message'));
+const privacyConsent = /** @type {HTMLInputElement} */ (form.querySelector('#inquiry-consent'));
+const transferConsent = /** @type {HTMLInputElement} */ (form.querySelector('#inquiry-transfer'));
+
 const project = new URLSearchParams(location.search).get('project');
 const initialTopic = [...topic.options].find(option => option.dataset.project === project);
 if (initialTopic && !topic.value) topic.value = initialTopic.value;
@@ -32,44 +38,62 @@ replyInput.addEventListener('blur', () => {
   replyInput.value = replyInput.value.trim();
 });
 
-function draft() {
-  const values = new FormData(form);
-  /**
-   * @param {string} name
-   * @returns {string}
-   */
-  const text = name => String(values.get(name) ?? '').trim();
-  const message = [
-    `Project topic: ${text('topic')}`,
-    `Name or team: ${text('sender')}`,
-    `Reply email: ${text('reply')}`,
-    `Privacy notice: 2026-12-11; collection and use consent given at ${new Date().toISOString()}`,
-  ];
-  if (text('schedule')) message.push(`Target timing: ${text('schedule')}`);
-  message.push('', text('message'));
-  return { title: `[Liana Labs inquiry] ${text('topic')}`, body: message.join('\r\n') };
+let pendingSubmissionId = '';
+function submissionId() {
+  if (!pendingSubmissionId) pendingSubmissionId = crypto.randomUUID();
+  return pendingSubmissionId;
 }
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
-  const { title, body } = draft();
-  statusEl.textContent =
-    'Review the draft in your email app. If it doesn’t open, copy the message and send it by email.';
-  location.href = `mailto:boyd@lianalabs.org?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  if (!privacyConsent.checked) {
+    statusEl.textContent = 'Please read the Privacy Notice and consent before sending.';
+    privacyConsent.focus();
+    return;
+  }
+  if (!transferConsent.checked) {
+    statusEl.textContent = 'Please consent to the stated overseas data processing before sending.';
+    transferConsent.focus();
+    return;
+  }
+  const values = new FormData(form);
+  const text = (/** @type {string} */ name) => String(values.get(name) ?? '').trim();
+  submitButton.disabled = true;
+  statusEl.textContent = 'Sending…';
+  try {
+    const response = await fetch(`${SUPABASE_URL}/functions/v1/chat-inbox`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+      body: JSON.stringify({
+        action: 'contact_submit',
+        clientSubmissionId: submissionId(),
+        topic: text('topic'),
+        name: text('sender'),
+        replyEmail: text('reply'),
+        schedule: text('schedule') || null,
+        message: text('message'),
+        website: text('website'),
+        privacyConsent: true,
+        internationalTransferConsent: true,
+        privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
+        privacyConsentAt: new Date().toISOString(),
+        internationalTransferConsentAt: new Date().toISOString(),
+      }),
+    });
+    if (!response.ok) throw new Error(`send_failed_${response.status}`);
+    pendingSubmissionId = '';
+    form.reset();
+    updateExample();
+    statusEl.textContent = 'Thank you — your inquiry was received. We will reply by email.';
+  } catch {
+    statusEl.textContent =
+      'Sending failed. Your message is kept on this page — check your connection and try again.';
+  } finally {
+    submitButton.disabled = false;
+  }
 });
-
-if (navigator.clipboard?.writeText) {
-  copy.hidden = false;
-  copy.addEventListener('click', async () => {
-    if (!form.reportValidity()) return;
-    const { title, body } = draft();
-    try {
-      await navigator.clipboard.writeText(`${title}\r\n\r\n${body}`);
-      statusEl.textContent = 'Message copied. Use the email link above to send it.';
-    } catch {
-      statusEl.textContent =
-        'Couldn’t copy the message. Select the text to copy it or use the email link above.';
-    }
-  });
-}

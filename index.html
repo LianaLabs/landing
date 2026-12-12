@@ -102,6 +102,7 @@
                 <a class="action" href="/contact/">Discuss a project</a>
                 <a href="#work">See examples</a>
               </div>
+              <p class="hero-note">Consultation available in English and 한국어.</p>
             </div>
             <div class="studio-model" aria-hidden="true">
               <img src="studio-poster.webp" width="1400" height="1000" alt="" />
@@ -340,6 +341,64 @@
         </nav>
       </section>
 
+      <section class="services wrap" id="services" aria-labelledby="services-title">
+        <div class="services-heading">
+          <h2 id="services-title">Ways to work with us</h2>
+          <p>
+            Free tools you can use today, a public board for new tool ideas, and paid projects
+            scoped with you first. Final scope, cost and schedule are confirmed after a direct
+            consultation.
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <p class="eyebrow">Free · ready to use</p>
+            <h3>Existing browser tools</h3>
+            <p>QR codes, converters, text tools and more — running in your browser, no account.</p>
+            <a class="project-link" href="/tools/"
+              >Browse free tools <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Free · request</p>
+            <h3>Request a new free tool</h3>
+            <p>
+              Simple browser-only tools are reviewed on our public board. Your request text is
+              public; your email stays private.
+            </p>
+            <a class="project-link" href="/tools/requests/"
+              >Post a request <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Paid · custom tool</p>
+            <h3>Tools for your paperwork</h3>
+            <p>Built around your files and templates, like spreadsheet to PDF quotes.</p>
+            <p class="service-price-note">Final cost confirmed after consultation.</p>
+            <a class="project-link" href="/contact/?project=automation"
+              >Discuss a custom tool <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Paid · website</p>
+            <h3>Websites</h3>
+            <p>Portfolios, product pages and business sites that make your work easy to browse.</p>
+            <p class="service-price-note">Final cost confirmed after consultation.</p>
+            <a class="project-link" href="/contact/?project=website"
+              >Discuss a website <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Paid · app</p>
+            <h3>Web &amp; mobile apps</h3>
+            <p>Field notes, photos and locations kept in one record for your team.</p>
+            <p class="service-price-note">Final cost confirmed after consultation.</p>
+            <a class="project-link" href="/contact/?project=app"
+              >Discuss an app <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
       <section class="process" id="process" aria-labelledby="process-title">
         <div class="wrap process-body">
           <div>
@@ -400,8 +459,9 @@
           <details>
             <summary>How much will it cost, and how long will it take?</summary>
             <p>
-              That depends on the pages, features and systems involved. Share any deadline or budget
-              you have in mind. We’ll suggest a starting point and give you an estimate.
+              That depends on the pages, features and systems involved, so we confirm the final
+              scope, cost and schedule with you after a direct consultation. Share any deadline or
+              budget range you have in mind — “not sure yet” is fine too.
             </p>
           </details>
           <details>
@@ -440,7 +500,7 @@
               <button type="button" class="action-ghost" data-chat-open>Chat with us</button>
             </div>
             <p class="close-alt">
-              <a href="mailto:boyd@lianalabs.org">boyd@lianalabs.org</a>
+              <a href="/contact/">boyd@lianalabs.org</a>
               <button type="button" class="copy-email" data-copy-email>Copy email</button>
             </p>
           </div>
@@ -477,7 +537,7 @@
                 <div>
                   <dt>Email</dt>
                   <dd>
-                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                    <a href="/contact/" data-business="email">boyd@lianalabs.org</a>
                   </dd>
                 </div>
               </dl>
@@ -543,7 +603,6 @@
           stroke-linejoin="round"
         />
       </svg>
-      <span class="chat-badge" id="chatBadge" hidden>0</span>
     </button>
     <section class="chat-panel" id="chatPanel" hidden aria-labelledby="chatTitle">
       <h2 class="sr-only" id="chatTitle">Chat with Liana Labs</h2>
@@ -562,65 +621,18 @@
       </header>
       <div class="chat-meta" id="chatMeta" hidden>
         <span id="chatEmailLabel"></span>
-        <button type="button" id="chatChangeEmail">Change email</button>
+        <button type="button" id="chatReset">New consultation</button>
       </div>
       <div class="chat-body">
-        <form class="chat-email" id="chatEmailForm" novalidate>
-          <p class="chat-greeting">
-            Hi — what would you like to make? First, where should we reply?
-          </p>
-          <label for="chatEmail">Email address</label>
-          <input
-            id="chatEmail"
-            type="email"
-            autocomplete="email"
-            inputmode="email"
-            maxlength="254"
-            placeholder="you@example.com"
-            required
-          />
-          <label class="chat-consent">
-            <input id="chatPrivacyConsent" type="checkbox" required />
-            <span>
-              I consent to using my email and messages to provide chat support. Read the
-              <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer">Privacy Notice</a>.
-            </span>
-          </label>
-          <label class="chat-consent">
-            <input id="chatTransferConsent" type="checkbox" required />
-            <span>
-              I consent to processing by Supabase in Mumbai, India and, for chat email alerts,
-              Resend in the United States.
-            </span>
-          </label>
-          <p class="chat-error" id="chatEmailError" role="alert" hidden></p>
-          <button type="submit" class="action chat-start">Start chat</button>
-        </form>
-        <div class="chat-main" id="chatMain" hidden>
-          <div
-            class="chat-messages"
-            id="chatMessages"
-            tabindex="0"
-            aria-live="polite"
-            aria-label="Conversation"
-          ></div>
-          <form class="chat-input-row" id="chatSendForm">
-            <label class="sr-only" for="chatText">Message</label>
-            <input id="chatText" type="text" placeholder="Write a message…" autocomplete="off" />
-            <button type="submit" class="chat-send" aria-label="Send message">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-          </form>
-          <p class="chat-helper" id="chatHelper"></p>
-        </div>
+        <div
+          class="chat-messages"
+          id="chatMessages"
+          tabindex="0"
+          aria-live="polite"
+          aria-label="Conversation"
+        ></div>
+        <div class="chat-flow" id="chatFlow"></div>
+        <p class="chat-helper" id="chatHelper"></p>
       </div>
     </section>
   </body>

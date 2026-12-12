@@ -14,6 +14,7 @@ const siteScripts = new Set([
   'studio.js',
   'studio-scene.js',
   'chat.js',
+  'service-data.js',
   'supabase-client.js',
   'public-cache.js',
 ]);

@@ -21,7 +21,65 @@ const replyCount = /** @type {HTMLElement} */ (document.getElementById('reply-co
 const replyForm = /** @type {HTMLFormElement} */ (document.getElementById('reply-form'));
 const replyFormStatus = /** @type {HTMLElement} */ (document.getElementById('reply-form-status'));
 const backButton = /** @type {HTMLButtonElement} */ (document.getElementById('back-to-requests'));
+const searchInput = /** @type {HTMLInputElement} */ (document.getElementById('request-search'));
+const similarBox = /** @type {HTMLElement} */ (document.getElementById('similar-requests'));
+const similarList = /** @type {HTMLElement} */ (document.getElementById('similar-list'));
+const empathyBtn = /** @type {HTMLButtonElement} */ (document.getElementById('empathy-btn'));
+const empathyCountEl = /** @type {HTMLElement} */ (document.getElementById('empathy-count'));
+const empathyLabel = /** @type {HTMLElement} */ (document.getElementById('empathy-label'));
+const threadToolLink = /** @type {HTMLElement} */ (document.getElementById('thread-tool-link'));
 let selectedRequestId = '';
+let lastRequests = [];
+let currentEmpathyCount = 0;
+
+const VISITOR_KEY = 'liana.visitorId';
+const EMPATHY_KEY = 'liana.empathy.v1';
+function visitorId() {
+  try {
+    let id = localStorage.getItem(VISITOR_KEY);
+    if (!id || !/^[0-9a-f-]{36}$/iu.test(id)) {
+      id = crypto.randomUUID();
+      localStorage.setItem(VISITOR_KEY, id);
+    }
+    return id;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
+function reactedIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EMPATHY_KEY) ?? '[]');
+    return new Set(Array.isArray(raw) ? raw.filter(entry => typeof entry === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+function markReacted(requestId) {
+  try {
+    const ids = reactedIds();
+    ids.add(requestId);
+    localStorage.setItem(EMPATHY_KEY, JSON.stringify([...ids]));
+  } catch {
+    // Storage unavailable: the server still dedupes by visitor hash.
+  }
+}
+
+const STATUS_LABELS = {
+  reviewing: 'Under review',
+  planned: 'Planned',
+  done: 'Done',
+  unavailable: 'Not possible',
+};
+function statusLabel(request) {
+  const status = typeof request.status === 'string' ? request.status : 'reviewing';
+  return STATUS_LABELS[status] ?? STATUS_LABELS.reviewing;
+}
+function getRelationCount(request, field) {
+  const relation = request[field];
+  return Array.isArray(relation) && Number.isFinite(Number(relation[0]?.count))
+    ? Number(relation[0].count)
+    : 0;
+}
 const requestListCacheKey = 'tool-requests:list';
 const requestCacheTtlMs = 30 * 1000;
 const requestCacheOptions = { ttlMs: requestCacheTtlMs, staleMs: 24 * 60 * 60 * 1000 };
@@ -73,23 +131,41 @@ function createRequestCard(request) {
   const replies = document.createElement('span');
   const count = getReplyCount(request);
   replies.textContent = `${count} ${count === 1 ? 'reply' : 'replies'}`;
-  meta.append(author, date, replies);
+  const status = document.createElement('span');
+  status.className = `request-status request-status--${request.status === 'done' ? 'done' : 'open'}`;
+  status.textContent = statusLabel(request);
+  const empathy = document.createElement('span');
+  empathy.textContent = `♥ ${getRelationCount(request, 'tool_request_empathy')}`;
+  meta.append(author, date, replies, status, empathy);
   card.append(title, excerpt, meta);
   card.addEventListener('click', () => void loadThread(request.id, true));
   return card;
 }
 
 function renderRequests(requests) {
+  lastRequests = requests;
+  const query = searchInput.value.trim().toLowerCase();
+  const visible = query
+    ? requests.filter(request =>
+        [request.title, request.body, request.author_name]
+          .filter(Boolean)
+          .some(field => String(field).toLowerCase().includes(query)),
+      )
+    : requests;
   requestList.replaceChildren();
-  requestCount.textContent = `${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`;
-  if (requests.length === 0) {
+  requestCount.textContent = query
+    ? `${visible.length} of ${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`
+    : `${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`;
+  if (visible.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'request-empty-state';
-    empty.textContent = 'No requests yet. Add the first idea to start the board.';
+    empty.textContent = query
+      ? 'No requests match your search. Try another keyword.'
+      : 'No requests yet. Add the first idea to start the board.';
     requestList.append(empty);
     return;
   }
-  for (const request of requests) requestList.append(createRequestCard(request));
+  for (const request of visible) requestList.append(createRequestCard(request));
 }
 
 async function loadRequests(forceRefresh = false) {
@@ -168,7 +244,27 @@ function renderThread(request, focusHeading = false) {
   thread.hidden = false;
   threadTitle.textContent = request.title;
   threadMeta.textContent = `Posted by ${request.author_name} · ${formatDate(request.created_at)}`;
+  const statusBadge = document.createElement('span');
+  statusBadge.className = 'request-status';
+  statusBadge.textContent = statusLabel(request);
+  threadMeta.append(document.createTextNode(' · '), statusBadge);
   threadBody.textContent = request.body;
+  threadToolLink.replaceChildren();
+  if (request.status === 'done' && typeof request.tool_url === 'string' && request.tool_url) {
+    const link = document.createElement('a');
+    link.href = request.tool_url;
+    link.textContent = 'Open the finished tool ↗';
+    threadToolLink.append(link);
+    threadToolLink.hidden = false;
+  } else {
+    threadToolLink.hidden = true;
+  }
+  currentEmpathyCount = getRelationCount(request, 'tool_request_empathy');
+  const reacted = reactedIds().has(request.id);
+  empathyBtn.setAttribute('aria-pressed', String(reacted));
+  empathyBtn.disabled = reacted;
+  empathyLabel.textContent = reacted ? 'Empathized' : 'Empathize';
+  empathyCountEl.textContent = `(${currentEmpathyCount})`;
   const replies = Array.isArray(request.tool_request_replies) ? request.tool_request_replies : [];
   replyCount.textContent = `${replies.length} ${replies.length === 1 ? 'reply' : 'replies'}`;
   repliesList.replaceChildren();
@@ -337,6 +433,81 @@ replyForm.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
+empathyBtn.addEventListener('click', async () => {
+  if (!selectedRequestId || empathyBtn.disabled) return;
+  empathyBtn.disabled = true;
+  try {
+    const data = await callSupabaseFunction('public-content', {
+      method: 'POST',
+      body: { action: 'empathize', requestId: selectedRequestId, visitorId: visitorId() },
+    });
+    currentEmpathyCount = Number(data?.count) || currentEmpathyCount;
+    empathyCountEl.textContent = `(${currentEmpathyCount})`;
+    if (data?.reacted === true) {
+      markReacted(selectedRequestId);
+      empathyBtn.setAttribute('aria-pressed', 'true');
+      empathyLabel.textContent = 'Empathized';
+    } else {
+      empathyBtn.disabled = false;
+    }
+    removePublicCache(requestListCacheKey);
+    removePublicCache(requestThreadCacheKey(selectedRequestId));
+  } catch (error) {
+    empathyBtn.disabled = false;
+    setStatus(
+      boardStatus,
+      error instanceof Error && error.message === 'rate_limited'
+        ? 'Please wait before empathizing again.'
+        : 'Empathy was not recorded. Try again.',
+      'error',
+    );
+  }
+});
+
+searchInput.addEventListener('input', () => renderRequests(lastRequests));
+
+const titleInput = /** @type {HTMLInputElement} */ (document.getElementById('request-title'));
+const bodyInput = /** @type {HTMLTextAreaElement} */ (document.getElementById('request-body'));
+let similarTimer = 0;
+function checkSimilar() {
+  const text = `${titleInput.value} ${bodyInput.value}`.toLowerCase();
+  const words = text.split(/[^a-z0-9가-힣]+/iu).filter(word => word.length >= 3);
+  similarList.replaceChildren();
+  if (words.length === 0 || lastRequests.length === 0) {
+    similarBox.hidden = true;
+    return;
+  }
+  const matches = lastRequests
+    .map(request => {
+      const haystack = `${request.title} ${request.body}`.toLowerCase();
+      const score = words.filter(word => haystack.includes(word)).length;
+      return { request, score };
+    })
+    .filter(entry => entry.score >= 2)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+  if (matches.length === 0) {
+    similarBox.hidden = true;
+    return;
+  }
+  for (const { request } of matches) {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = request.title;
+    button.addEventListener('click', () => void loadThread(request.id, true));
+    item.append(button);
+    similarList.append(item);
+  }
+  similarBox.hidden = false;
+}
+for (const input of [titleInput, bodyInput]) {
+  input.addEventListener('input', () => {
+    clearTimeout(similarTimer);
+    similarTimer = setTimeout(checkSimilar, 300);
+  });
+}
 
 refreshButton.addEventListener('click', () => void loadRequests(true));
 backButton.addEventListener('click', () => {

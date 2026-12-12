@@ -8,7 +8,16 @@
 // .taste-skill/browser-check/ (local verification output, not committed).
 // Chrome location: $CHROME_PATH, else the macOS app path, else PATH lookup.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  accessSync,
+  constants,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -29,26 +38,64 @@ const chromeCandidates = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   'google-chrome',
   'chromium',
+  'chromium-browser',
 ].filter(Boolean);
-const chromePath = chromeCandidates.find(candidate =>
-  candidate.includes('/') ? existsSync(candidate) : true,
-);
-if (!chromePath) throw new Error('Chrome not found (set CHROME_PATH)');
+
+// Resolve bare names against PATH so a machine with only `chromium` does
+// not fail with ENOENT on a guessed `google-chrome` (Codex P2 on PR #9).
+function resolveChromeCandidates(candidates) {
+  const resolved = [];
+  const pathDirs = (process.env.PATH ?? '').split(path.delimiter).filter(Boolean);
+  for (const candidate of candidates) {
+    if (candidate.includes('/')) {
+      if (existsSync(candidate)) resolved.push(candidate);
+      continue;
+    }
+    for (const dir of pathDirs) {
+      const fullPath = path.join(dir, candidate);
+      try {
+        accessSync(fullPath, constants.X_OK);
+        resolved.push(fullPath);
+        break;
+      } catch {
+        // Not in this PATH entry; keep looking.
+      }
+    }
+  }
+  return [...new Set(resolved)];
+}
+
+const chromePaths = resolveChromeCandidates(chromeCandidates);
+if (chromePaths.length === 0) throw new Error('Chrome not found (set CHROME_PATH)');
 
 const profileDir = mkdtempSync(path.join(shotsDir, 'profile-'));
-const browser = spawn(
-  chromePath,
-  [
+async function launchBrowser(candidatePaths) {
+  const args = [
     '--headless=new',
     '--no-first-run',
     '--enable-unsafe-swiftshader',
     '--use-angle=swiftshader',
-    `--remote-debugging-port=0`,
+    '--remote-debugging-port=0',
     `--user-data-dir=${profileDir}`,
     'about:blank',
-  ],
-  { stdio: 'ignore' },
-);
+  ];
+  let lastError = null;
+  for (const candidatePath of candidatePaths) {
+    const proc = spawn(candidatePath, args, { stdio: 'ignore' });
+    try {
+      await new Promise((resolve, reject) => {
+        proc.once('spawn', resolve);
+        proc.once('error', reject);
+      });
+      return proc;
+    } catch (error) {
+      lastError = error;
+      proc.kill();
+    }
+  }
+  throw lastError ?? new Error('Chrome launch failed');
+}
+const browser = await launchBrowser(chromePaths);
 
 try {
   const base = `http://localhost:${port}`;
@@ -172,6 +219,84 @@ try {
   await call('Page.navigate', { url: `${base}/contact/?project=invalid` });
   await sleep(800);
   await check("!document.querySelector('#topic').value");
+  // Contact is a web submission now: no mailto anywhere on the page.
+  await check('document.querySelectorAll(\'a[href^="mailto:"]\').length===0');
+  await check(
+    "document.querySelector('#contact-form')?.getAttribute('action')!=='mailto:boyd@lianalabs.org'",
+  );
+
+  // Guided consultation (chat off-line path): backend chat-inbox is mocked
+  // to 503 so the flow stays local and submit fails with contents kept.
+  await call('Page.navigate', { url: `${base}/` });
+  await sleep(1500);
+  await evaluate(`document.getElementById('chatTeaserClose')?.click()`);
+  await evaluate(`
+    window.__chatCalls = 0;
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input.url;
+      if (String(url).includes('chat-inbox')) {
+        window.__chatCalls += 1;
+        return new Response(JSON.stringify({ error: 'service_unavailable' }), { status: 503, headers: { 'Content-Type': 'application/json' } });
+      }
+      return originalFetch(input, init);
+    };
+  `);
+  await evaluate("document.getElementById('chatFab').click()");
+  await sleep(400);
+  // Uniform restore guidance is shown before any email is entered.
+  await check(
+    "/Load a previous consultation/.test(document.getElementById('chatFlow').textContent)",
+  );
+  await evaluate(`
+    document.getElementById('chatFlowEmail').value = 'tester@example.com';
+  `);
+  await evaluate(
+    "[...document.querySelectorAll('#chatFlow input[type=checkbox]')].forEach(box => { box.checked = true; });",
+  );
+  await evaluate("document.querySelector('#chatFlow form').requestSubmit()");
+  await sleep(500);
+  await check("/한국어/.test(document.getElementById('chatFlow').textContent)");
+  await evaluate(`
+    [...document.querySelectorAll('#chatFlow .flow-option')].find(b => b.textContent.includes('한국어')).click();
+  `);
+  await sleep(400);
+  await check("/유료 맞춤 업무 도구/.test(document.getElementById('chatFlow').textContent)");
+  await evaluate(`
+    [...document.querySelectorAll('#chatFlow .flow-option')].find(b => b.textContent.includes('유료 맞춤')).click();
+  `);
+  await sleep(400);
+  await check("/아직 모르겠어요/.test(document.getElementById('chatFlow').textContent)");
+  await evaluate(`
+    [...document.querySelectorAll('#chatFlow .flow-option')].find(b => b.textContent.includes('아직 모르겠어요')).click();
+  `);
+  await sleep(400);
+  await evaluate("document.querySelectorAll('#chatFlow .flow-option')[0].click()");
+  await sleep(400);
+  await check("/Liana Labs로 보내기/.test(document.getElementById('chatFlow').textContent)");
+  await check("/tester@example.com/.test(document.getElementById('chatFlow').textContent)");
+  await evaluate("document.querySelector('#chatFlow form').requestSubmit()");
+  await sleep(900);
+  await check("/보내지 못했어요/.test(document.getElementById('chatFlow').textContent)");
+  await check("/tester@example.com/.test(document.getElementById('chatFlow').textContent)");
+  await check('window.__chatCalls>0');
+
+  // Request board: search field + similar-request box exist; filtering to a
+  // nonsense keyword yields the empty state (or the unavailable state).
+  await call('Page.navigate', { url: `${base}/tools/requests/` });
+  await sleep(2500);
+  await check("document.getElementById('request-search')!==null");
+  await check("document.getElementById('similar-requests')!==null");
+  await check("document.getElementById('empathy-btn')!==null");
+  await evaluate(`
+    const input = document.getElementById('request-search');
+    input.value = 'zzz-no-such-request-xyz';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  `);
+  await sleep(400);
+  await check(
+    "/No requests match|could not load|temporarily unavailable|No requests yet/.test(document.getElementById('request-list').textContent)",
+  );
 
   ws.close();
   console.log(`Browser check passed (${shotsDir})`);

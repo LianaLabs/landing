@@ -251,6 +251,104 @@ kbd {
   background: #314a3d;
 }
 
+.tool-cta--secondary {
+  margin-left: 10px;
+  background: transparent;
+  color: var(--tool-forest);
+}
+
+.tool-cta--secondary:hover {
+  background: var(--tool-panel);
+}
+
+.request-search {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.request-search input {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--request-line, #cbd3c8);
+  border-radius: 6px;
+  background: var(--request-paper, #fffdf6);
+  font: inherit;
+  font-weight: 400;
+}
+
+.request-similar {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--request-line, #cbd3c8);
+  border-radius: 6px;
+  background: var(--request-paper, #fffdf6);
+  font-size: 14px;
+}
+
+.request-similar ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.request-similar button {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--request-blue-dark, var(--tool-forest));
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.request-status {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2ea;
+  color: var(--tool-forest);
+  font-size: 12px;
+  font-weight: 650;
+  vertical-align: middle;
+}
+
+.request-status--done {
+  background: #dcebe0;
+}
+
+.request-empathy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1px solid var(--request-line, #cbd3c8);
+  border-radius: 999px;
+  background: var(--request-paper, #fffdf6);
+  color: var(--tool-forest);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.request-empathy[aria-pressed='true'] {
+  background: var(--tool-forest);
+  color: var(--tool-panel);
+  cursor: default;
+}
+
+.request-empathy:disabled {
+  opacity: 0.75;
+}
+
 .catalog-section {
   height: auto;
   min-height: 100svh;

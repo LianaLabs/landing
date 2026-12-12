@@ -170,6 +170,11 @@
                     aria-describedby="request-privacy-note"
                   ></textarea>
                 </label>
+                <div class="request-similar" id="similar-requests" hidden>
+                  <strong>Similar requests already on the board</strong>
+                  <p>Check these first — yours may already exist.</p>
+                  <ul id="similar-list"></ul>
+                </div>
                 <label class="request-honeypot" aria-hidden="true">
                   Leave this field blank
                   <input name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -305,6 +310,18 @@
           </p>
           <div class="request-board-feed-layout">
             <div class="request-list-column">
+              <div class="request-search-field">
+                <label class="request-search" for="request-search">
+                  <span>Search requests</span>
+                  <input
+                    id="request-search"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Search by keyword, title or name"
+                    aria-controls="request-list"
+                  />
+                </label>
+              </div>
               <div class="request-list-meta">
                 <span id="request-count" class="request-count">Loading…</span>
               </div>
@@ -338,6 +355,11 @@
               <h3 id="thread-title"></h3>
               <p class="request-thread-meta" id="thread-meta"></p>
               <p class="request-thread-body" id="thread-body"></p>
+              <p id="thread-tool-link" hidden></p>
+              <button class="request-empathy" id="empathy-btn" type="button" aria-pressed="false">
+                <span aria-hidden="true">♥</span> <span id="empathy-label">Empathize</span>
+                <span id="empathy-count">(0)</span>
+              </button>
               <div class="request-replies-heading">
                 <h4>Replies</h4>
                 <span id="reply-count"></span>
@@ -410,7 +432,7 @@
                 <div>
                   <dt>Email</dt>
                   <dd>
-                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
+                    <a href="/contact/" data-business="email">boyd@lianalabs.org</a>
                   </dd>
                 </div>
               </dl>

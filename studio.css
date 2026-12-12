@@ -1341,6 +1341,201 @@ td:last-child {
   color: var(--muted);
   font-size: 12.5px;
 }
+.flow-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.flow-form label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.flow-form input,
+.flow-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #a7b4a7;
+  border-radius: 8px;
+  background: #fdfcf7;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.flow-form textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.flow-form input:focus,
+.flow-form textarea:focus {
+  border-color: var(--forest);
+  outline: 2px solid var(--sage);
+  outline-offset: 0;
+}
+.flow-consent {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.flow-consent input {
+  width: 17px;
+  min-height: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--forest);
+}
+.flow-consent a {
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.flow-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.flow-option {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--forest);
+  border-radius: 10px;
+  background: #fffdf5;
+  color: var(--forest);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.flow-option:hover {
+  background: var(--sage);
+}
+.flow-option[aria-pressed='true'] {
+  background: var(--forest);
+  color: var(--paper);
+}
+.flow-option small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.flow-back {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--forest);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.flow-summary {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf5;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flow-restore {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+.flow-restore-toggle {
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--forest);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hero-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.services {
+  padding: 84px 0 12px;
+}
+.services-heading {
+  max-width: 640px;
+  margin-bottom: 34px;
+}
+.services-heading h2 {
+  margin-bottom: 12px;
+}
+.services-heading p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.service-card {
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffdf5;
+}
+.service-card h3 {
+  margin: 10px 0 10px;
+  font-size: 21px;
+}
+.service-card p {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.service-card .service-price-note {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.service-card .project-link {
+  display: inline-block;
+  margin-top: 14px;
+}
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 900px) {
   .wrap {
