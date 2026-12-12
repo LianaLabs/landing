@@ -9,8 +9,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 // Root JS is copied only for the site's own scripts; tooling configs
 // (eslint.config.js, ...) must not leak into the deployable output.
-const siteFilePattern = /\.(?:css|html|mp4|pdf|png|webp)$/;
-const siteScripts = new Set(['studio.js', 'chat.js', 'supabase-client.js', 'public-cache.js']);
+const siteFilePattern = /\.(?:css|glb|html|mp4|pdf|png|webp)$/;
+const siteScripts = new Set([
+  'studio.js',
+  'studio-scene.js',
+  'chat.js',
+  'supabase-client.js',
+  'public-cache.js',
+]);
 
 async function exists(target) {
   try {
@@ -121,8 +127,11 @@ await writeFile(
 );
 copied += 1;
 
-if (!(await exists(path.join(dist, 'index.html')))) {
-  throw new Error('dist/index.html is missing after build');
+// The model is fetched by script, outside the HTML link check below.
+for (const required of ['index.html', 'studio.glb']) {
+  if (!(await exists(path.join(dist, required)))) {
+    throw new Error(`dist/${required} is missing after build`);
+  }
 }
 
 const seoResult = await generateSeoFiles(root, dist);

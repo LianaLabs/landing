@@ -3,6 +3,31 @@ const copy = /** @type {HTMLButtonElement} */ (form.querySelector('.inquiry-copy
 const statusEl = /** @type {HTMLElement} */ (form.querySelector('.inquiry-status'));
 const replyInput = /** @type {HTMLInputElement} */ (form.querySelector('#reply'));
 
+const topic = /** @type {HTMLSelectElement} */ (form.querySelector('#topic'));
+const messageInput = /** @type {HTMLTextAreaElement} */ (form.querySelector('#message'));
+const project = new URLSearchParams(location.search).get('project');
+const initialTopic = [...topic.options].find(option => option.dataset.project === project);
+if (initialTopic && !topic.value) topic.value = initialTopic.value;
+
+const defaultExample = messageInput.placeholder;
+function updateExample() {
+  const selected = topic.selectedOptions[0]?.dataset.project;
+  if (selected === 'app') {
+    messageInput.placeholder =
+      'For example, our team needs to record photos and notes at each site visit.';
+  } else if (selected === 'automation') {
+    messageInput.placeholder =
+      'For example, we copy prices from a spreadsheet into every quote. Could we automate that?';
+  } else {
+    messageInput.placeholder =
+      selected === 'website'
+        ? defaultExample
+        : 'Tell us what you do today and what you’d like to change.';
+  }
+}
+topic.addEventListener('change', updateExample);
+updateExample();
+
 replyInput.addEventListener('blur', () => {
   replyInput.value = replyInput.value.trim();
 });
