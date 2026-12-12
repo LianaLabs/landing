@@ -152,7 +152,7 @@ interface SessionRow {
   id: string;
   email: string | null;
   locale: string | null;
-  status: string;
+  keyHash: string;
   expires_at: string;
 }
 
@@ -183,13 +183,17 @@ Deno.serve(async req => {
     return { ok: response.ok, status: response.status, data };
   }
 
-  async function sendOperatorMail(subject: string, text: string) {
+  async function sendOperatorMail(submissionId: string, subject: string, text: string) {
     const apiKey = Deno.env.get('RESEND_API_KEY');
     if (!apiKey) return false;
     try {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          'Idempotency-Key': `inbox/${submissionId}`,
+        },
         body: JSON.stringify({
           from: Deno.env.get('RESEND_FROM') ?? 'Liana Labs <onboarding@resend.dev>',
           to: [Deno.env.get('CHAT_INBOX_TO') ?? 'boyd@lianalabs.org'],
@@ -230,24 +234,15 @@ Deno.serve(async req => {
     }
   }
 
-  async function rateLimited(actorHash: string, action: string, limit: number) {
-    await db(
-      `public_action_events?created_at=lt.${encodeURIComponent(new Date(Date.now() - 24 * 3600_000).toISOString())}`,
-      { method: 'DELETE', headers: { Prefer: 'return=minimal' } },
-    ).catch(() => null);
-    const recent = await db(
-      `public_action_events?actor_hash=eq.${actorHash}&action=eq.${action}&created_at=gte.${encodeURIComponent(new Date(Date.now() - 3600_000).toISOString())}&select=id`,
-    );
-    const count = Array.isArray(recent.data) ? recent.data.length : 0;
-    return count >= limit;
-  }
-
-  async function recordEvent(actorHash: string, action: string) {
-    await db('public_action_events', {
+  async function reserveAction(action: 'session' | 'otp' | 'contact') {
+    const result = await db('rpc/reserve_consultation_action', {
       method: 'POST',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ actor_hash: actorHash, action }),
+      body: JSON.stringify({
+        p_actor_hash: await hmac(serviceKey, `ip:${clientIp(req)}`),
+        p_action: action,
+      }),
     });
+    return result.ok && result.data === true;
   }
 
   async function sessionFromKey(): Promise<SessionRow | null> {
@@ -255,17 +250,18 @@ Deno.serve(async req => {
     if (!key || key.length > 128) return null;
     const hash = await sha256Hex(key);
     const result = await db(
-      `consultation_sessions?access_key_hash=eq.${hash}&select=id,email,locale,status,expires_at&limit=1`,
+      `consultation_sessions?access_key_hash=eq.${hash}&select=id,email,locale,expires_at&limit=1`,
     );
     const row = Array.isArray(result.data) ? result.data[0] : null;
     if (!isRecord(row) || typeof row.id !== 'string') return null;
-    if (typeof row.expires_at === 'string' && Date.parse(row.expires_at) < Date.now()) return null;
+    if (typeof row.expires_at !== 'string' || !(Date.parse(row.expires_at) > Date.now()))
+      return null;
     return {
       id: row.id,
       email: typeof row.email === 'string' ? row.email : null,
       locale: typeof row.locale === 'string' ? row.locale : null,
-      status: typeof row.status === 'string' ? row.status : 'open',
-      expires_at: typeof row.expires_at === 'string' ? row.expires_at : '',
+      keyHash: hash,
+      expires_at: row.expires_at,
     };
   }
 
@@ -295,8 +291,7 @@ Deno.serve(async req => {
     if (!validEmail(payload.email) || !consentTimesValid(payload)) {
       return json(req, { error: 'invalid_request' }, 400);
     }
-    const actorHash = await hmac(serviceKey, `ip:${clientIp(req)}`);
-    if (await rateLimited(actorHash, 'session', 20)) {
+    if (!(await reserveAction('session'))) {
       return json(req, { error: 'rate_limited' }, 429, { 'Retry-After': '3600' });
     }
     const accessKey = newAccessKey();
@@ -314,7 +309,6 @@ Deno.serve(async req => {
       console.error('chat-inbox: session_start failed', inserted.status);
       return json(req, { error: 'service_unavailable' }, 503);
     }
-    await recordEvent(actorHash, 'session');
     return json(req, { sessionId: row.id, accessKey, expiresAt: row.expires_at }, 201);
   }
 
@@ -336,74 +330,42 @@ Deno.serve(async req => {
           (e.role === 'user' || e.role === 'agent' || e.role === 'system'),
       )
       .map(e => ({
-        session_id: session.id,
         client_id: e.clientId as string,
         role: e.role as string,
         kind: e.kind === 'step' || e.kind === 'answer' || e.kind === 'system' ? e.kind : 'note',
         body: (e.text as string).trim(),
       }));
-    if (rows.length === 0) return json(req, { error: 'invalid_request' }, 400);
-    const inserted = await db('consultation_messages?select=id', {
+    if (!rows.length || rows.length !== events.length)
+      return json(req, { error: 'invalid_request' }, 400);
+    const result = await db('rpc/save_consultation_flow', {
       method: 'POST',
-      headers: { Prefer: 'resolution=ignore-duplicates,return=representation' },
-      body: JSON.stringify(rows),
-    });
-    if (!inserted.ok) {
-      console.error('chat-inbox: flow_save failed', inserted.status);
-      return json(req, { error: 'service_unavailable' }, 503);
-    }
-    const nextExpiry =
-      session.status === 'submitted'
-        ? session.expires_at
-        : new Date(Date.now() + 7 * 24 * 3600_000).toISOString();
-    await db(`consultation_sessions?id=eq.${session.id}`, {
-      method: 'PATCH',
-      headers: { Prefer: 'return=minimal' },
       body: JSON.stringify({
-        last_activity_at: new Date().toISOString(),
-        expires_at: nextExpiry,
-        locale:
-          payload.locale === 'ko' || payload.locale === 'en' ? payload.locale : session.locale,
+        p_key_hash: session.keyHash,
+        p_locale: payload.locale === 'ko' || payload.locale === 'en' ? payload.locale : null,
+        p_events: rows,
       }),
     });
-    return json(req, { saved: Array.isArray(inserted.data) ? inserted.data.length : 0 });
+    if (!result.ok) return json(req, { error: 'service_unavailable' }, 503);
+    if (!isRecord(result.data)) return json(req, { error: 'unauthorized' }, 401);
+    return json(req, result.data);
   }
 
   // --- otp_request (uniform response: no existence leak) -------------------
   if (payload.action === 'otp_request') {
     if (!validEmail(payload.email)) return json(req, { accepted: true }, 202);
     const email = payload.email.trim().toLowerCase();
-    const actorHash = await hmac(serviceKey, `ip:${clientIp(req)}`);
-    if (await rateLimited(actorHash, 'otp', 10)) {
+    if (!(await reserveAction('otp'))) {
       return json(req, { accepted: true }, 202);
     }
-    const recent = await db(
-      `consultation_otps?email=eq.${encodeURIComponent(email)}&created_at=gte.${encodeURIComponent(new Date(Date.now() - 3600_000).toISOString())}&select=id`,
-    );
-    const recentCount = Array.isArray(recent.data) ? recent.data.length : 0;
-    if (recentCount >= 3) return json(req, { accepted: true }, 202);
-
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    const codeHash = await hmac(serviceKey, `otp:${email}:${code}`);
-    await db(`consultation_otps?email=eq.${encodeURIComponent(email)}&consumed_at=is.null`, {
-      method: 'PATCH',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ consumed_at: new Date().toISOString() }),
-    });
-    const inserted = await db('consultation_otps?select=id', {
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    const inserted = await db('rpc/issue_consultation_otp', {
       method: 'POST',
-      headers: { Prefer: 'return=representation' },
       body: JSON.stringify({
-        email,
-        code_hash: codeHash,
-        expires_at: new Date(Date.now() + 5 * 60_000).toISOString(),
+        p_email: email,
+        p_code_hash: await hmac(serviceKey, `otp:${email}:${code}`),
       }),
     });
-    if (!inserted.ok) {
-      console.error('chat-inbox: otp store failed', inserted.status);
-      return json(req, { accepted: true }, 202);
-    }
-    await recordEvent(actorHash, 'otp');
+    if (!inserted.ok || inserted.data !== true) return json(req, { accepted: true }, 202);
     await sendOtpMail(email, code);
     return json(req, { accepted: true }, 202);
   }
@@ -413,14 +375,12 @@ Deno.serve(async req => {
     const session = await sessionFromKey();
     const email = validEmail(payload.email) ? payload.email.trim().toLowerCase() : '';
     const code = typeof payload.code === 'string' ? payload.code.trim() : '';
-    if (!session || !email || !/^\d{6}$/u.test(code)) {
+    if (!session || !email || session.email !== email || !/^\d{6}$/u.test(code)) {
       return json(req, { error: 'invalid_code' }, 400);
     }
-    const actorHash = await hmac(serviceKey, `ip:${clientIp(req)}`);
-    if (await rateLimited(actorHash, 'otp', 10)) {
+    if (!(await reserveAction('otp'))) {
       return json(req, { error: 'invalid_code' }, 400);
     }
-    await recordEvent(actorHash, 'otp');
     // Attempt counting + one-time consumption happen atomically in the RPC
     // (row lock + advisory lock), so concurrent verifies cannot bypass the
     // 5-attempt limit the way separate check/patch requests could.
@@ -438,42 +398,24 @@ Deno.serve(async req => {
       return json(req, { error: 'invalid_code' }, 400);
     }
 
+    const accessKey = newAccessKey();
     const merged = await db('rpc/merge_consultation_sessions', {
       method: 'POST',
-      body: JSON.stringify({ p_current_session: session.id, p_email: email }),
-    });
-    if (!merged.ok) {
-      console.error('chat-inbox: merge failed', merged.status);
-      return json(req, { error: 'service_unavailable' }, 503);
-    }
-    const accessKey = newAccessKey();
-    const linked = await db(`consultation_sessions?id=eq.${session.id}`, {
-      method: 'PATCH',
-      headers: { Prefer: 'return=representation' },
       body: JSON.stringify({
-        access_key_hash: await sha256Hex(accessKey),
-        email,
-        email_verified_at: new Date().toISOString(),
-        expires_at:
-          session.status === 'submitted'
-            ? session.expires_at
-            : new Date(Date.now() + 7 * 24 * 3600_000).toISOString(),
+        p_key_hash: session.keyHash,
+        p_email: email,
+        p_new_key_hash: await sha256Hex(accessKey),
       }),
     });
-    const linkedRow = Array.isArray(linked.data) ? linked.data[0] : null;
-    if (!linked.ok || !isRecord(linkedRow)) {
-      console.error('chat-inbox: otp link failed', linked.status);
+    if (!merged.ok || !isRecord(merged.data) || !Array.isArray(merged.data.messages)) {
       return json(req, { error: 'service_unavailable' }, 503);
     }
-    const messages = await db(
-      `consultation_messages?session_id=eq.${session.id}&order=created_at.asc&select=id,client_id,role,kind,body,created_at`,
-    );
-    const rows = Array.isArray(messages.data) ? messages.data : [];
+    const rows = merged.data.messages;
     return json(req, {
       sessionId: session.id,
       accessKey,
-      expiresAt: linkedRow.expires_at,
-      merged: typeof merged.data === 'number' ? merged.data : 0,
+      expiresAt: merged.data.expiresAt,
+      merged: merged.data.merged,
       messages: rows.map(row => {
         const r = isRecord(row) ? row : {};
         return {
@@ -497,49 +439,68 @@ Deno.serve(async req => {
       return json(req, { error: 'invalid_request' }, 400);
     }
     const existing = await db(
-      `consultation_submissions?client_id=eq.${encodeURIComponent(clientSubmissionId)}&select=id,emailed_at&limit=1`,
+      `consultation_submissions?kind=eq.consultation&session_id=eq.${session.id}&client_id=eq.${encodeURIComponent(clientSubmissionId)}&select=id,emailed_at,created_at&limit=1`,
     );
+    if (!existing.ok) return json(req, { error: 'service_unavailable' }, 503);
     const found = Array.isArray(existing.data) ? existing.data[0] : null;
-    if (isRecord(found) && typeof found.id === 'string') {
-      if (found.emailed_at)
-        return json(req, { submissionId: found.id, emailed: true, deduped: true });
-      const retryText = await buildConsultationMailText(session, payload);
-      const sentAgain = await sendOperatorMail(
-        `[Liana Labs consultation] ${session.id}`,
-        retryText,
-      );
-      if (!sentAgain) return json(req, { error: 'mail_failed' }, 502);
-      await markEmailed(found.id, session);
-      return json(req, { submissionId: found.id, emailed: true });
+    if (isRecord(found) && found.emailed_at) {
+      return json(req, {
+        submissionId: found.id,
+        emailed: true,
+        deduped: true,
+        expiresAt: session.expires_at,
+      });
     }
-
-    const inserted = await db('consultation_submissions?select=id', {
-      method: 'POST',
-      headers: { Prefer: 'return=representation' },
-      body: JSON.stringify({
-        session_id: session.id,
-        client_id: clientSubmissionId,
-        kind: 'consultation',
-        payload: isRecord(payload.summary) ? payload.summary : {},
-      }),
-    });
-    const row = Array.isArray(inserted.data) ? inserted.data[0] : null;
-    if (!inserted.ok || !isRecord(row) || typeof row.id !== 'string') {
-      console.error('chat-inbox: submission store failed', inserted.status);
+    if (!(await reserveAction('contact'))) {
+      return json(req, { error: 'rate_limited' }, 429, { 'Retry-After': '3600' });
+    }
+    let row = found;
+    if (!row) {
+      const inserted = await db('consultation_submissions?select=id,created_at', {
+        method: 'POST',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify({
+          session_id: session.id,
+          client_id: clientSubmissionId,
+          kind: 'consultation',
+          payload: isRecord(payload.summary) ? payload.summary : {},
+        }),
+      });
+      row = inserted.ok && Array.isArray(inserted.data) ? inserted.data[0] : null;
+    }
+    if (!isRecord(row) || typeof row.id !== 'string' || typeof row.created_at !== 'string')
       return json(req, { error: 'service_unavailable' }, 503);
-    }
-    const mailText = await buildConsultationMailText(session, payload);
-    const sent = await sendOperatorMail(`[Liana Labs consultation] ${session.id}`, mailText);
+    const mailText = await buildConsultationMailText(session, payload, row.created_at);
+    if (!mailText) return json(req, { error: 'service_unavailable' }, 503);
+    const sent = await sendOperatorMail(
+      row.id,
+      `[Liana Labs consultation] ${session.id}`,
+      mailText,
+    );
     if (!sent) return json(req, { error: 'mail_failed' }, 502);
-    await markEmailed(row.id, session);
-    return json(req, { submissionId: row.id, emailed: true }, 201);
+    const marked = await db('rpc/mark_consultation_emailed', {
+      method: 'POST',
+      body: JSON.stringify({ p_submission_id: row.id }),
+    });
+    if (!marked.ok || !isRecord(marked.data))
+      return json(req, { error: 'service_unavailable' }, 503);
+    return json(
+      req,
+      { submissionId: row.id, emailed: true, expiresAt: marked.data.expiresAt },
+      found ? 200 : 201,
+    );
   }
 
-  async function buildConsultationMailText(sess: SessionRow, body: Record<string, unknown>) {
+  async function buildConsultationMailText(
+    sess: SessionRow,
+    body: Record<string, unknown>,
+    createdAt: string,
+  ) {
     const messages = await db(
       `consultation_messages?session_id=eq.${sess.id}&order=created_at.asc&select=role,kind,body,created_at`,
     );
-    const rows = Array.isArray(messages.data) ? messages.data : [];
+    if (!messages.ok || !Array.isArray(messages.data)) return null;
+    const rows = messages.data;
     const transcript = rows
       .map(row => {
         const r = isRecord(row) ? row : {};
@@ -552,7 +513,7 @@ Deno.serve(async req => {
       .map(([key, value]) => `${key}: ${typeof value === 'string' ? value : JSON.stringify(value)}`)
       .join('\n');
     return [
-      `Consultation submission`,
+      `Consultation submitted at ${createdAt}`,
       `Session ID: ${sess.id}`,
       `Reply email: ${sess.email ?? '(not linked)'}`,
       `Locale: ${sess.locale ?? 'en'}`,
@@ -563,24 +524,6 @@ Deno.serve(async req => {
       `Full transcript:`,
       transcript || '(no saved events)',
     ].join('\n');
-  }
-
-  async function markEmailed(submissionId: string, sess: SessionRow) {
-    await db(`consultation_submissions?id=eq.${submissionId}`, {
-      method: 'PATCH',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ emailed_at: new Date().toISOString() }),
-    });
-    const submittedAt = new Date().toISOString();
-    await db(`consultation_sessions?id=eq.${sess.id}`, {
-      method: 'PATCH',
-      headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({
-        status: 'submitted',
-        submitted_at: sess.status === 'submitted' ? undefined : submittedAt,
-        expires_at: new Date(Date.now() + 365 * 24 * 3600_000).toISOString(),
-      }),
-    });
   }
 
   // --- contact_submit --------------------------------------------------------
@@ -604,14 +547,16 @@ Deno.serve(async req => {
     if (typeof payload.website === 'string' && payload.website.trim()) {
       return json(req, { accepted: true }, 202);
     }
-    const actorHash = await hmac(serviceKey, `ip:${clientIp(req)}`);
-    if (await rateLimited(actorHash, 'contact', 5)) {
+    const existing = await db(
+      `consultation_submissions?kind=eq.contact&client_id=eq.${encodeURIComponent(clientSubmissionId)}&select=id,emailed_at&limit=1`,
+    );
+    if (!existing.ok) return json(req, { error: 'service_unavailable' }, 503);
+    const found = Array.isArray(existing.data) ? existing.data[0] : null;
+    if (isRecord(found) && found.emailed_at)
+      return json(req, { submissionId: found.id, emailed: true, deduped: true });
+    if (!(await reserveAction('contact'))) {
       return json(req, { error: 'rate_limited' }, 429, { 'Retry-After': '3600' });
     }
-    const existing = await db(
-      `consultation_submissions?client_id=eq.${encodeURIComponent(clientSubmissionId)}&select=id,emailed_at&limit=1`,
-    );
-    const found = Array.isArray(existing.data) ? existing.data[0] : null;
     const mailText = [
       `Contact form submission`,
       `Topic: ${payload.topic}`,
@@ -623,49 +568,38 @@ Deno.serve(async req => {
     ]
       .filter(Boolean)
       .join('\n');
-    if (isRecord(found) && typeof found.id === 'string') {
-      if (found.emailed_at)
-        return json(req, { submissionId: found.id, emailed: true, deduped: true });
-      const resent = await sendOperatorMail(`[Liana Labs inquiry] ${payload.topic}`, mailText);
-      if (!resent) return json(req, { error: 'mail_failed' }, 502);
-      await db(`consultation_submissions?id=eq.${found.id}`, {
-        method: 'PATCH',
-        headers: { Prefer: 'return=minimal' },
-        body: JSON.stringify({ emailed_at: new Date().toISOString() }),
+    let row = found;
+    if (!row) {
+      const inserted = await db('consultation_submissions?select=id', {
+        method: 'POST',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify({
+          session_id: null,
+          client_id: clientSubmissionId,
+          kind: 'contact',
+          payload: {
+            topic: payload.topic,
+            name: payload.name,
+            replyEmail: payload.replyEmail,
+            schedule: payload.schedule ?? null,
+            message: payload.message,
+            privacyNoticeVersion: POLICY_VERSION,
+          },
+        }),
       });
-      return json(req, { submissionId: found.id, emailed: true });
+      row = inserted.ok && Array.isArray(inserted.data) ? inserted.data[0] : null;
     }
-    const inserted = await db('consultation_submissions?select=id', {
-      method: 'POST',
-      headers: { Prefer: 'return=representation' },
-      body: JSON.stringify({
-        session_id: null,
-        client_id: clientSubmissionId,
-        kind: 'contact',
-        payload: {
-          topic: payload.topic,
-          name: payload.name,
-          replyEmail: payload.replyEmail,
-          schedule: payload.schedule ?? null,
-          message: payload.message,
-          privacyNoticeVersion: POLICY_VERSION,
-        },
-      }),
-    });
-    const row = Array.isArray(inserted.data) ? inserted.data[0] : null;
-    if (!inserted.ok || !isRecord(row) || typeof row.id !== 'string') {
-      console.error('chat-inbox: contact store failed', inserted.status);
+    if (!isRecord(row) || typeof row.id !== 'string')
       return json(req, { error: 'service_unavailable' }, 503);
-    }
-    await recordEvent(actorHash, 'contact');
-    const sent = await sendOperatorMail(`[Liana Labs inquiry] ${payload.topic}`, mailText);
+    const sent = await sendOperatorMail(row.id, `[Liana Labs inquiry] ${payload.topic}`, mailText);
     if (!sent) return json(req, { error: 'mail_failed' }, 502);
-    await db(`consultation_submissions?id=eq.${row.id}`, {
+    const marked = await db(`consultation_submissions?id=eq.${row.id}`, {
       method: 'PATCH',
       headers: { Prefer: 'return=minimal' },
       body: JSON.stringify({ emailed_at: new Date().toISOString() }),
     });
-    return json(req, { submissionId: row.id, emailed: true }, 201);
+    if (!marked.ok) return json(req, { error: 'service_unavailable' }, 503);
+    return json(req, { submissionId: row.id, emailed: true }, found ? 200 : 201);
   }
 
   return json(req, { error: 'unknown_action' }, 400);

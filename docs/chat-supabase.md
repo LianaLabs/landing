@@ -26,16 +26,18 @@
 `POST {SUPABASE_URL}/functions/v1/chat-inbox`, 헤더 `apikey`/`Authorization`(anon) +
 세션 인증 시 `x-session-key: <accessKey>`. 모든 응답은 JSON이다.
 
-| action                | 인증    | 본문                                                             | 응답                                                      |
-| --------------------- | ------- | ---------------------------------------------------------------- | --------------------------------------------------------- |
-| `session_start`       | 없음    | email, locale, 동의 2종+시각, 버전                               | `{sessionId, accessKey, expiresAt}`                       |
-| `flow_save`           | 세션 키 | events[{clientId, role, kind, text}]                             | `{saved}` (멱등)                                          |
-| `otp_request`         | 없음    | email                                                            | 항상 `{accepted:true}` 202 (존재 노출 없음)               |
-| `otp_verify`          | 세션 키 | email, code                                                      | `{sessionId, accessKey, expiresAt, merged, messages}`     |
-| `submit_consultation` | 세션 키 | clientSubmissionId, summary                                      | `{submissionId, emailed}` (멱등, 메일 실패 시 502+재시도) |
-| `contact_submit`      | 없음    | clientSubmissionId, topic/name/replyEmail/schedule/message, 동의 | `{submissionId, emailed}` (멱등)                          |
+| action                | 인증    | 본문                                                             | 응답                                                                 |
+| --------------------- | ------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `session_start`       | 없음    | email, locale, 동의 2종+시각, 버전                               | `{sessionId, accessKey, expiresAt}`                                  |
+| `flow_save`           | 세션 키 | events[{clientId, role, kind, text}]                             | `{saved, expiresAt}` (멱등)                                          |
+| `otp_request`         | 없음    | email                                                            | 항상 `{accepted:true}` 202 (존재 노출 없음)                          |
+| `otp_verify`          | 세션 키 | email, code                                                      | `{sessionId, accessKey, expiresAt, merged, messages}`                |
+| `submit_consultation` | 세션 키 | clientSubmissionId, summary                                      | `{submissionId, emailed, expiresAt}` (멱등, 메일 실패 시 502+재시도) |
+| `contact_submit`      | 없음    | clientSubmissionId, topic/name/replyEmail/schedule/message, 동의 | `{submissionId, emailed}` (멱등)                                     |
 
-이메일만으로 상담을 조회하는 기존 GET/폴링 계약은 보안상 제거됐다.
+이메일만으로 상담을 조회하는 기존 GET/폴링 계약은 보안상 제거됐다. 이메일 정정 시 새 상담을 시작한다.
+서버가 반환하는 `expiresAt`은 ISO 시각이다. 클라이언트는 요청 전송 중 세션이 교체되면 이전 응답을 버리고
+미저장 기록을 같은 이벤트 ID로 재전송한다. 저장을 확인한 뒤에만 접수한다.
 
 ## DB (마이그레이션 `20261212000000_consultation_and_board_updates.sql`)
 
@@ -54,8 +56,12 @@
 
 ## 배포 순서와 미검증
 
-1. Supabase에 마이그레이션 `20261212000000` 적용(정책 버전이 2026-12-12로 바뀐다).
-2. `chat-inbox`, `public-content` 함수 배포(`.github/workflows/deploy-chat.yml`).
+1. 대상 프로젝트와 백업·복원 가능 여부를 확인한 후 미적용 SQL을 시각순으로 적용한다.
+   `20261212000000`은 초기 구조와 정책 버전, `20261212000001`은 OTP 검증, `20261212000002`는
+   저장·인증·병합·발송·삭제 처리다. 마지막 SQL이 RPC 서명을 변경하므로 `chat-inbox` 배포와 조율한다.
+   병합 시 최초 접수일을 보존하고 접수 기록의 세션 참조를 옮긴다. 기존 일일 작업이 만료 세션의 접수 본문도
+   지우며, 세션이 없는 문의도 생성 후 1년을 상한으로 정리한다.
+2. 승인된 배포 시 Dashboard에서 함수별로 대상과 선행 SQL을 확인하고 해당 소스를 배포한다.
 3. Resend 시크릿(`RESEND_API_KEY`, `RESEND_FROM`, `CHAT_INBOX_TO`) 확인.
 
 미검증: 운영 마이그레이션 적용, 운영 Resend 실제 발송, OTP 실전 흐름, cron 실행.
