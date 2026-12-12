@@ -56,6 +56,16 @@ The board query requires the status, tool URL and empathy relation from migratio
   is still needed.
 - Remove an abusive request from the Supabase SQL Editor with
   `delete from public.tool_requests where id = '<request-uuid>';` (its replies cascade).
+- Listing is paged server-side: `board_list` accepts `limit` (default 20, max 50), `offset`
+  (default 0), and `q` (search over title, body, and author name, sanitized before it reaches
+  PostgREST). Responses include `total` from an exact count so the client can render page
+  numbers. Older deployments that ignore these parameters return the first 50 rows without
+  `total`; the client then falls back to single-page mode over that list.
+- Operator handling has no admin UI. Use the Supabase Dashboard Table Editor (or SQL Editor)
+  on `public.tool_requests`: set `status` to `reviewing`, `planned`, `done`, or
+  `unavailable` as work progresses, and set `tool_url` when a `done` request ships a tool.
+  Replies live in `public.tool_request_replies` and cascade with their request. Private
+  follow-up emails stay in `author_email` and are never returned by the public queries above.
 
 ## Blog view counts
 

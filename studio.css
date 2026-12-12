@@ -13,6 +13,8 @@
   box-sizing: border-box;
 }
 html {
+  /* No rubber-band pull past the top/bottom edges: scrolling ends at the edges. */
+  overscroll-behavior: none;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }

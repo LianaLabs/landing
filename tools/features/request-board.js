@@ -28,8 +28,18 @@ const empathyBtn = /** @type {HTMLButtonElement} */ (document.getElementById('em
 const empathyCountEl = /** @type {HTMLElement} */ (document.getElementById('empathy-count'));
 const empathyLabel = /** @type {HTMLElement} */ (document.getElementById('empathy-label'));
 const threadToolLink = /** @type {HTMLElement} */ (document.getElementById('thread-tool-link'));
+const requestPager = /** @type {HTMLElement} */ (document.getElementById('request-pager'));
+const newerButton = /** @type {HTMLButtonElement} */ (document.getElementById('request-newer'));
+const olderButton = /** @type {HTMLButtonElement} */ (document.getElementById('request-older'));
+const pageStatus = /** @type {HTMLElement} */ (document.getElementById('request-page-status'));
 let selectedRequestId = '';
 let lastRequests = [];
+const PAGE_SIZE = 20;
+let boardPage = 1;
+let boardQuery = '';
+/** Total known only after a paged response; null keeps legacy single-page mode. */
+let boardTotal = null;
+let boardLoadToken = 0;
 const pendingEmpathy = new Set();
 let threadLoad = 0;
 
@@ -143,36 +153,76 @@ function createRequestCard(request) {
   return card;
 }
 
+function syncPager() {
+  if (boardTotal === null) {
+    requestPager.hidden = true;
+    return;
+  }
+  const totalPages = Math.max(1, Math.ceil(boardTotal / PAGE_SIZE));
+  requestPager.hidden = totalPages <= 1;
+  pageStatus.textContent = `Page ${boardPage} of ${totalPages}`;
+  newerButton.disabled = boardPage <= 1;
+  olderButton.disabled = boardPage >= totalPages;
+}
+
 function renderRequests(requests) {
   searchInput.disabled = false;
   lastRequests = requests;
-  const query = searchInput.value.trim().toLowerCase();
-  const visible = query
+  // Legacy deployments ignore limit/offset/q and return the first 50:
+  // fall back to filtering that list client-side, as before.
+  const legacyQuery = boardTotal === null ? searchInput.value.trim().toLowerCase() : '';
+  const visible = legacyQuery
     ? requests.filter(request =>
         [request.title, request.body, request.author_name]
           .filter(Boolean)
-          .some(field => String(field).toLowerCase().includes(query)),
+          .some(field => String(field).toLowerCase().includes(legacyQuery)),
       )
     : requests;
   requestList.replaceChildren();
-  requestCount.textContent = query
-    ? `${visible.length} of ${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`
-    : `${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`;
+  if (boardTotal !== null) {
+    const start = boardTotal === 0 ? 0 : (boardPage - 1) * PAGE_SIZE + 1;
+    const end = Math.min(boardTotal, boardPage * PAGE_SIZE);
+    requestCount.textContent = boardQuery
+      ? `${boardTotal} ${boardTotal === 1 ? 'request' : 'requests'} matching "${boardQuery}"`
+      : `Showing ${start}–${end} of ${boardTotal} ${boardTotal === 1 ? 'request' : 'requests'}`;
+  } else {
+    requestCount.textContent = legacyQuery
+      ? `${visible.length} of ${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`
+      : `${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`;
+  }
   if (visible.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'request-empty-state';
-    empty.textContent = query
-      ? 'No requests match your search. Try another keyword.'
-      : 'No requests yet. Add the first idea to start the board.';
+    empty.textContent =
+      boardQuery || legacyQuery
+        ? 'No requests match your search. Try another keyword.'
+        : 'No requests yet. Add the first idea to start the board.';
     requestList.append(empty);
+    syncPager();
     return;
   }
   for (const request of visible) requestList.append(createRequestCard(request));
+  syncPager();
 }
 
 async function loadRequests(forceRefresh = false) {
-  const cached = readPublicCache(requestListCacheKey);
-  const cachedRequests = Array.isArray(cached?.value) ? cached.value : null;
+  const page = boardPage;
+  const query = boardQuery;
+  const token = ++boardLoadToken;
+  // Only the default first page is cached; other pages/search fetch fresh.
+  const cacheKey = page === 1 && !query ? requestListCacheKey : '';
+  const cached = cacheKey ? readPublicCache(cacheKey) : null;
+  const cachedRequests = Array.isArray(cached?.value)
+    ? cached.value
+    : Array.isArray(cached?.value?.requests)
+      ? cached.value.requests
+      : null;
+  if (cacheKey && Array.isArray(cached?.value?.requests)) {
+    boardTotal =
+      typeof cached.value.total === 'number' && Number.isSafeInteger(cached.value.total)
+        ? cached.value.total
+        : null;
+  }
   if (cachedRequests) {
     renderRequests(cachedRequests);
     if (cached.fresh && !forceRefresh) {
@@ -186,7 +236,7 @@ async function loadRequests(forceRefresh = false) {
   refreshButton.disabled = true;
   if (cachedRequests) {
     setStatus(boardStatus, 'Showing saved requests while checking for updates.');
-  } else {
+  } else if (page === 1 && !query) {
     searchInput.disabled = true;
     setStatus(boardStatus, 'Loading requests…');
     requestList.replaceChildren();
@@ -194,20 +244,38 @@ async function loadRequests(forceRefresh = false) {
     loading.className = 'request-empty-state';
     loading.textContent = 'Loading requests…';
     requestList.append(loading);
+  } else {
+    setStatus(boardStatus, 'Loading requests…');
   }
   try {
-    const data = await callSupabaseFunction('public-content', {
-      query: { action: 'board_list' },
-    });
+    const params = {
+      action: 'board_list',
+      limit: String(PAGE_SIZE),
+      offset: String((page - 1) * PAGE_SIZE),
+    };
+    if (query) params.q = query;
+    const data = await callSupabaseFunction('public-content', { query: params });
+    if (token !== boardLoadToken) return;
     if (!Array.isArray(data?.requests)) throw new Error('invalid_request_list');
     const requests = data.requests;
-    writePublicCache(requestListCacheKey, requests, requestCacheOptions);
+    boardTotal =
+      typeof data.total === 'number' && Number.isSafeInteger(data.total) && data.total >= 0
+        ? data.total
+        : null;
+    if (cacheKey) {
+      writePublicCache(cacheKey, { requests, total: boardTotal }, requestCacheOptions);
+    }
+    if (boardTotal !== null && boardTotal > 0 && page > Math.ceil(boardTotal / PAGE_SIZE)) {
+      boardPage = Math.ceil(boardTotal / PAGE_SIZE);
+      return void loadRequests(true);
+    }
     renderRequests(requests);
     setStatus(
       boardStatus,
       'Requests are public. Keep posts focused on the task, not personal information.',
     );
   } catch {
+    if (token !== boardLoadToken) return;
     if (cachedRequests) {
       setStatus(boardStatus, 'Showing saved requests. The board could not refresh.', 'error');
     } else {
@@ -218,10 +286,12 @@ async function loadRequests(forceRefresh = false) {
         'The board could not load. Check your connection and refresh to try again.';
       requestList.append(empty);
       requestCount.textContent = 'Unavailable';
+      boardTotal = null;
+      syncPager();
       setStatus(boardStatus, 'The public request board is temporarily unavailable.', 'error');
     }
   } finally {
-    refreshButton.disabled = false;
+    if (token === boardLoadToken) refreshButton.disabled = false;
   }
 }
 
@@ -406,7 +476,10 @@ requestForm.addEventListener('submit', async event => {
     checkSimilar();
     removePublicCache(requestListCacheKey);
     setStatus(requestFormStatus, 'Request posted to the public board.', 'success');
-    await loadRequests();
+    boardPage = 1;
+    boardQuery = '';
+    searchInput.value = '';
+    await loadRequests(true);
     if (typeof data?.request?.id === 'string') {
       await loadThread(data.request.id, true);
     }
@@ -503,7 +576,28 @@ empathyBtn.addEventListener('click', async () => {
   }
 });
 
-searchInput.addEventListener('input', () => renderRequests(lastRequests));
+let searchTimer = 0;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    boardQuery = searchInput.value.trim();
+    boardPage = 1;
+    void loadRequests(true);
+  }, 300);
+});
+
+newerButton.addEventListener('click', () => {
+  if (boardPage > 1) {
+    boardPage -= 1;
+    void loadRequests();
+  }
+});
+olderButton.addEventListener('click', () => {
+  if (boardTotal === null || boardPage < Math.ceil(boardTotal / PAGE_SIZE)) {
+    boardPage += 1;
+    void loadRequests();
+  }
+});
 
 const titleInput = /** @type {HTMLInputElement} */ (document.getElementById('request-title'));
 const bodyInput = /** @type {HTMLTextAreaElement} */ (document.getElementById('request-body'));

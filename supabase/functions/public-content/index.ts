@@ -203,26 +203,53 @@ Deno.serve(async req => {
       },
     });
     const data = await response.json().catch(() => null);
-    return { ok: response.ok, status: response.status, data };
+    return { ok: response.ok, status: response.status, data, headers: response.headers };
   }
 
   if (req.method === 'GET') {
     const url = new URL(req.url);
     const action = url.searchParams.get('action') ?? 'board_list';
     if (action === 'board_list') {
-      const result = await db('tool_requests', {
+      const rawLimit = url.searchParams.get('limit') ?? '';
+      const rawOffset = url.searchParams.get('offset') ?? '';
+      const limit = /^\d+$/u.test(rawLimit)
+        ? Math.min(50, Math.max(1, Number.parseInt(rawLimit, 10)))
+        : 20;
+      const offset = /^\d+$/u.test(rawOffset)
+        ? Math.min(100000, Number.parseInt(rawOffset, 10))
+        : 0;
+      // Search is token-sanitized so user input cannot break the PostgREST or-filter.
+      const query = (url.searchParams.get('q') ?? '')
+        .replace(/[%_\\,()*"']/gu, ' ')
+        .trim()
+        .slice(0, 100);
+      const filters: Record<string, string> = {
         select:
           'id,title,body,author_name,created_at,status,tool_url,tool_request_replies(count),tool_request_empathy(count)',
         order: 'created_at.desc',
-        limit: '50',
+        limit: String(limit),
+        offset: String(offset),
+      };
+      if (query) {
+        filters.or = `(title.ilike.*${query}*,body.ilike.*${query}*,author_name.ilike.*${query}*)`;
+      }
+      const result = await db('tool_requests', filters, {
+        headers: { Prefer: 'count=exact' },
       });
       if (!result.ok) {
         console.error('public-content: board list failed', result.status);
         return json(req, { error: 'service_unavailable' }, 503);
       }
+      const range = result.headers.get('content-range') ?? '';
+      const total = Number.parseInt(range.split('/')[1] ?? '', 10);
       return json(
         req,
-        { requests: Array.isArray(result.data) ? result.data : [] },
+        {
+          requests: Array.isArray(result.data) ? result.data : [],
+          total: Number.isSafeInteger(total) && total >= 0 ? total : null,
+          limit,
+          offset,
+        },
         200,
         publicReadCacheHeaders,
       );

@@ -12,6 +12,22 @@ function installBoard(page) {
     tool_request_empathy: [{ count: i ? 7 : 0 }],
     tool_request_replies: [],
   }));
+  // Pagination phase: 45 posts so page size 20 spans three pages.
+  if (page.localStorage.getItem('liana.boardTestPaged') === '1') {
+    for (let i = 3; i <= 45; i++) {
+      posts.push({
+        id: String(i),
+        title: `Request ${i}`,
+        body: 'Turn spreadsheet rows into a useful file.',
+        status: 'reviewing',
+        tool_url: '',
+        author_name: 'Tester',
+        created_at: '2026-12-01',
+        tool_request_empathy: [{ count: 0 }],
+        tool_request_replies: [],
+      });
+    }
+  }
   const mock = (page.board = { calls: [], fail: true });
   page.fetch = async (input, init) => {
     const url = new URL(String(input), page.location.href);
@@ -20,9 +36,25 @@ function installBoard(page) {
     mock.calls.push(data);
     const post = posts.find(item => item.id === (data.id ?? data.requestId));
     switch (data.action) {
-      case 'board_list':
+      case 'board_list': {
         if (mock.fail) return Response.json({ error: 'unavailable' }, { status: 503 });
-        return Response.json({ requests: posts });
+        const limit = Number.parseInt(String(data.limit ?? '20'), 10) || 20;
+        const offset = Number.parseInt(String(data.offset ?? '0'), 10) || 0;
+        const term = String(data.q ?? '')
+          .trim()
+          .toLowerCase();
+        const filtered = term
+          ? posts.filter(post =>
+              [post.title, post.body, post.author_name].join(' ').toLowerCase().includes(term),
+            )
+          : posts;
+        return Response.json({
+          requests: filtered.slice(offset, offset + limit),
+          total: filtered.length,
+          limit,
+          offset,
+        });
+      }
       case 'board_thread':
         return Response.json({ request: post });
       case 'empathize':
@@ -116,7 +148,7 @@ export async function checkBoard({ call, evaluate, check, shot, base, sleep }) {
       $('#request-search').value='missing';
       $('#request-search').dispatchEvent(new Event('input'));
     `);
-    await check("/No requests match/.test($('#request-list').textContent)");
+    await waitFor("/No requests match/.test($('#request-list').textContent)");
     await evaluate(`
       $('#request-search').value='';
       $('#request-search').dispatchEvent(new Event('input'));
@@ -164,6 +196,45 @@ export async function checkBoard({ call, evaluate, check, shot, base, sleep }) {
     await waitFor("$('.request-reply-body')?.textContent==='<b>Useful</b>'");
     await check("!$('.request-reply-body b') && document.documentElement.scrollWidth<=innerWidth");
     await shot('board-thread-320');
+    // Pagination phase: 45 mock posts, page size 20, server-side search.
+    await call('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await evaluate(
+      "localStorage.setItem('liana.boardTestPaged','1'); localStorage.removeItem('liana.public-cache.v1:tool-requests:list')",
+    );
+    await call('Page.navigate', { url: base + '/tools/requests/' });
+    await waitFor('!!globalThis.board');
+    await evaluate(
+      "window.$ = selector => document.querySelector(selector); board.fail=false; $('#refresh-requests').click()",
+    );
+    await waitFor("document.querySelectorAll('.request-card').length===20");
+    await check(
+      "$('#request-page-status').textContent==='Page 1 of 3' && !$('#request-pager').hidden && $('#request-newer').disabled && /Showing 1–20 of 45 requests/.test($('#request-count').textContent)",
+    );
+    await evaluate("$('#request-older').click()");
+    await waitFor(
+      "document.querySelectorAll('.request-card').length===20 && $('#request-page-status').textContent==='Page 2 of 3'",
+    );
+    await check("document.querySelector('.request-card-title').textContent==='Request 21'");
+    await evaluate("$('#request-older').click()");
+    await waitFor(
+      "document.querySelectorAll('.request-card').length===5 && $('#request-page-status').textContent==='Page 3 of 3'",
+    );
+    await check("$('#request-older').disabled");
+    await evaluate("$('#request-newer').click()");
+    await waitFor("$('#request-page-status').textContent==='Page 2 of 3'");
+    await evaluate(
+      "$('#request-search').value='Request 4'; $('#request-search').dispatchEvent(new Event('input'))",
+    );
+    await waitFor("/matching/.test($('#request-count').textContent)");
+    await check(
+      "$('#request-count').textContent.includes('7 requests matching') && document.querySelectorAll('.request-card').length===7",
+    );
+    await evaluate("localStorage.removeItem('liana.boardTestPaged')");
   } finally {
     await call('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   }

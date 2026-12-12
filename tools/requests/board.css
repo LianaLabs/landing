@@ -175,6 +175,18 @@ html {
     grid-column: 6 / -1;
   }
 }
+.request-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+.request-page-status {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
 .request-list,
 .request-replies {
   display: grid;
