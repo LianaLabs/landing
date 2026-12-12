@@ -7,6 +7,8 @@
 // matching topic and example placeholder. Screenshots go to
 // .taste-skill/browser-check/ (local verification output, not committed).
 // Chrome location: $CHROME_PATH, else the macOS app path, else PATH lookup.
+import { checkBoard } from './check-board.mjs';
+import { checkConsultation } from './check-consultation.mjs';
 import { spawn } from 'node:child_process';
 import {
   accessSync,
@@ -156,6 +158,7 @@ try {
         key,
         code: key,
         windowsVirtualKeyCode: virtualKey,
+        text: type === 'keyDown' && key === 'Enter' ? '\r' : '',
       });
     }
   };
@@ -205,6 +208,25 @@ try {
     }
   }
 
+  await call('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+  });
+  await call('Emulation.setDeviceMetricsOverride', {
+    width: 1440,
+    height: 900,
+    mobile: false,
+    deviceScaleFactor: 1,
+  });
+  await check("getComputedStyle(document.querySelector('.studio-intro')).position==='relative'");
+  await evaluate(
+    "document.querySelector('.studio-model canvas').dispatchEvent(new Event('webglcontextlost'))",
+  );
+  await check(`!document.querySelector('.studio-model .ready') &&
+    document.querySelector('.studio-model img').naturalWidth>0 &&
+    getComputedStyle(document.querySelector('.studio-model img')).opacity==='1' &&
+    document.querySelectorAll('.work-jump a[href^="#"]').length===3`);
+  await call('Emulation.setEmulatedMedia', { features: [] });
+
   // Contact project preselection: /contact/?project=website|app|automation.
   const expectedTopics = ['Website', 'Mobile app', 'Work tool or automation'];
   for (const [index, project] of ['website', 'app', 'automation'].entries()) {
@@ -224,6 +246,30 @@ try {
   await check(
     "document.querySelector('#contact-form')?.getAttribute('action')!=='mailto:boyd@lianalabs.org'",
   );
+
+  // Exercise a failed contact delivery and an explicit retry without sending mail.
+  await evaluate(`
+    window.contactCalls = [];
+    window.fetch = async (_, init) => {
+      contactCalls.push(JSON.parse(init.body));
+      return contactCalls.length === 1
+        ? Response.json({error:'mail_failed'}, {status:502})
+        : Response.json({emailed:true});
+    };
+    const contact = document.querySelector('#contact-form');
+    contact.querySelector('#topic').selectedIndex=1;
+    contact.querySelector('#sender').value='Test';
+    contact.querySelector('#reply').value='contact@example.com';
+    contact.querySelector('#message').value='Please build a site.';
+    contact.querySelectorAll('input[type=checkbox]').forEach(box=>{box.checked=true});
+    contact.requestSubmit();
+    contact.requestSubmit();
+  `);
+  await check(`contactCalls.length===1 && document.querySelector('#message').value==='Please build a site.' &&
+    document.querySelector('.inquiry-status').textContent.includes('failed')`);
+  await evaluate("document.querySelector('#contact-form').requestSubmit()");
+  await check(`contactCalls.length===2 && contactCalls[0].clientSubmissionId===contactCalls[1].clientSubmissionId &&
+    document.querySelector('.inquiry-status').textContent.includes('received') && !document.querySelector('#message').value`);
 
   // Guided consultation (chat off-line path): backend chat-inbox is mocked
   // to 503 so the flow stays local and submit fails with contents kept.
@@ -280,23 +326,12 @@ try {
   await check("/보내지 못했어요/.test(document.getElementById('chatFlow').textContent)");
   await check("/tester@example.com/.test(document.getElementById('chatFlow').textContent)");
   await check('window.__chatCalls>0');
+  await check(`document.querySelectorAll('[data-service-scope]').length===5 &&
+    [...document.querySelectorAll('[data-service-price]')].every(p=>p.textContent.includes('direct consultation'))`);
 
-  // Request board: search field + similar-request box exist; filtering to a
-  // nonsense keyword yields the empty state (or the unavailable state).
-  await call('Page.navigate', { url: `${base}/tools/requests/` });
-  await sleep(2500);
-  await check("document.getElementById('request-search')!==null");
-  await check("document.getElementById('similar-requests')!==null");
-  await check("document.getElementById('empathy-btn')!==null");
-  await evaluate(`
-    const input = document.getElementById('request-search');
-    input.value = 'zzz-no-such-request-xyz';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-  `);
-  await sleep(400);
-  await check(
-    "/No requests match|could not load|temporarily unavailable|No requests yet/.test(document.getElementById('request-list').textContent)",
-  );
+  const browserChecks = { call, evaluate, check, shot, press, base, sleep };
+  await checkConsultation(browserChecks);
+  await checkBoard(browserChecks);
 
   ws.close();
   console.log(`Browser check passed (${shotsDir})`);
