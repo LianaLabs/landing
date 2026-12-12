@@ -676,8 +676,12 @@ for (const post of posts) {
 const requestBoardPage = await readFile(path.join(root, 'dist/tools/requests/index.html'), 'utf8');
 assert.match(
   requestBoardPage,
-  /<div class="wrap request-hero-inner">\s*<div class="request-hero-content hero-text">\s*<div class="request-hero-copy">[\s\S]*?<div\s+class="request-hero-visual"/u,
-  'the request-board hero keeps its copy and interface inside one aligned hero-text grid',
+  /<section class="tool-hero"[^>]*>[\s\S]*?<h1 id="page-title">Liana Labs browser tool requests<\/h1>/u,
+  'the request-board page opens with a simple tool-hero intro followed by the form',
+);
+assert.doesNotMatch(
+  requestBoardPage,
+  /request-hero-visual|request-window-|request-form-visual|request-board-visual/u,
 );
 assert.match(requestBoardPage, /id="request-form"/u);
 assert.match(requestBoardPage, /name="authorEmail"[\s\S]*type="email"/u);

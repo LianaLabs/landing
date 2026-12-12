@@ -56,51 +56,15 @@
       </nav>
     </header>
     <main id="main" class="request-board-main">
-      <section class="tool-hero request-hero" data-enter aria-labelledby="page-title">
-        <div class="wrap request-hero-inner">
-          <div class="request-hero-content hero-text">
-            <div class="request-hero-copy">
-              <h1 id="page-title">Browser tool request board for work</h1>
-              <p class="hero-description">
-                Describe a task, its input, and the result you need. Requests and replies appear on
-                one shared board.
-              </p>
-              <p class="request-board-fact">1 shared public request board</p>
-              <div class="request-hero-actions">
-                <a class="tool-button tool-button--primary" href="#request-form"
-                  >Post a tool request</a
-                >
-                <a class="tool-button request-button-secondary" href="#recent"
-                  >See recent requests</a
-                >
-              </div>
-            </div>
-            <div
-              class="request-hero-visual"
-              role="img"
-              aria-label="Request board interface with fields for a task title and description, followed by the public request list."
-            >
-              <div class="request-window-bar">
-                <span>Request board</span>
-                <span class="request-window-status">Public</span>
-              </div>
-              <div class="request-window-content">
-                <div class="request-window-section">
-                  <span class="request-window-label">New request</span>
-                  <div class="request-window-field" aria-hidden="true">Describe the task</div>
-                  <div class="request-window-field request-window-field--large" aria-hidden="true">
-                    Describe the input and result
-                  </div>
-                </div>
-                <div class="request-window-list">
-                  <span class="request-window-label">Public board</span>
-                  <div>
-                    <strong>Request</strong>
-                    <span>Display name · replies</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <section class="tool-hero" data-enter aria-labelledby="page-title">
+        <div class="wrap">
+          <div class="hero-text">
+            <h1 id="page-title">Liana Labs browser tool requests</h1>
+            <p class="hero-description">
+              Describe a task, its input, and the result you need. Requests and replies appear on
+              one shared board.
+            </p>
+            <p class="request-board-fact">1 shared public request board</p>
           </div>
         </div>
       </section>
@@ -116,99 +80,73 @@
             Explain the task, the input you have, and the result a browser tool should return.
           </p>
           <form class="request-submission-form" id="request-form">
-            <div class="request-form-layout">
-              <div class="request-form">
-                <label class="request-field" for="request-name">
-                  <span>Display name</span>
-                  <input
-                    id="request-name"
-                    name="authorName"
-                    type="text"
-                    autocomplete="nickname"
-                    minlength="1"
-                    maxlength="60"
-                    required
-                  />
-                </label>
-                <label class="request-field" for="request-email">
-                  <span>Email for follow-up</span>
-                  <input
-                    id="request-email"
-                    name="authorEmail"
-                    type="email"
-                    autocomplete="email"
-                    inputmode="email"
-                    maxlength="254"
-                    aria-describedby="request-email-note"
-                    required
-                  />
-                  <span class="request-field-note" id="request-email-note">
-                    Used only to clarify this idea and discuss related requirements; never shown on
-                    the public board.
-                  </span>
-                </label>
-                <label class="request-field" for="request-title">
-                  <span>Short title</span>
-                  <input
-                    id="request-title"
-                    name="title"
-                    type="text"
-                    minlength="3"
-                    maxlength="120"
-                    required
-                  />
-                </label>
-                <label class="request-field" for="request-body">
-                  <span>What should the tool do?</span>
-                  <textarea
-                    id="request-body"
-                    name="body"
-                    rows="4"
-                    minlength="10"
-                    maxlength="3000"
-                    required
-                    aria-describedby="request-privacy-note"
-                  ></textarea>
-                </label>
-                <div class="request-similar" id="similar-requests" hidden>
-                  <strong>Similar requests already on the board</strong>
-                  <p>Check these first — yours may already exist.</p>
-                  <ul id="similar-list"></ul>
-                </div>
-                <label class="request-honeypot" aria-hidden="true">
-                  Leave this field blank
-                  <input name="website" type="text" tabindex="-1" autocomplete="off" />
-                </label>
-                <p class="request-privacy-note" id="request-privacy-note">
-                  Your display name, title, description, and replies are public. Do not include
-                  private contact details or sensitive information.
-                </p>
-                <p
-                  class="tool-status"
-                  id="request-form-status"
-                  role="status"
-                  aria-live="polite"
-                ></p>
+            <div class="request-form">
+              <label class="request-field" for="request-name">
+                <span>Display name</span>
+                <input
+                  id="request-name"
+                  name="authorName"
+                  type="text"
+                  autocomplete="nickname"
+                  minlength="1"
+                  maxlength="60"
+                  required
+                />
+              </label>
+              <label class="request-field" for="request-email">
+                <span>Email for follow-up</span>
+                <input
+                  id="request-email"
+                  name="authorEmail"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  maxlength="254"
+                  aria-describedby="request-email-note"
+                  required
+                />
+                <span class="request-field-note" id="request-email-note">
+                  Used only to clarify this idea and discuss related requirements; never shown on
+                  the public board.
+                </span>
+              </label>
+              <label class="request-field" for="request-title">
+                <span>Short title</span>
+                <input
+                  id="request-title"
+                  name="title"
+                  type="text"
+                  minlength="3"
+                  maxlength="120"
+                  required
+                />
+              </label>
+              <label class="request-field" for="request-body">
+                <span>What should the tool do?</span>
+                <textarea
+                  id="request-body"
+                  name="body"
+                  rows="4"
+                  minlength="10"
+                  maxlength="3000"
+                  required
+                  aria-describedby="request-privacy-note"
+                ></textarea>
+              </label>
+              <div class="request-similar" id="similar-requests" hidden>
+                <strong>Similar requests already on the board</strong>
+                <p>Check these first — yours may already exist.</p>
+                <ul id="similar-list"></ul>
               </div>
-              <aside
-                class="request-form-visual"
-                role="img"
-                aria-label="A request is described by its task, the available input, and the result needed."
-              >
-                <span class="request-visual-kicker">Request outline</span>
-                <div class="request-outline-step">
-                  <span>01</span>
-                  <strong>Task</strong>
-                </div>
-                <div class="request-outline-step">
-                  <span>02</span>
-                  <strong>Input</strong>
-                </div>
-                <div class="request-outline-step">
-                  <span>03</span>
-                  <strong>Result</strong>
-                </div>
-              </aside>
+              <label class="request-honeypot" aria-hidden="true">
+                Leave this field blank
+                <input name="website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+              <p class="request-privacy-note" id="request-privacy-note">
+                Your display name, title, description, and replies are public. Do not include
+                private contact details or sensitive information.
+              </p>
+              <p class="tool-status" id="request-form-status" role="status" aria-live="polite"></p>
             </div>
             <div
               class="request-consent-section"
@@ -266,19 +204,6 @@
                     Post a tool request
                   </button>
                 </div>
-                <aside
-                  class="request-privacy-visual"
-                  role="img"
-                  aria-label="The public board contains display names, request details, and replies. The follow-up email is private."
-                >
-                  <div class="request-privacy-column">
-                    <span>Public</span>
-                  </div>
-                  <div class="request-privacy-divider" aria-hidden="true"></div>
-                  <div class="request-privacy-column request-privacy-column--private">
-                    <span>Private</span>
-                  </div>
-                </aside>
               </div>
             </div>
           </form>
@@ -308,99 +233,79 @@
           >
             Loading the public request board…
           </p>
-          <div class="request-board-feed-layout">
-            <div class="request-list-column">
-              <div class="request-search-field">
-                <label class="request-search" for="request-search">
-                  <span>Search requests</span>
-                  <input
-                    id="request-search"
-                    type="search"
-                    autocomplete="off"
-                    placeholder="Search by keyword, title or name"
-                    aria-controls="request-list"
-                  />
-                </label>
-              </div>
-              <div class="request-list-meta">
-                <span id="request-count" class="request-count">Loading…</span>
-              </div>
-              <div class="request-list" id="request-list" aria-live="polite">
-                <p class="request-empty-state">Loading requests…</p>
-              </div>
+          <div class="request-list-column">
+            <div class="request-search-field">
+              <label class="request-search" for="request-search">
+                <span>Search requests</span>
+                <input
+                  id="request-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Search by keyword, title or name"
+                  aria-controls="request-list"
+                />
+              </label>
             </div>
-            <div
-              class="request-board-visual"
-              role="img"
-              aria-label="Each public request shows its title, display name, posting date, and reply count."
-            >
-              <span>Public request</span>
-              <strong>Request title</strong>
-              <div>
-                <span>Display name</span>
-                <span>Posted date</span>
-                <span>Reply count</span>
-              </div>
+            <div class="request-list-meta">
+              <span id="request-count" class="request-count">Loading…</span>
             </div>
-
-            <section
-              class="request-thread"
-              id="request-thread"
-              aria-labelledby="thread-title"
-              hidden
-            >
-              <button class="request-back" id="back-to-requests" type="button">
-                Back to requests
-              </button>
-              <h3 id="thread-title"></h3>
-              <p class="request-thread-meta" id="thread-meta"></p>
-              <p class="request-thread-body" id="thread-body"></p>
-              <p id="thread-tool-link" hidden></p>
-              <button class="request-empathy" id="empathy-btn" type="button" aria-pressed="false">
-                <span aria-hidden="true">♥</span> <span id="empathy-label">Empathize</span>
-                <span id="empathy-count">(0)</span>
-              </button>
-              <div class="request-replies-heading">
-                <h4>Replies</h4>
-                <span id="reply-count"></span>
-              </div>
-              <div class="request-replies" id="request-replies"></div>
-              <form class="reply-form" id="reply-form">
-                <h4>Add a reply</h4>
-                <label class="request-field" for="reply-name">
-                  <span>Display name</span>
-                  <input
-                    id="reply-name"
-                    name="authorName"
-                    type="text"
-                    autocomplete="nickname"
-                    minlength="1"
-                    maxlength="60"
-                    required
-                  />
-                </label>
-                <label class="request-field" for="reply-body">
-                  <span>Your reply</span>
-                  <textarea
-                    id="reply-body"
-                    name="body"
-                    rows="3"
-                    minlength="1"
-                    maxlength="2000"
-                    required
-                  ></textarea>
-                </label>
-                <label class="request-honeypot" aria-hidden="true">
-                  Leave this field blank
-                  <input name="website" type="text" tabindex="-1" autocomplete="off" />
-                </label>
-                <button class="tool-button tool-button--primary request-submit" type="submit">
-                  Post a reply
-                </button>
-                <p class="tool-status" id="reply-form-status" role="status" aria-live="polite"></p>
-              </form>
-            </section>
+            <div class="request-list" id="request-list" aria-live="polite">
+              <p class="request-empty-state">Loading requests…</p>
+            </div>
           </div>
+
+          <section class="request-thread" id="request-thread" aria-labelledby="thread-title" hidden>
+            <button class="request-back" id="back-to-requests" type="button">
+              Back to requests
+            </button>
+            <h3 id="thread-title"></h3>
+            <p class="request-thread-meta" id="thread-meta"></p>
+            <p class="request-thread-body" id="thread-body"></p>
+            <p id="thread-tool-link" hidden></p>
+            <button class="request-empathy" id="empathy-btn" type="button" aria-pressed="false">
+              <span aria-hidden="true">♥</span> <span id="empathy-label">Empathize</span>
+              <span id="empathy-count">(0)</span>
+            </button>
+            <div class="request-replies-heading">
+              <h4>Replies</h4>
+              <span id="reply-count"></span>
+            </div>
+            <div class="request-replies" id="request-replies"></div>
+            <form class="reply-form" id="reply-form">
+              <h4>Add a reply</h4>
+              <label class="request-field" for="reply-name">
+                <span>Display name</span>
+                <input
+                  id="reply-name"
+                  name="authorName"
+                  type="text"
+                  autocomplete="nickname"
+                  minlength="1"
+                  maxlength="60"
+                  required
+                />
+              </label>
+              <label class="request-field" for="reply-body">
+                <span>Your reply</span>
+                <textarea
+                  id="reply-body"
+                  name="body"
+                  rows="3"
+                  minlength="1"
+                  maxlength="2000"
+                  required
+                ></textarea>
+              </label>
+              <label class="request-honeypot" aria-hidden="true">
+                Leave this field blank
+                <input name="website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+              <button class="tool-button tool-button--primary request-submit" type="submit">
+                Post a reply
+              </button>
+              <p class="tool-status" id="reply-form-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
         </div>
       </section>
     </main>
@@ -410,8 +315,10 @@
         <div class="site-footer-main">
           <div class="site-footer-call">
             <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
-            <h2 id="site-footer-title">Post a tool request</h2>
-            <a class="site-footer-action" href="#request-form">Post a tool request</a>
+            <h2 id="site-footer-title">Make the next step useful.</h2>
+            <a class="site-footer-action" href="/contact/"
+              >Start a conversation <span aria-hidden="true">↗</span></a
+            >
           </div>
           <div class="site-footer-support">
             <div class="site-footer-info">
@@ -447,22 +354,6 @@
               </nav>
             </div>
           </div>
-          <ol class="request-board-closing-flow" aria-label="How the public request board works">
-            <li><span>01</span><strong>Post a request</strong></li>
-            <li><span>02</span><strong>Read public ideas</strong></li>
-            <li><span>03</span><strong>Open a discussion</strong></li>
-            <li><span>04</span><strong>Add a reply</strong></li>
-          </ol>
-          <aside class="request-board-closing-privacy" aria-label="Request privacy summary">
-            <p>
-              <span>Public on the board</span>
-              <strong>Display name and request details</strong>
-            </p>
-            <p>
-              <span>Private follow-up</span>
-              <strong>Email stays private</strong>
-            </p>
-          </aside>
         </div>
         <div class="site-footer-bottom">
           <span>© 2026 <span data-business="legalName">Liana Labs</span></span>

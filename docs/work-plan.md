@@ -221,3 +221,15 @@
 - [x] 개인정보·약관 3개 언어 갱신(상담 세션·OTP·문의 웹 접수·공감, 정책 버전 2026-12-12), AI 제공자는 미선정이라 기재하지 않음
 - [ ] 마이그레이션 `20261212000000` 운영 적용, 함수 배포, 운영 Resend/OTP/cron 실전 검증은 별도 승인 후 진행 (로컬 코드·`deno check`·브라우저 오프라인 흐름까지 검증)
 - [ ] 견적 원본 확보 시 `service-data.js` 가격 필드와 예산 수치 구간 확정; AI 제공자/모델/단가 선정 후 AI 단계 별도 구현
+
+## 17. 요청 게시판 디자인 시스템 정렬 (2026-12-12, 오케스트레이터 실측)
+
+- 실측: consistency(lint 0 FAIL) 기준 button-styles·focus-ring FAIL, WARN은 dealt moment의 scroll-linked·scroll scene split-pair·footer edge section-gaps.
+- 정렬: requests 전용 헤더 absolute 오버라이드를 제거해 site-header.css(sticky) 적용, 푸터 전용 오버라이드(100svh 고정·filled 액션·커스텀 그리드)를 제거하고 표준 site-footer.css로 통일, 푸터 내 closing-flow/privacy 블록은 본문 섹션과 중복되어 제거. 버튼은 primary forest·secondary outline 투명 배경 2종으로 통일(--request-blue를 사이트 primary 토큰에 맞춤). catalog 셀렉터의 포커스 링 제거 규칙은 동일 강도 링으로 복원.
+- 의도적 예외 유지: 기능 페이지의 scroll-linked moment, scroll scene split-pair WARN은 게이트가 허용하는 dealt moment 범위. 메인 페이지 게이트 잔여(섹션 202-203행 기록)는 이 작업 범위 밖.
+
+### 17.1 단순 레이아웃 재구성 및 게이트 판정 (2026-12-12, 사용자 지시)
+
+- 사용자 지시로 requests 페이지를 contact식 단순 흐름으로 재구성: 컴팩트 인트로(h1+설명+사실 한 줄) → 제출 폼 바로 이어짐 → 최근 요청 리스트 → 사이트 표준 푸터. 100svh 히어로 목업·폼 비주얼·개인정보 비주얼·보드 비주얼·화면 타일 강제(min-height 100/200svh)를 제거하고 헤더는 사이트 sticky 표준, 푸터는 전 페이지 공통 마크업·CSS로 통일. 버튼은 primary forest/secondary outline 2종, 포커스 링 복원.
+- 실측: copy-lint 0 FAIL, consistency --quick에서 button-styles·focus-ring·container-edges·collide·sames-action 해소. 디자인 게이트는 GATE: OPEN 16 (rounds used up): 남은 FAIL은 히어로 화면 채움·섹션 1~2화면 높이·one-section·no-visual 등 타일 규칙으로, 기능성 폼 페이지(contact식)에는 적용하지 않기로 한 사용자 지시에 따른 의도적 예외. waiver 4건: section-height 푸터(콘텐츠 높이 따름), split-pair 푸터(공용 푸터 그리드), button-styles 푸터 액션(공용 컴포넌트), one-section recent(기능 폼 높이). split-pair/button-styles waiver는 수정 후 실제 FAIL이 사라져 게이트가 ignored로 표기.
+- 기능 게이트: npm run check, check:browser 통과. 로컬 미리보기에서 게시판 API(ERR_FAILED)는 로컬 환경 한계이며 운영 Supabase 연결 시 로드됩니다.
