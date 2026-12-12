@@ -14,6 +14,8 @@
 - 제목이 헤더 뒤에 가리거나 hero의 overflow 경계에서 잘리지 않는지 1440px과 390px에서 확인한다.
 - 도구 허브는 첫 화면에 불필요한 kicker 문구나 빈 화면 높이를 만들지 않는다. 카드 목록은 같은 카드 높이로 정렬한다.
 - 공통 footer의 사업자 정보에는 확인된 사실만 표시한다.
+- 푸터는 `scripts/site-footer.mjs` 단일 소스 컴포넌트로 고정한다. 페이지에 푸터 마크업을 직접 쓰지 않고 `<!-- site-footer -->` 플레이스홀더(변형은 `blog`/`contact`/`legal`)를 두며, 빌드(`scripts/build.mjs`)와 로컬 개발 서버(`scripts/dev.mjs`)가 치환한다. `verify:tools`가 빌드 산출물의 푸터가 컴포넌트와 일치하는지 검사한다.
+- 페이지 상·하단에서 스크롤이 튀지 않도록 `overscroll-behavior: none`을 적용해 스크롤이 끝에서 멈추게 한다 (`studio.css`, `tools/shared/tools.css`).
 
 ## 반응형과 상호작용
 

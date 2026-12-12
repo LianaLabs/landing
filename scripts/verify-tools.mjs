@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { File } from 'node:buffer';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { deflateRawSync } from 'node:zlib';
@@ -27,6 +27,7 @@ import { dateToTimestamp, timestampToDate } from '../tools/shared/timestamp.js';
 import { diffLines } from '../tools/shared/text-diff.js';
 import { estimateTokens } from '../tools/shared/token-estimate.js';
 import { createUuid } from '../tools/shared/uuid.js';
+import { siteFooter } from './site-footer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -689,6 +690,47 @@ assert.match(requestBoardPage, /name="publicPostConsent"\s+type="checkbox"\s+req
 assert.match(requestBoardPage, /name="emailConsent"\s+type="checkbox"\s+required/u);
 assert.match(requestBoardPage, /name="internationalTransferConsent"\s+type="checkbox"\s+required/u);
 assert.match(requestBoardPage, /id="reply-form"/u);
+// The shared footer is a single-source component (scripts/site-footer.mjs):
+// every built page must render exactly the canonical variant for its path.
+async function collectDistHtml(dir) {
+  const found = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...(await collectDistHtml(fullPath)));
+    else if (entry.name.endsWith('.html')) found.push(fullPath);
+  }
+  return found;
+}
+const normalizeFooter = html => html.replace(/\s+/gu, ' ').trim();
+for (const file of await collectDistHtml(path.join(root, 'dist'))) {
+  const html = await readFile(file, 'utf8');
+  assert.doesNotMatch(
+    html,
+    /<!--\s*site-footer/u,
+    `${path.relative(root, file)}: unexpanded footer placeholder`,
+  );
+  const match = html.match(/<footer class="footer closing site-footer"[\s\S]*?<\/footer>/u);
+  if (!match) continue;
+  const relative = path.relative(path.join(root, 'dist'), file);
+  const variant =
+    relative === path.join('contact', 'index.html')
+      ? 'contact'
+      : relative === path.join('legal', 'index.html')
+        ? 'legal'
+        : relative.startsWith(`blog${path.sep}`)
+          ? 'blog'
+          : 'default';
+  // generate-seo injects the legal nav link into dist footers (legal variant already has it).
+  const actual =
+    variant === 'legal'
+      ? match[0]
+      : match[0].replace('<a href="/legal/">Terms &amp; Privacy</a>', '');
+  assert.equal(
+    normalizeFooter(actual),
+    normalizeFooter(siteFooter(variant)),
+    `footer on ${relative} must match the common component (${variant})`,
+  );
+}
 assert.match(requestBoardPage, /request-board\.js/u);
 const requestBoardFeature = await readFile(
   path.join(root, 'tools/features/request-board.js'),

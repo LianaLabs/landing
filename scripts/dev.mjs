@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { businessInfoToClassicScript } from './business-info.mjs';
+import { expandSiteFooter } from './site-footer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const preferredPort = Number(process.env.PORT ?? 4173);
@@ -74,7 +75,10 @@ async function handleRequest(req, res) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
       return;
     }
-    const body = await readFile(target);
+    let body = await readFile(target);
+    if (path.extname(target) === '.html') {
+      body = Buffer.from(expandSiteFooter(body.toString('utf8')));
+    }
     const headers = {
       'Content-Type': contentTypes[path.extname(target)] ?? 'application/octet-stream',
       'Cache-Control': 'no-store',

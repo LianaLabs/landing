@@ -25,6 +25,7 @@ business-info.ts      사업자 정보 변수 (푸터 표시)
 scripts/build.mjs     dist/ 복사 + 깨진 참조 검사
 scripts/dev.mjs       로컬 개발 서버 (npm run dev)
 scripts/check-browser.mjs 로컬 브라우저 검증 (npm run check:browser)
+scripts/site-footer.mjs 공통 푸터 단일 소스 (페이지 플레이스홀더를 빌드/개발 서버가 치환)
 .openai/hosting.json  정적 호스팅 설정 (배포 디렉터리: dist)
 wrangler.jsonc        Cloudflare 정적 자산 및 PR 미리보기 설정
 ```

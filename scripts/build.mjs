@@ -1,5 +1,6 @@
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { businessInfoToClassicScript } from './business-info.mjs';
+import { expandSiteFooter } from './site-footer.mjs';
 import { generateSeoFiles } from './generate-seo.mjs';
 import { renderBlogPosts } from './render-blog-posts.mjs';
 import path from 'node:path';
@@ -133,6 +134,14 @@ for (const required of ['index.html', 'studio.glb']) {
   if (!(await exists(path.join(dist, required)))) {
     throw new Error(`dist/${required} is missing after build`);
   }
+}
+
+// Pages carry a site-footer placeholder; expand the common footer component
+// here (single source: scripts/site-footer.mjs) before SEO/link checks.
+for (const htmlFile of await collectHtml(dist)) {
+  const html = await readFile(htmlFile, 'utf8');
+  if (!html.includes('<!-- site-footer')) continue;
+  await writeFile(htmlFile, expandSiteFooter(html));
 }
 
 const seoResult = await generateSeoFiles(root, dist);
