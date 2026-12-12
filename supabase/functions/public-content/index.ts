@@ -9,6 +9,7 @@ const allowedOrigins = new Set([
   'http://127.0.0.1:4174',
 ]);
 const localOriginPattern = /^http:\/\/(?:localhost|127\.0\.0\.1):(?:417[3-9]|418[0-2])$/u;
+const previewOriginPattern = /^https:\/\/[0-9a-f]{8}-landing\.lianalabs\.workers\.dev$/u;
 const blogSlugs = new Set([
   'claude-tag-slack-ga',
   'young-ai-founders-always-on',
@@ -74,7 +75,11 @@ const publicReadCacheHeaders = {
 };
 
 function isAllowedOrigin(origin: string) {
-  return allowedOrigins.has(origin) || localOriginPattern.test(origin);
+  return (
+    allowedOrigins.has(origin) ||
+    localOriginPattern.test(origin) ||
+    previewOriginPattern.test(origin)
+  );
 }
 
 function corsHeaders(req: Request) {

@@ -27,7 +27,11 @@ Production branch, then deploy `supabase/functions/public-content`. The existing
 deploy function changes when `SUPABASE_ACCESS_TOKEN` is available. `supabase-client.js` contains only
 the public URL and anon key; never put a service-role key in the static site. The function allows the
 configured public site origin and local development ports 4173–4182 (`localhost` and `127.0.0.1`).
-Update `allowedOrigins` when the production origin changes.
+The PR #9 function also accepts HTTPS preview hosts with exactly eight lowercase hexadecimal
+digits before `-landing.lianalabs.workers.dev`. Other Workers hosts and ports remain blocked.
+The board query requires the status, tool URL and empathy relation from migration
+`20261212000000`. Check the live schema before deploying this version. See
+[work plan §17.2](work-plan.md) for deployment and verification steps.
 
 ## Request board
 
