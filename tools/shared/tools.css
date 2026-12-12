@@ -2850,26 +2850,27 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
 
 /* Request board redesign. Every override is limited to this page. */
 .request-board-page {
-  --tool-ink: #151515;
-  --tool-paper: #ffffff;
-  --tool-panel: #f4f4f4;
-  --tool-sage: #e9eef9;
-  --tool-forest: #1a4be0;
-  --tool-moss: #1a4be0;
-  --tool-muted: #444444;
-  --tool-line: #d7dce5;
-  --bg: #ffffff;
-  --ink: #151515;
-  --accent: #1a4be0;
-  --surface: #f4f4f4;
+  /* Aligned with the Liana design system palette (studio.css / tools.css :root). */
+  --tool-ink: #202b25;
+  --tool-paper: #faf8f1;
+  --tool-panel: #fffdf7;
+  --tool-sage: #e9eee6;
+  --tool-forest: #23382e;
+  --tool-moss: #536f60;
+  --tool-muted: #3d4b40;
+  --tool-line: #d2d7cd;
+  --bg: #faf8f1;
+  --ink: #202b25;
+  --accent: #536f60;
+  --surface: #fffdf7;
   --font-display: 'Outfit', system-ui, sans-serif;
   --font-text: 'Outfit', system-ui, sans-serif;
-  --request-blue: #1a4be0;
-  --request-blue-dark: #143db7;
-  --request-paper: #ffffff;
-  --request-surface: #f4f4f4;
-  --request-ink: #151515;
-  --request-line: #d7dce5;
+  --request-blue: #536f60;
+  --request-blue-dark: #23382e;
+  --request-paper: #faf8f1;
+  --request-surface: #fffdf7;
+  --request-ink: #202b25;
+  --request-line: #d2d7cd;
   color: var(--request-ink);
   background: var(--request-paper);
   font-family: var(--font-text);
@@ -3058,7 +3059,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
   transform: none;
   translate: 0 -2px;
   border-color: var(--request-blue-dark);
-  background: #f2f5ff;
+  background: var(--tool-sage);
   color: var(--request-ink);
 }
 
@@ -3258,7 +3259,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
   min-width: 0;
   min-height: 48px;
   padding: 10px 12px;
-  border: 1px solid #b9c0cb;
+  border: 1px solid #aebdb2;
   border-radius: 4px;
   background: var(--request-paper);
   color: var(--request-ink);
@@ -3403,7 +3404,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
 }
 
 .request-board-page .request-consent a:hover {
-  color: #0d2f9a;
+  color: var(--tool-forest);
   text-decoration-thickness: 2px;
 }
 
@@ -3577,7 +3578,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
   overflow: auto;
   margin-top: 10px;
   padding: 1px;
-  scrollbar-color: #a8b0bf transparent;
+  scrollbar-color: #aebdb2 transparent;
   scrollbar-width: thin;
 }
 
@@ -3804,7 +3805,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
 }
 
 .request-board-page .request-board-closing-privacy span {
-  color: #c4c8cf;
+  color: #b4c2b5;
   font-family: 'DM Mono', ui-monospace, monospace;
   font-size: 12px;
 }
@@ -3824,7 +3825,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
 }
 
 .request-board-page .request-board-closing-flow li > span {
-  color: #9bb3ff;
+  color: #e8eee5;
   font-family: 'DM Mono', ui-monospace, monospace;
   font-size: 13px;
 }
@@ -3839,7 +3840,7 @@ html.m-enter .catalog-hero[data-enter] .catalog-hero-inner {
 .request-board-page .site-footer-group-label,
 .request-board-page .site-footer-details dt,
 .request-board-page .site-footer-bottom {
-  color: #c4c8cf;
+  color: #b4c2b5;
 }
 
 .request-board-page .site-footer-main h2 {
