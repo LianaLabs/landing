@@ -147,7 +147,7 @@ button {
   min-height: calc(100svh - 77px);
   padding-top: clamp(36px, 5vw, 56px);
 }
-.hero h1 {
+:is(.hero, .tool-hero) h1 {
   font-size: clamp(36px, 4.6vw, 66px);
   font-weight: 680;
   line-height: 1.055;
@@ -295,7 +295,7 @@ button {
     text-align: center;
     gap: 22px;
   }
-  .hero h1 {
+  :is(.hero, .tool-hero) h1 {
     font-size: clamp(36px, 6vw, 52px);
   }
   .hero h1 br:first-of-type {
@@ -338,7 +338,7 @@ button {
     padding-top: 24px;
     gap: 16px;
   }
-  .hero h1 {
+  :is(.hero, .tool-hero) h1 {
     font-size: clamp(32px, 9.8vw, 46px);
   }
   .hero h1 br:first-of-type {

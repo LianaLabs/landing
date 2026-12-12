@@ -21,25 +21,14 @@
     <title>Browser Tool Request Board | Liana Labs</title>
     <link rel="canonical" href="https://lianalabs.org/tools/requests/" />
     <link rel="icon" href="/liana-symbol.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/tools/shared/tools.css" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/tools/requests/board.css" />
     <link rel="stylesheet" href="/site-header.css" />
     <link rel="stylesheet" href="/site-footer.css" />
-    <script>
-      document.documentElement.classList.add('m-enter');
-      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
-    </script>
-    <script type="module" src="/tools/assets/moments/moments.js"></script>
     <script type="module" src="/tools/features/request-board.js"></script>
     <script src="/business-info.js" defer></script>
   </head>
-  <body class="tools-page request-board-page" id="top">
-    <!-- software · site-palette · Outfit + DM Mono · collage · letters-assemble · solid -->
+  <body class="inquiry-page request-board-page" id="top">
     <header class="site-header nav">
       <a class="site-skip-link" href="#main">Skip to tool request board</a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -57,60 +46,69 @@
     </header>
     <main id="main" class="request-board-main">
       <section class="tool-hero" data-enter aria-labelledby="page-title">
-        <div class="wrap">
-          <div class="hero-text">
-            <h1 id="page-title">Liana Labs browser tool requests</h1>
-            <p class="hero-description">
-              Describe a task, its input, and the result you need. Requests and replies appear on
-              one shared board.
+        <div class="wrap inquiry-layout">
+          <div class="request-intro hero-text">
+            <h1 id="page-title">Browser tool requests</h1>
+            <p class="inquiry-lead">
+              Suggest a free tool for a task you do often. We review ideas that can run in a browser
+              without a server, database or external API.
             </p>
-            <p class="request-board-fact">1 shared public request board</p>
+            <p class="request-browse-note">Check the latest 50 requests for a similar idea.</p>
+            <a class="action request-button-secondary" href="#recent">
+              Browse requests <span aria-hidden="true">↓</span>
+            </a>
+            <div class="inquiry-guidance">
+              <strong>What to include</strong>
+              <ol>
+                <li>Who needs the tool and why</li>
+                <li>The file or text you start with</li>
+                <li>What you want to get back</li>
+              </ol>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section
-        class="request-compose-section"
-        id="request-form-section"
-        aria-labelledby="request-details-title"
-      >
-        <div class="wrap">
-          <h2 id="request-details-title">Request details</h2>
-          <p class="request-section-lead">
-            Explain the task, the input you have, and the result a browser tool should return.
-          </p>
-          <form class="request-submission-form" id="request-form">
-            <div class="request-form">
-              <label class="request-field" for="request-name">
-                <span>Display name</span>
-                <input
-                  id="request-name"
-                  name="authorName"
-                  type="text"
-                  autocomplete="nickname"
-                  minlength="1"
-                  maxlength="60"
-                  required
-                />
-              </label>
-              <label class="request-field" for="request-email">
-                <span>Email for follow-up</span>
-                <input
-                  id="request-email"
-                  name="authorEmail"
-                  type="email"
-                  autocomplete="email"
-                  inputmode="email"
-                  maxlength="254"
-                  aria-describedby="request-email-note"
-                  required
-                />
-                <span class="request-field-note" id="request-email-note">
-                  Used only to clarify this idea and discuss related requirements; never shown on
-                  the public board.
-                </span>
-              </label>
-              <label class="request-field" for="request-title">
+          <div
+            class="inquiry-panel"
+            id="request-form-section"
+            aria-labelledby="request-details-title"
+          >
+            <div class="inquiry-form-heading">
+              <h2 id="request-details-title">Post a request</h2>
+              <p class="inquiry-helper" id="request-privacy-note">
+                Your name, request and replies are public. Keep personal details out of your post.
+              </p>
+            </div>
+            <form class="inquiry-form" id="request-form" aria-labelledby="request-details-title">
+              <div class="inquiry-pair">
+                <label class="inquiry-field" for="request-name">
+                  <span>Display name</span>
+                  <input
+                    id="request-name"
+                    name="authorName"
+                    type="text"
+                    autocomplete="nickname"
+                    minlength="1"
+                    maxlength="60"
+                    required
+                  />
+                </label>
+                <label class="inquiry-field" for="request-email">
+                  <span>Email for follow-up</span>
+                  <input
+                    id="request-email"
+                    name="authorEmail"
+                    type="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    maxlength="254"
+                    aria-describedby="request-email-note"
+                    required
+                  />
+                  <span class="inquiry-helper" id="request-email-note">
+                    Private. Only used for follow-up.
+                  </span>
+                </label>
+              </div>
+              <label class="inquiry-field" for="request-title">
                 <span>Short title</span>
                 <input
                   id="request-title"
@@ -121,8 +119,8 @@
                   required
                 />
               </label>
-              <label class="request-field" for="request-body">
-                <span>What should the tool do?</span>
+              <label class="inquiry-field" for="request-body">
+                <span>What should the tool do, and why?</span>
                 <textarea
                   id="request-body"
                   name="body"
@@ -142,71 +140,55 @@
                 Leave this field blank
                 <input name="website" type="text" tabindex="-1" autocomplete="off" />
               </label>
-              <p class="request-privacy-note" id="request-privacy-note">
-                Your display name, title, description, and replies are public. Do not include
-                private contact details or sensitive information.
-              </p>
-              <p class="tool-status" id="request-form-status" role="status" aria-live="polite"></p>
-            </div>
-            <div
-              class="request-consent-section"
-              id="request-consent"
-              data-moment="letters-assemble"
-              data-moment-opts='{"spread":0.65,"to":0.8}'
-              aria-labelledby="request-consent-title"
-            >
-              <h3 class="mo-la__type" id="request-consent-title">Public posts. Private email.</h3>
-              <div class="request-consent-layout">
-                <div class="request-consent-controls">
-                  <label class="request-consent">
-                    <input name="termsAccepted" type="checkbox" required />
-                    <span>
-                      I have read the
-                      <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer"
-                        >Privacy Notice</a
-                      >
-                      and agree to the
-                      <a href="/legal/?lang=en#terms" target="_blank" rel="noreferrer"
-                        >Terms of Use</a
-                      >.
-                    </span>
-                  </label>
-                  <label class="request-consent">
-                    <input name="publicPostConsent" type="checkbox" required />
-                    <span>
-                      I consent to publicly displaying my name and request text. My email stays
-                      private.
-                    </span>
-                  </label>
-                  <label class="request-consent">
-                    <input name="emailConsent" type="checkbox" required />
-                    <span>
-                      I consent to Liana Labs using my email to clarify this request and discuss
-                      related requirements. It is not marketing. We keep it for up to one year after
-                      posting or until consent is withdrawn. Consent is required.
-                    </span>
-                  </label>
-                  <label class="request-consent">
-                    <input name="internationalTransferConsent" type="checkbox" required />
-                    <span>
-                      I consent to Supabase processing request details and email in Mumbai, India.
-                      This transfer consent is required. See the
-                      <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer"
-                        >Privacy Notice</a
-                      >.
-                    </span>
-                  </label>
-                  <button
-                    class="tool-button tool-button--primary request-submit"
-                    id="request-submit"
-                    type="submit"
-                  >
-                    Post a tool request
-                  </button>
-                </div>
-              </div>
-            </div>
-          </form>
+              <fieldset id="request-consent" class="request-consent-section">
+                <legend>Before you post</legend>
+                <label class="inquiry-consent" for="termsAccepted">
+                  <input id="termsAccepted" name="termsAccepted" type="checkbox" required />
+                  <span>
+                    I have read the
+                    <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer"
+                      >Privacy Notice</a
+                    >
+                    and agree to the
+                    <a href="/legal/?lang=en#terms" target="_blank" rel="noreferrer">Terms of Use</a
+                    >.
+                  </span>
+                </label>
+                <label class="inquiry-consent" for="publicPostConsent">
+                  <input id="publicPostConsent" name="publicPostConsent" type="checkbox" required />
+                  <span>
+                    I consent to publicly displaying my name and request text. My email stays
+                    private.
+                  </span>
+                </label>
+                <label class="inquiry-consent" for="emailConsent">
+                  <input id="emailConsent" name="emailConsent" type="checkbox" required />
+                  <span>
+                    I consent to Liana Labs using my email to clarify this request and discuss
+                    related requirements. It is not marketing. We keep it for up to one year after
+                    posting or until consent is withdrawn. Consent is required.
+                  </span>
+                </label>
+                <label class="inquiry-consent" for="internationalTransferConsent">
+                  <input
+                    id="internationalTransferConsent"
+                    name="internationalTransferConsent"
+                    type="checkbox"
+                    required
+                  />
+                  <span>
+                    I consent to Supabase processing request details and email in Mumbai, India.
+                    This transfer consent is required. See the
+                    <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer"
+                      >Privacy Notice</a
+                    >.
+                  </span>
+                </label>
+              </fieldset>
+              <button class="action" id="request-submit" type="submit">Post a tool request</button>
+              <p class="inquiry-status" id="request-form-status" role="status"></p>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -215,97 +197,108 @@
           <div class="request-board-feed-heading">
             <div>
               <h2 id="request-list-title">Recent requests</h2>
-              <p>Read public ideas, open a discussion, or add a reply.</p>
+              <p>Open a request to see its status or add a reply.</p>
             </div>
-            <button
-              class="tool-button request-button-secondary"
-              id="refresh-requests"
-              type="button"
-            >
+            <button class="action request-button-secondary" id="refresh-requests" type="button">
               Refresh board
             </button>
           </div>
           <p
-            class="tool-status request-board-status"
+            class="inquiry-status request-board-status"
             id="board-status"
             role="status"
             aria-live="polite"
           >
             Loading the public request board…
           </p>
-          <div class="request-list-column">
-            <div class="request-search-field">
-              <label class="request-search" for="request-search">
-                <span>Search requests</span>
-                <input
-                  id="request-search"
-                  type="search"
-                  autocomplete="off"
-                  placeholder="Search by keyword, title or name"
-                  aria-controls="request-list"
-                />
-              </label>
+          <div class="request-discussions">
+            <div class="request-list-column">
+              <div class="request-search-field">
+                <label class="inquiry-field" for="request-search">
+                  <span>Search requests</span>
+                  <input
+                    id="request-search"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Search by keyword, title or name"
+                    aria-controls="request-list"
+                  />
+                </label>
+              </div>
+              <div class="request-list-meta">
+                <span id="request-count" class="request-count">Loading…</span>
+              </div>
+              <div class="request-list" id="request-list" aria-live="polite">
+                <p class="request-empty-state">Loading requests…</p>
+              </div>
             </div>
-            <div class="request-list-meta">
-              <span id="request-count" class="request-count">Loading…</span>
-            </div>
-            <div class="request-list" id="request-list" aria-live="polite">
-              <p class="request-empty-state">Loading requests…</p>
-            </div>
-          </div>
 
-          <section class="request-thread" id="request-thread" aria-labelledby="thread-title" hidden>
-            <button class="request-back" id="back-to-requests" type="button">
-              Back to requests
-            </button>
-            <h3 id="thread-title"></h3>
-            <p class="request-thread-meta" id="thread-meta"></p>
-            <p class="request-thread-body" id="thread-body"></p>
-            <p id="thread-tool-link" hidden></p>
-            <button class="request-empathy" id="empathy-btn" type="button" aria-pressed="false">
-              <span aria-hidden="true">♥</span> <span id="empathy-label">Empathize</span>
-              <span id="empathy-count">(0)</span>
-            </button>
-            <div class="request-replies-heading">
-              <h4>Replies</h4>
-              <span id="reply-count"></span>
-            </div>
-            <div class="request-replies" id="request-replies"></div>
-            <form class="reply-form" id="reply-form">
-              <h4>Add a reply</h4>
-              <label class="request-field" for="reply-name">
-                <span>Display name</span>
-                <input
-                  id="reply-name"
-                  name="authorName"
-                  type="text"
-                  autocomplete="nickname"
-                  minlength="1"
-                  maxlength="60"
-                  required
-                />
-              </label>
-              <label class="request-field" for="reply-body">
-                <span>Your reply</span>
-                <textarea
-                  id="reply-body"
-                  name="body"
-                  rows="3"
-                  minlength="1"
-                  maxlength="2000"
-                  required
-                ></textarea>
-              </label>
-              <label class="request-honeypot" aria-hidden="true">
-                Leave this field blank
-                <input name="website" type="text" tabindex="-1" autocomplete="off" />
-              </label>
-              <button class="tool-button tool-button--primary request-submit" type="submit">
-                Post a reply
+            <section
+              class="request-thread"
+              id="request-thread"
+              aria-labelledby="thread-title"
+              hidden
+            >
+              <button class="request-back" id="back-to-requests" type="button">
+                Back to requests
               </button>
-              <p class="tool-status" id="reply-form-status" role="status" aria-live="polite"></p>
-            </form>
-          </section>
+              <h3 id="thread-title"></h3>
+              <p class="request-thread-meta" id="thread-meta"></p>
+              <p class="request-thread-body" id="thread-body"></p>
+              <p id="thread-tool-link" hidden></p>
+              <button
+                class="action request-button-secondary request-empathy"
+                id="empathy-btn"
+                type="button"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">♥</span> <span id="empathy-label">Empathize</span>
+                <span id="empathy-count">(0)</span>
+              </button>
+              <div class="request-replies-heading">
+                <h4>Replies</h4>
+                <span id="reply-count"></span>
+              </div>
+              <div class="request-replies" id="request-replies"></div>
+              <form class="reply-form" id="reply-form">
+                <h4>Add a reply</h4>
+                <label class="inquiry-field" for="reply-name">
+                  <span>Display name</span>
+                  <input
+                    id="reply-name"
+                    name="authorName"
+                    type="text"
+                    autocomplete="nickname"
+                    minlength="1"
+                    maxlength="60"
+                    required
+                  />
+                </label>
+                <label class="inquiry-field" for="reply-body">
+                  <span>Your reply</span>
+                  <textarea
+                    id="reply-body"
+                    name="body"
+                    rows="3"
+                    minlength="1"
+                    maxlength="2000"
+                    required
+                  ></textarea>
+                </label>
+                <label class="request-honeypot" aria-hidden="true">
+                  Leave this field blank
+                  <input name="website" type="text" tabindex="-1" autocomplete="off" />
+                </label>
+                <button class="action" type="submit">Post a reply</button>
+                <p
+                  class="inquiry-status"
+                  id="reply-form-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </form>
+            </section>
+          </div>
         </div>
       </section>
     </main>

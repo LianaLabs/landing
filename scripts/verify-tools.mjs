@@ -676,7 +676,7 @@ for (const post of posts) {
 const requestBoardPage = await readFile(path.join(root, 'dist/tools/requests/index.html'), 'utf8');
 assert.match(
   requestBoardPage,
-  /<section class="tool-hero"[^>]*>[\s\S]*?<h1 id="page-title">Liana Labs browser tool requests<\/h1>/u,
+  /<section class="tool-hero"[^>]*>[\s\S]*?<h1 id="page-title">Browser tool requests<\/h1>[\s\S]*?<form class="inquiry-form" id="request-form"[^>]*>/u,
   'the request-board page opens with a simple tool-hero intro followed by the form',
 );
 assert.doesNotMatch(

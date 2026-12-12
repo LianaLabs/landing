@@ -30,7 +30,8 @@ const empathyLabel = /** @type {HTMLElement} */ (document.getElementById('empath
 const threadToolLink = /** @type {HTMLElement} */ (document.getElementById('thread-tool-link'));
 let selectedRequestId = '';
 let lastRequests = [];
-let currentEmpathyCount = 0;
+const pendingEmpathy = new Set();
+let threadLoad = 0;
 
 const VISITOR_KEY = 'liana.visitorId';
 const EMPATHY_KEY = 'liana.empathy.v1';
@@ -143,6 +144,7 @@ function createRequestCard(request) {
 }
 
 function renderRequests(requests) {
+  searchInput.disabled = false;
   lastRequests = requests;
   const query = searchInput.value.trim().toLowerCase();
   const visible = query
@@ -185,6 +187,7 @@ async function loadRequests(forceRefresh = false) {
   if (cachedRequests) {
     setStatus(boardStatus, 'Showing saved requests while checking for updates.');
   } else {
+    searchInput.disabled = true;
     setStatus(boardStatus, 'Loading requests…');
     requestList.replaceChildren();
     const loading = document.createElement('p');
@@ -250,7 +253,11 @@ function renderThread(request, focusHeading = false) {
   threadMeta.append(document.createTextNode(' · '), statusBadge);
   threadBody.textContent = request.body;
   threadToolLink.replaceChildren();
-  if (request.status === 'done' && typeof request.tool_url === 'string' && request.tool_url) {
+  if (
+    request.status === 'done' &&
+    typeof request.tool_url === 'string' &&
+    /^https?:\/\//iu.test(request.tool_url)
+  ) {
     const link = document.createElement('a');
     link.href = request.tool_url;
     link.textContent = 'Open the finished tool ↗';
@@ -259,10 +266,11 @@ function renderThread(request, focusHeading = false) {
   } else {
     threadToolLink.hidden = true;
   }
-  currentEmpathyCount = getRelationCount(request, 'tool_request_empathy');
+  const currentEmpathyCount = getRelationCount(request, 'tool_request_empathy');
+  replyForm.hidden = false;
   const reacted = reactedIds().has(request.id);
   empathyBtn.setAttribute('aria-pressed', String(reacted));
-  empathyBtn.disabled = reacted;
+  empathyBtn.disabled = reacted || pendingEmpathy.has(request.id);
   empathyLabel.textContent = reacted ? 'Empathized' : 'Empathize';
   empathyCountEl.textContent = `(${currentEmpathyCount})`;
   const replies = Array.isArray(request.tool_request_replies) ? request.tool_request_replies : [];
@@ -278,11 +286,17 @@ function renderThread(request, focusHeading = false) {
   }
   if (focusHeading) {
     threadTitle.tabIndex = -1;
-    threadTitle.focus();
+    threadTitle.focus({ preventScroll: true });
+    thread.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 }
 
 async function loadThread(requestId, focusHeading = false) {
+  const load = ++threadLoad;
+  if (selectedRequestId !== requestId) {
+    replyForm.reset();
+    setStatus(replyFormStatus, '');
+  }
   selectedRequestId = requestId;
   for (const card of requestList.querySelectorAll('.request-card')) {
     card.setAttribute('aria-pressed', String(card.dataset.requestId === requestId));
@@ -301,6 +315,13 @@ async function loadThread(requestId, focusHeading = false) {
     setStatus(boardStatus, 'Showing the saved request while checking for updates.');
   } else {
     thread.hidden = false;
+    empathyBtn.disabled = true;
+    threadToolLink.hidden = true;
+    replyForm.hidden = true;
+    replyCount.textContent = '';
+    empathyCountEl.textContent = '';
+    empathyLabel.textContent = 'Empathize';
+    empathyBtn.setAttribute('aria-pressed', 'false');
     threadTitle.textContent = 'Loading request…';
     threadMeta.textContent = '';
     threadBody.textContent = '';
@@ -311,12 +332,14 @@ async function loadThread(requestId, focusHeading = false) {
     const data = await callSupabaseFunction('public-content', {
       query: { action: 'board_thread', id: requestId },
     });
+    if (load !== threadLoad) return;
     const request = data?.request;
     if (!request || request.id !== requestId) throw new Error('not_found');
     writePublicCache(requestThreadCacheKey(requestId), request, requestCacheOptions);
     renderThread(request, !cachedRequest && focusHeading);
     setStatus(boardStatus, 'Request loaded.');
   } catch {
+    if (load !== threadLoad) return;
     if (cachedRequest) {
       setStatus(boardStatus, 'Showing the saved request. Its replies may be out of date.', 'error');
     } else {
@@ -362,7 +385,7 @@ function errorMessage(error, fallback) {
 
 requestForm.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!requestForm.reportValidity()) return;
+  if (requestSubmit.disabled || !requestForm.reportValidity()) return;
   requestSubmit.disabled = true;
   setStatus(requestFormStatus, 'Posting request…');
   try {
@@ -380,6 +403,7 @@ requestForm.addEventListener('submit', async event => {
       body: { action: 'create_request', ...values },
     });
     requestForm.reset();
+    checkSimilar();
     removePublicCache(requestListCacheKey);
     setStatus(requestFormStatus, 'Request posted to the public board.', 'success');
     await loadRequests();
@@ -403,6 +427,8 @@ replyForm.addEventListener('submit', async event => {
   const button = /** @type {HTMLButtonElement} */ (
     replyForm.querySelector('button[type="submit"]')
   );
+  if (button.disabled || replyForm.hidden) return;
+  const requestId = selectedRequestId;
   button.disabled = true;
   setStatus(replyFormStatus, 'Posting reply…');
   try {
@@ -411,19 +437,21 @@ replyForm.addEventListener('submit', async event => {
       method: 'POST',
       body: {
         action: 'create_reply',
-        requestId: selectedRequestId,
+        requestId,
         authorName: values.authorName,
         body: values.body,
         website: values.website,
       },
     });
-    replyForm.reset();
     removePublicCache(requestListCacheKey);
-    removePublicCache(requestThreadCacheKey(selectedRequestId));
+    removePublicCache(requestThreadCacheKey(requestId));
+    if (requestId !== selectedRequestId) return;
+    replyForm.reset();
     setStatus(replyFormStatus, 'Reply posted.', 'success');
-    await loadThread(selectedRequestId);
+    await loadThread(requestId);
     await loadRequests();
   } catch (error) {
+    if (requestId !== selectedRequestId) return;
     setStatus(
       replyFormStatus,
       errorMessage(error, 'The reply was not posted. Check your connection and try again.'),
@@ -436,24 +464,32 @@ replyForm.addEventListener('submit', async event => {
 
 empathyBtn.addEventListener('click', async () => {
   if (!selectedRequestId || empathyBtn.disabled) return;
+  const requestId = selectedRequestId;
+  pendingEmpathy.add(requestId);
   empathyBtn.disabled = true;
   try {
     const data = await callSupabaseFunction('public-content', {
       method: 'POST',
-      body: { action: 'empathize', requestId: selectedRequestId, visitorId: visitorId() },
+      body: { action: 'empathize', requestId, visitorId: visitorId() },
     });
-    currentEmpathyCount = Number(data?.count) || currentEmpathyCount;
-    empathyCountEl.textContent = `(${currentEmpathyCount})`;
-    if (data?.reacted === true) {
-      markReacted(selectedRequestId);
-      empathyBtn.setAttribute('aria-pressed', 'true');
-      empathyLabel.textContent = 'Empathized';
-    } else {
-      empathyBtn.disabled = false;
+    if (typeof data?.reacted !== 'boolean' || !Number.isInteger(data.count)) {
+      throw new Error('invalid_empathy');
     }
+    // A successful duplicate reports reacted=false (no new row inserted).
+    markReacted(requestId);
     removePublicCache(requestListCacheKey);
-    removePublicCache(requestThreadCacheKey(selectedRequestId));
+    removePublicCache(requestThreadCacheKey(requestId));
+    const post = lastRequests.find(item => item.id === requestId);
+    if (post) {
+      post.tool_request_empathy = [{ count: data.count }];
+      renderRequests(lastRequests);
+    }
+    if (requestId !== selectedRequestId) return;
+    empathyCountEl.textContent = `(${data.count})`;
+    empathyBtn.setAttribute('aria-pressed', 'true');
+    empathyLabel.textContent = 'Empathized';
   } catch (error) {
+    if (requestId !== selectedRequestId) return;
     empathyBtn.disabled = false;
     setStatus(
       boardStatus,
@@ -462,6 +498,8 @@ empathyBtn.addEventListener('click', async () => {
         : 'Empathy was not recorded. Try again.',
       'error',
     );
+  } finally {
+    pendingEmpathy.delete(requestId);
   }
 });
 
@@ -511,8 +549,13 @@ for (const input of [titleInput, bodyInput]) {
 
 refreshButton.addEventListener('click', () => void loadRequests(true));
 backButton.addEventListener('click', () => {
+  const selected = requestList.querySelector('[aria-pressed="true"]');
+  threadLoad++;
   selectedRequestId = '';
   thread.hidden = true;
+  if (selected instanceof HTMLElement) selected.focus();
+  else searchInput.focus();
+  setStatus(boardStatus, '');
   for (const card of requestList.querySelectorAll('.request-card')) {
     card.setAttribute('aria-pressed', 'false');
   }
