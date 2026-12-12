@@ -2,8 +2,17 @@
 <html lang="en" data-type="service">
   <head>
     <meta charset="utf-8" />
+    <script>
+      document.documentElement.classList.toggle(
+        'm-enter',
+        !matchMedia('(prefers-reduced-motion: reduce)').matches,
+      );
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Websites, apps, and tools for the things you do every day." />
+    <meta
+      name="description"
+      content="Liana Labs builds custom websites, mobile apps and tools that automate paperwork for small businesses."
+    />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
     <meta name="theme-color" content="#faf8f1" />
@@ -21,7 +30,7 @@
           "addressCountry": "KR"
         },
         "url": "https://lianalabs.org/",
-        "description": "Websites, apps, and work tools for the things you do every day.",
+        "description": "Liana Labs builds custom websites, mobile apps and tools that automate paperwork for small businesses.",
         "knowsAbout": ["Websites", "Apps", "Work tools and documents"]
       }
     </script>
@@ -29,7 +38,7 @@
     <meta property="og:title" content="Liana Labs" />
     <meta
       property="og:description"
-      content="Websites, apps, and tools for the things you do every day."
+      content="Liana Labs builds custom websites, mobile apps and tools that automate paperwork for small businesses."
     />
     <meta property="og:image" content="/og-image.webp" />
     <meta property="og:image:width" content="1200" />
@@ -43,7 +52,7 @@
     <meta name="twitter:title" content="Liana Labs" />
     <meta
       name="twitter:description"
-      content="Websites, apps, and tools for the things you do every day."
+      content="Liana Labs builds custom websites, mobile apps and tools that automate paperwork for small businesses."
     />
     <meta name="twitter:image" content="/og-image.webp" />
     <meta
@@ -51,13 +60,24 @@
       content="Liana Labs logo on a warm ivory background with sage and gold accents."
     />
     <link rel="canonical" href="https://lianalabs.org/" />
-    <title>Liana Labs</title>
-    <link rel="icon" href="liana-symbol.png" />
+    <title>Custom websites, apps and automation | Liana Labs</title>
+    <link rel="icon" href="/liana-symbol.png" />
     <link rel="stylesheet" href="studio.css" />
     <link rel="stylesheet" href="site-header.css" />
     <link rel="stylesheet" href="site-footer.css" />
+    <script src="studio-scene.js" defer></script>
     <script src="studio.js" defer></script>
     <script type="module" src="chat.js"></script>
+    <script type="module">
+      import { SERVICES } from '/service-data.js';
+      for (const service of SERVICES) {
+        const card = document.querySelector(`[data-service="${service.id}"]`);
+        if (!card) continue;
+        card.querySelector('[data-service-scope]').textContent = service.summary.en;
+        const price = card.querySelector('[data-service-price]');
+        if (price) price.textContent = service.priceNote.en;
+      }
+    </script>
     <script src="/business-info.js" defer></script>
   </head>
   <body id="top">
@@ -78,719 +98,435 @@
     </header>
     <main id="main">
       <section class="hero" aria-labelledby="intro" data-enter>
-        <div class="wrap hero-title">
-          <h1 id="intro">
-            Let’s make something<br />
-            you can use.
-          </h1>
-          <p>
-            Websites, apps, and tools for the things you do every day — made to fit the way you
-            already work.
-          </p>
-          <div class="hero-actions">
-            <a class="action" href="#work">See the work</a>
+        <div class="studio-stage">
+          <div class="wrap studio-intro">
+            <div class="hero-title">
+              <h1 id="intro">
+                Websites, apps &amp; <br />tools built around <br /><em>your work.</em>
+              </h1>
+              <p>
+                We help small businesses showcase their work online, record site visits and turn
+                everyday paperwork into simple software.
+              </p>
+              <div class="hero-actions">
+                <a class="action" href="/contact/">Discuss a project</a>
+                <a href="#work">See examples</a>
+              </div>
+              <p class="hero-note">Consultation available in English and 한국어.</p>
+            </div>
+            <div class="studio-model" aria-hidden="true">
+              <img src="studio-poster.webp" width="1400" height="1000" alt="" />
+              <canvas width="700" height="500"></canvas>
+            </div>
+            <nav class="work-jump" aria-label="Interactive examples">
+              <a href="#web"><small>Websites</small>Pottery studio</a>
+              <a href="#app"><small>Mobile apps</small>Riverside walk log</a>
+              <a href="#tools"><small>Automation</small>Spreadsheet to PDF</a>
+            </nav>
           </div>
-          <p class="hero-note">Start with a link, a file, or a few sentences.</p>
-        </div>
-        <nav class="work-jump wrap" aria-label="Examples">
-          <a href="#web" class="is-active">Websites</a>
-          <a href="#app">Apps</a>
-          <a href="#tools">Work tools</a>
-        </nav>
-        <div class="wrap hero-preview" id="web">
-          <section class="preview-frame" aria-labelledby="film-title">
-            <div class="preview-header">
-              <img src="liana-labs-logo.png" alt="Liana Labs" width="896" height="169" />
-              <span>Website demo</span>
-            </div>
-            <div class="preview-content">
-              <div class="preview-copy">
-                <h2 id="film-title">
-                  Pixel art<br />
-                  in motion.
-                </h2>
-                <p>
-                  A 3D scene of a pottery workshop, rendered in pixels for the web — sunlight,
-                  shelves, and wheels, one frame at a time. This is the kind of website we build for
-                  a studio that wants visitors to stay a while.
-                </p>
-              </div>
-              <div class="kiln-film">
-                <video
-                  width="256"
-                  height="176"
-                  poster="kiln-film-poster.webp"
-                  preload="none"
-                  muted
-                  loop
-                  playsinline
-                  aria-label="Sunlight moves across a pottery workshop as the camera passes"
-                >
-                  <source src="kiln-film.mp4" type="video/mp4" />
-                </video>
-                <input
-                  type="range"
-                  class="film-progress"
-                  id="filmProgress"
-                  min="0"
-                  max="100"
-                  value="0"
-                  step="0.1"
-                  aria-label="Seek video"
-                />
-                <button type="button" class="film-toggle" hidden>Play video</button>
-              </div>
-            </div>
-          </section>
         </div>
       </section>
-
       <section class="work wrap" id="work" aria-labelledby="work-title">
-        <h2 id="work-title">See what we can make.</h2>
-        <p class="section-intro">
-          Try a walk log or turn a spreadsheet into a quote. These are the kinds of tools we build
-          for clients. Each demo below is something you can touch — open it, run it, and change it.
-        </p>
-        <div class="service-cards">
-          <article class="service-card" data-reveal>
-            <svg
-              class="service-icon"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect
-                x="3"
-                y="4"
-                width="18"
-                height="13"
-                rx="2"
-                stroke="currentColor"
-                stroke-width="1.8"
-              />
-              <path
-                d="M8 21h8M12 17v4"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-              />
-            </svg>
-            <h3>Websites</h3>
+        <div class="work-heading">
+          <h2 id="work-title">What can we build for you?</h2>
+          <p>Try these demos to see how a project could work for your business.</p>
+        </div>
+        <article id="web" class="project">
+          <div class="project-copy">
+            <p class="eyebrow">01 &nbsp; / &nbsp; Websites</p>
+            <h3>Give customers a closer look at your work.</h3>
             <p>
-              A website for introducing, selling, or guiding visitors — opened right in the browser.
+              We build portfolios, product pages and business websites that make it easy to browse
+              your work and get in touch.
             </p>
-            <p class="service-result">
-              You receive a finished site, set up on its domain and ready to open.
-            </p>
-            <p class="service-prepare">Bring photos, text, or a link you like.</p>
-            <a class="service-link" href="#web">See the website demo</a>
-          </article>
-          <article class="service-card" data-reveal>
-            <svg
-              class="service-icon"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect
-                x="7"
-                y="2"
-                width="10"
-                height="20"
-                rx="3"
-                stroke="currentColor"
-                stroke-width="1.8"
-              />
-              <path
-                d="M11 18.5h2"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-              />
-            </svg>
-            <h3>Apps</h3>
-            <p>An app for everyday use on a phone — records, maps, photos, and checklists.</p>
-            <p class="service-result">
-              You receive the app ready to use on phones, set up for you.
-            </p>
-            <p class="service-prepare">
-              Bring how you use it today: memos or screenshots are enough.
-            </p>
-            <a class="service-link" href="#app">See the app demo</a>
-          </article>
-          <article class="service-card" data-reveal>
-            <svg
-              class="service-icon"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M6 2h8l4 4v16H6z"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M14 2v4h4M9 13h6M9 17h6"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <h3>Work tools &amp; documents</h3>
             <p>
-              Repeated document work as a tool — spreadsheets in, finished documents out. Built for
-              office paperwork and everyday documents.
+              For this pottery studio demo, we paired a collection photo with a short film so
+              visitors can see where the pieces are made.
             </p>
-            <p class="service-result">
-              You receive a working tool that turns the file you already keep into a finished
-              document.
+            <a class="project-link" href="/contact/?project=website"
+              >Discuss a website <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="ceramics">
+            <img
+              src="gallery-vessel.webp"
+              alt="Handmade stoneware vessel in a sunlit studio"
+              width="960"
+              height="720"
+              loading="lazy"
+            />
+            <div class="ceramics-title">
+              <span>Objects<br />in clay</span>
+              <a href="kiln-film.mp4" class="film-open" aria-controls="studio-film"
+                ><span aria-hidden="true">▶</span> Watch the studio film</a
+              >
+            </div>
+            <div class="kiln-film" id="studio-film" hidden>
+              <video
+                width="256"
+                height="176"
+                poster="kiln-film-poster.webp"
+                preload="none"
+                muted
+                loop
+                playsinline
+                controls
+                aria-label="Sunlight moves across a pixel art pottery workshop"
+              >
+                <source src="kiln-film.mp4" type="video/mp4" />
+              </video>
+              <button type="button" class="film-close">
+                Close film <span aria-hidden="true">×</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="app">
+          <div class="project-copy">
+            <p class="eyebrow">02 &nbsp; / &nbsp; Mobile apps</p>
+            <h3>Keep field notes, photos and locations together.</h3>
+            <p>
+              When your team visits a site, a custom app can keep the checklist, photos and address
+              in one record.
             </p>
-            <p class="service-prepare">Bring the spreadsheet or form you already use.</p>
-            <a class="service-link" href="#tools">See the quote demo</a>
-          </article>
-        </div>
-        <div class="scope-card" data-reveal>
-          <h3>Scope, in plain words</h3>
-          <div class="scope-columns">
-            <div>
-              <h4>Included</h4>
-              <ul class="scope-list scope-list--in">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M20 6L9 17l-5-5"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>A finished website, app, or tool — set up and running</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M20 6L9 17l-5-5"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>Server and domain configuration</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M20 6L9 17l-5-5"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>A first version you can try, refined in small rounds</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4>Not included</h4>
-              <ul class="scope-list scope-list--out">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M18 6L6 18M6 6l12 12"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                  <span>Source code handover</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M18 6L6 18M6 6l12 12"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                    />
-                  </svg>
-                  <span>Work beyond the agreed scope — we confirm scope together first</span>
-                </li>
-              </ul>
-            </div>
+            <p>
+              Try the riverside walk log. Replay the route and tap the map pin to see the photo
+              taken at that spot.
+            </p>
+            <a class="project-link" href="/contact/?project=app"
+              >Discuss a mobile app <span aria-hidden="true">↗</span></a
+            >
           </div>
-        </div>
-        <div class="work-stage">
-          <div class="demo" id="app" data-reveal>
-            <div class="demo-copy">
-              <h3>A walk worth keeping.</h3>
-              <p>
-                Save a route and pin photos along the way, so the walk stays easy to find later.
-                Built for someone who walks the same river path most days and wants to keep it.
-              </p>
-              <ul class="demo-points">
-                <li>Route drawn on a hand-made map</li>
-                <li>Photos pinned where they happened</li>
-              </ul>
-            </div>
-            <div class="app-stage">
-              <img
-                class="app-landscape"
-                src="walk-photo.webp"
-                alt=""
-                width="480"
-                height="220"
-                loading="lazy"
-              />
-              <div class="phone">
-                <div class="phone-status" aria-hidden="true">
-                  <span>9:41</span><span>●●● ▰</span>
+          <div class="app-stage">
+            <img
+              class="app-landscape"
+              src="walk-photo.webp"
+              alt=""
+              width="480"
+              height="220"
+              loading="lazy"
+            />
+            <div class="phone">
+              <div class="phone-status" aria-hidden="true"><span>9:41</span><span>●●● ▰</span></div>
+              <div class="phone-body">
+                <p class="app-brand">Afternoon walk</p>
+                <h4>Along the river</h4>
+                <p class="walk-meta">3.2 km · 45 min</p>
+                <div class="map">
+                  <canvas
+                    width="520"
+                    height="440"
+                    role="img"
+                    aria-label="Walking route along the Han River"
+                  ></canvas
+                  ><span>Han River</span
+                  ><button
+                    class="map-pin"
+                    type="button"
+                    aria-label="Hide riverside photo"
+                    aria-controls="walk-photo"
+                    aria-expanded="true"
+                  ></button>
                 </div>
-                <div class="phone-body">
-                  <p class="app-brand">Afternoon walk</p>
-                  <h4>Along the river</h4>
-                  <p class="walk-meta">3.2 km · 45 min</p>
-                  <div class="map">
-                    <canvas
-                      width="520"
-                      height="440"
-                      role="img"
-                      aria-label="Walking route along the Han River"
-                    ></canvas
-                    ><span>Han River</span
-                    ><button
-                      class="map-pin"
-                      type="button"
-                      aria-label="Hide riverside photo"
-                      aria-controls="walk-photo"
-                      aria-expanded="true"
-                    ></button>
-                  </div>
-                  <button type="button" class="route-replay" id="routeReplay">Replay route</button>
-                  <details class="walk-photo" id="walk-photo" open>
-                    <summary>Riverside photo</summary>
-                    <img
-                      src="walk-photo.webp"
-                      alt="Reeds by the river in late afternoon"
-                      width="480"
-                      height="220"
-                      loading="lazy"
-                    />
-                  </details>
-                </div>
+                <button type="button" class="route-replay" id="routeReplay">Replay route</button>
+                <details class="walk-photo" id="walk-photo" open>
+                  <summary>Riverside photo</summary>
+                  <img
+                    src="walk-photo.webp"
+                    alt="Reeds by the river in late afternoon"
+                    width="480"
+                    height="220"
+                    loading="lazy"
+                  />
+                </details>
               </div>
             </div>
           </div>
-
-          <div class="demo" id="tools" data-reveal>
-            <div class="demo-copy">
-              <h3>From spreadsheet to quote.</h3>
-              <p>
-                Turn the rows you already keep into a PDF you can send, totals included. No retyping
-                and no reformatting — the numbers you keep become the document you send.
-              </p>
-              <ul class="demo-points">
-                <li>Reads the spreadsheet you already keep</li>
-                <li>Ends as a shareable PDF</li>
-              </ul>
-              <a class="inline-link" href="sample-quote.pdf" download>Download sample PDF</a>
+        </article>
+        <article class="project" id="tools">
+          <div class="project-copy">
+            <p class="eyebrow">03 &nbsp; / &nbsp; Workflow automation</p>
+            <h3>Turn a spreadsheet into a quote.</h3>
+            <p>
+              If you copy the same rows into a document for every order, we can build a tool that
+              calculates totals and fills in your own PDF template.
+            </p>
+            <p>
+              Change either amount to see the preview update. The
+              <a href="sample-quote.pdf" download>sample PDF</a> shows the original figures.
+            </p>
+            <a class="project-link" href="/contact/?project=automation"
+              >Discuss a custom tool <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="documents">
+            <div class="document-input">
+              <h4>Spreadsheet</h4>
+              <div class="spreadsheet">
+                <strong>quote.xlsx</strong>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Item</th>
+                      <th scope="col">Amount (₩)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Exhibition poster</td>
+                      <td>
+                        <input
+                          class="amount-input"
+                          type="number"
+                          min="0"
+                          step="1000"
+                          value="120000"
+                          data-amount
+                          aria-label="Amount for Exhibition poster"
+                        />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Artwork cards</td>
+                      <td>
+                        <input
+                          class="amount-input"
+                          type="number"
+                          min="0"
+                          step="1000"
+                          value="80000"
+                          data-amount
+                          aria-label="Amount for Artwork cards"
+                        />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <button
+                class="action quote-toggle"
+                type="button"
+                aria-controls="quote-result"
+                aria-expanded="true"
+                hidden
+              >
+                Build quote
+              </button>
             </div>
-            <div class="documents">
-              <div class="document-input">
-                <h4>Spreadsheet</h4>
-                <div class="spreadsheet">
-                  <strong>quote.xlsx</strong>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Item</th>
-                        <th scope="col">Amount</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Exhibition poster</td>
-                        <td>
-                          <input
-                            class="amount-input"
-                            type="number"
-                            min="0"
-                            step="1000"
-                            value="120000"
-                            data-amount
-                            aria-label="Amount for Exhibition poster"
-                          />
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>Artwork cards</td>
-                        <td>
-                          <input
-                            class="amount-input"
-                            type="number"
-                            min="0"
-                            step="1000"
-                            value="80000"
-                            data-amount
-                            aria-label="Amount for Artwork cards"
-                          />
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+            <div class="document-output">
+              <h4>Quote preview</h4>
+              <div class="quote" id="quote-result" role="region" aria-label="Quote preview">
+                <div class="quote-header"><b>Quote</b><span>LIANA LABS</span></div>
+                <div class="quote-line">
+                  <span>Exhibition poster</span><span data-quote-amount>₩120,000</span>
                 </div>
-                <button
-                  class="action quote-toggle"
-                  type="button"
-                  aria-controls="quote-result"
-                  aria-expanded="true"
-                  hidden
-                >
-                  Build quote
-                </button>
-              </div>
-              <div class="document-output">
-                <h4>PDF quote</h4>
-                <div class="quote" id="quote-result" role="region" aria-label="Quote preview">
-                  <div class="quote-header"><b>Quote</b><span>LIANA LABS</span></div>
-                  <div class="quote-line">
-                    <span>Exhibition poster</span><span data-quote-amount>₩120,000</span>
-                  </div>
-                  <div class="quote-line">
-                    <span>Artwork cards</span><span data-quote-amount>₩80,000</span>
-                  </div>
-                  <div class="quote-total"><span>Total</span><b data-quote-total>₩200,000</b></div>
+                <div class="quote-line">
+                  <span>Artwork cards</span><span data-quote-amount>₩80,000</span>
                 </div>
-                <p class="quote-empty" hidden>The line items from your spreadsheet appear here.</p>
+                <div class="quote-total"><span>Total</span><b data-quote-total>₩200,000</b></div>
               </div>
+              <p class="quote-empty" hidden>Choose “Show preview” to see your quote.</p>
             </div>
           </div>
-        </div>
-        <div class="example-strip" data-reveal>
-          <h3 class="example-title">Example directions</h3>
-          <div class="example-grid">
-            <figure class="example-card">
-              <img
-                src="gallery-vessel.webp"
-                alt="Ceramic vessel photographed for a shop"
-                width="960"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>
-                <strong>Shops and studios</strong>
-                <span>Product pages that show the piece, not just the name.</span>
-                <a href="#web">See the website demo</a>
-              </figcaption>
-            </figure>
-            <figure class="example-card">
-              <img
-                src="onsil-terrarium.webp"
-                alt="Glass terrarium with moss and ferns"
-                width="1200"
-                height="800"
-                loading="lazy"
-              />
-              <figcaption>
-                <strong>Gardens and hobbies</strong>
-                <span>A small record of growth, kept where you can see it.</span>
-                <a href="#app">See the app demo</a>
-              </figcaption>
-            </figure>
-            <figure class="example-card">
-              <img
-                src="kiln-pixels.png"
-                alt="Pixel-art pottery workshop interior"
-                width="320"
-                height="224"
-                loading="lazy"
-              />
-              <figcaption>
-                <strong>Interactive scenes</strong>
-                <span>The workshop above, built pixel by pixel.</span>
-                <a href="#web">Watch the scene</a>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
+        </article>
       </section>
-
       <section class="tools-promo wrap" aria-labelledby="tools-promo-title">
         <div>
-          <p class="eyebrow">Free browser tools</p>
-          <h2 id="tools-promo-title">A few useful things, ready when you are.</h2>
-          <p>Format JSON, count words, or change text case. No account needed.</p>
+          <h2 id="tools-promo-title">Tools we’ve built</h2>
+          <p>Try our free tools in your browser. No account needed.</p>
+          <a class="project-link" href="/tools/"
+            >Browse all tools <span aria-hidden="true">↗</span></a
+          >
         </div>
-        <a class="action" href="/tools/">Browse free tools</a>
+        <nav aria-label="Free browser tools">
+          <a href="/tools/document-text-extractor/"
+            >Extract text from a document <span aria-hidden="true">↗</span></a
+          >
+          <a href="/tools/qr-code-generator/"
+            >Create a QR code or barcode <span aria-hidden="true">↗</span></a
+          >
+          <a href="/tools/format-converter/"
+            >Convert CSV, JSON or YAML files <span aria-hidden="true">↗</span></a
+          >
+        </nav>
       </section>
 
+      <section class="services wrap" id="services" aria-labelledby="services-title">
+        <div class="services-heading">
+          <h2 id="services-title">Ways to work with us</h2>
+          <p>
+            Free tools you can use today, a public board for new tool ideas, and paid projects
+            scoped with you first. Final scope, cost and schedule are confirmed after a direct
+            consultation.
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card" data-service="free-tools">
+            <p class="eyebrow">Free · ready to use</p>
+            <h3>Existing browser tools</h3>
+            <p data-service-scope>
+              QR codes, converters, text tools and more — running in your browser, no account.
+            </p>
+            <a class="project-link" href="/tools/"
+              >Browse free tools <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card" data-service="free-request">
+            <p class="eyebrow">Free · request</p>
+            <h3>Request a new free tool</h3>
+            <p data-service-scope>
+              Simple browser-only tools are reviewed on our public board. Your request text is
+              public; your email stays private.
+            </p>
+            <a class="project-link" href="/tools/requests/"
+              >Post a request <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card" data-service="custom-tool">
+            <p class="eyebrow">Paid · custom tool</p>
+            <h3>Tools for your paperwork</h3>
+            <p data-service-scope>
+              Built around your files and templates, like spreadsheet to PDF quotes.
+            </p>
+            <p class="service-price-note" data-service-price></p>
+            <a class="project-link" href="/contact/?project=automation"
+              >Discuss a custom tool <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card" data-service="website">
+            <p class="eyebrow">Paid · website</p>
+            <h3>Websites</h3>
+            <p data-service-scope>
+              Portfolios, product pages and business sites that make your work easy to browse.
+            </p>
+            <p class="service-price-note" data-service-price></p>
+            <a class="project-link" href="/contact/?project=website"
+              >Discuss a website <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="service-card" data-service="app">
+            <p class="eyebrow">Paid · app</p>
+            <h3>Web &amp; mobile apps</h3>
+            <p data-service-scope>
+              Field notes, photos and locations kept in one record for your team.
+            </p>
+            <p class="service-price-note" data-service-price></p>
+            <a class="project-link" href="/contact/?project=app"
+              >Discuss an app <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
       <section class="process" id="process" aria-labelledby="process-title">
         <div class="wrap process-body">
           <div>
-            <h2 id="process-title">Start with what you have.</h2>
+            <h2 id="process-title">How we work with you</h2>
             <p class="section-intro">
-              A spreadsheet, a sketch, or a simple idea is enough to get started.
+              A few sentences about your business and the problem you want to solve are enough to
+              start.
             </p>
+            <a class="project-link" href="/contact/"
+              >Tell us about your project <span aria-hidden="true">↗</span></a
+            >
           </div>
           <ol class="process-list">
-            <li data-reveal>
-              <h3>Show us how you work</h3>
+            <li>
+              <h3>Agree on the scope and cost</h3>
               <p>
-                We look at what you use and where time goes. Then we pick the one thing worth fixing
-                first.
+                We ask who will use it, what they need to do and when you need it. We outline the
+                work, timing and price before you decide.
               </p>
             </li>
-            <li data-reveal>
-              <h3>Make the first version</h3>
+            <li>
+              <h3>Try a working version</h3>
               <p>
-                We agree on what you need to try first. You get something real to click, not a slide
-                deck.
+                You test the main task, like requesting a quote or logging a visit. We use your
+                feedback to refine the details.
               </p>
             </li>
-            <li data-reveal>
-              <h3>Try it and refine it</h3>
+            <li>
+              <h3>Launch and get set up</h3>
               <p>
-                We improve it based on how you use it. Small rounds, in plain language, until it
-                fits. Delivery includes server and domain setup; source code is not handed over.
+                We configure the server and domain where needed, check the finished work with you
+                and show you how to use it.
               </p>
             </li>
           </ol>
         </div>
-        <div class="wrap delivery-card" data-reveal>
-          <h3>What you receive</h3>
-          <ul class="delivery-list">
-            <li>The finished website, app, or tool — set up and running</li>
-            <li>Server and domain configured for you</li>
-            <li>A first version you can try before we refine it</li>
-          </ul>
-        </div>
       </section>
-
       <section class="questions wrap" id="faq" aria-labelledby="faq-title">
         <div>
-          <h2 id="faq-title">Before you ask.</h2>
-          <p class="section-intro">The short answers, before you write.</p>
+          <h2 id="faq-title">Questions before you start</h2>
+          <p class="section-intro">Unsure whether your project is a fit?</p>
+          <button type="button" class="project-link" data-chat-open>
+            Ask us in chat <span aria-hidden="true">↗</span>
+          </button>
         </div>
         <div class="question-list">
-          <details data-reveal open>
-            <summary>How do we start?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  Tell us what you would like to make using the chat button at the bottom right of
-                  this page. Leave your email first — that is where our reply goes.
-                </p>
-              </div>
-            </div>
+          <details open>
+            <summary>What should I send first?</summary>
+            <p>
+              Tell us what you do today and what you want to change. For example, “We prepare every
+              quote by hand in Excel. Can you help us send a PDF to each customer?”
+            </p>
+            <p>
+              A link or a short description is fine. If a file helps, email us a sample with private
+              details removed.
+            </p>
           </details>
-          <details data-reveal>
-            <summary>What should I prepare?</summary>
-            <div class="faq-body">
-              <div>
-                <ul class="prep-list">
-                  <li>
-                    <label>
-                      <input type="checkbox" />
-                      <span>A link to your current website, if you have one</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label>
-                      <input type="checkbox" />
-                      <span>The spreadsheet or form you already use</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label>
-                      <input type="checkbox" />
-                      <span>A sketch, or a few notes about the task</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label>
-                      <input type="checkbox" />
-                      <span>A note of where your time goes today</span>
-                    </label>
-                  </li>
-                </ul>
-              </div>
-            </div>
+          <details>
+            <summary>How much will it cost, and how long will it take?</summary>
+            <p>
+              That depends on the pages, features and systems involved, so we confirm the final
+              scope, cost and schedule with you after a direct consultation. Share any deadline or
+              budget range you have in mind — “not sure yet” is fine too.
+            </p>
           </details>
-          <details data-reveal>
-            <summary>What happens next?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  We look at what you sent, agree on a first version you can try, and refine it in
-                  small rounds until it fits how you work.
-                </p>
-              </div>
-            </div>
+          <details>
+            <summary>Do I need a domain or server?</summary>
+            <p>
+              We can work with your existing setup or help you get started. Server and domain setup
+              are included when the project needs them.
+            </p>
           </details>
-          <details data-reveal>
-            <summary>I only have an idea. Is that enough?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  Yes — a spreadsheet, a sketch, or a simple idea is enough to start. We will look
-                  at what you have and agree on a first version together.
-                </p>
-              </div>
-            </div>
-          </details>
-          <details data-reveal>
-            <summary>What kinds of things can I ask about?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  Websites, apps, and work tools for everyday tasks — the three examples above. If
-                  yours is close to one of those, send it through the chat and we will tell you
-                  whether it fits.
-                </p>
-              </div>
-            </div>
-          </details>
-          <details data-reveal>
-            <summary>Do I need my own server or domain?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  No — delivery includes server and domain setup, so the finished site arrives
-                  running.
-                </p>
-              </div>
-            </div>
-          </details>
-          <details data-reveal>
+          <details>
             <summary>What do I receive at the end?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  The finished website or tool, set up and running. Source code is not handed over.
-                </p>
-              </div>
-            </div>
+            <p>
+              You receive a working website, app or tool with the features we agreed on. Source code
+              handover isn’t included.
+            </p>
           </details>
-          <details data-reveal>
-            <summary>How much does it cost?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  It depends on the scope. Send us what you have through the chat and we will reply
-                  with a quote after looking at your materials.
-                </p>
-              </div>
-            </div>
-          </details>
-          <details data-reveal>
-            <summary>What if I am not sure what I need?</summary>
-            <div class="faq-body">
-              <div>
-                <p>
-                  Start with the problem, not the solution: send the task that takes your time, and
-                  we will tell you whether a tool helps — and what shape it could take.
-                </p>
-              </div>
-            </div>
+          <details>
+            <summary>Can I add features later?</summary>
+            <p>
+              Yes. If a request falls outside the agreed work, we’ll review how it affects the price
+              and schedule with you before making changes.
+            </p>
           </details>
         </div>
       </section>
-
       <section class="close" id="contact" aria-labelledby="contact-title">
         <div class="wrap close-inner">
-          <div data-reveal>
-            <h2 id="contact-title">Tell us what you have in mind.</h2>
+          <div>
+            <h2 id="contact-title">What would you like to make easier?</h2>
             <p>
-              Send us what you’re working with today — a link, a file, or a few sentences is enough.
+              Send a quick note about your project. We’ll reply by email with any questions and a
+              suggested next step.
             </p>
             <div class="close-actions">
-              <button type="button" class="action" data-chat-open>Chat with us</button>
-              <a
-                class="action-ghost"
-                href="mailto:boyd@lianalabs.org?subject=Liana%20Labs%20inquiry"
-                >Email instead</a
-              >
+              <a class="action" href="/contact/">Discuss a project</a>
+              <button type="button" class="action-ghost" data-chat-open>Chat with us</button>
             </div>
             <p class="close-alt">
-              Prefer email?
-              <a href="mailto:boyd@lianalabs.org">boyd@lianalabs.org</a>
+              <a href="/contact/">boyd@lianalabs.org</a>
+              <button type="button" class="copy-email" data-copy-email>Copy email</button>
             </p>
-            <button type="button" class="copy-email" data-copy-email>Copy email</button>
           </div>
-          <!-- asset slot: closing image — swap the image file to replace -->
-          <img
-            data-reveal
-            src="liana-botanical.webp"
-            alt=""
-            width="960"
-            height="820"
-            loading="lazy"
-          />
+          <img src="liana-botanical.webp" alt="" width="960" height="820" loading="lazy" />
         </div>
       </section>
     </main>
-    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
-      <div class="wrap site-footer-inner">
-        <div class="site-footer-main">
-          <div class="site-footer-call">
-            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
-            <h2 id="site-footer-title">Make the next step useful.</h2>
-            <a class="site-footer-action" href="/contact/"
-              >Start a conversation <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div class="site-footer-support">
-            <div class="site-footer-info">
-              <p class="site-footer-group-label">Business information</p>
-              <dl class="site-footer-details">
-                <div>
-                  <dt>Business name</dt>
-                  <dd data-business="legalName">Liana Labs</dd>
-                </div>
-                <div>
-                  <dt>Representative</dt>
-                  <dd data-business="representative">Sungwon Choi</dd>
-                </div>
-                <div>
-                  <dt>Location</dt>
-                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
-                </div>
-                <div>
-                  <dt>Email</dt>
-                  <dd>
-                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <div class="site-footer-nav">
-              <p class="site-footer-group-label">Explore</p>
-              <nav class="site-footer-links" aria-label="Explore Liana Labs">
-                <a href="/">Studio</a>
-                <a href="/tools/">Tools</a>
-                <a href="/blog/">Blog</a>
-                <a href="/contact/">Contact</a>
-              </nav>
-            </div>
-          </div>
-        </div>
-        <div class="site-footer-bottom">
-          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
-          <a href="#top">Back to top</a>
-        </div>
-      </div>
-    </footer>
+    <!-- site-footer -->
     <div class="chat-teaser" id="chatTeaser" hidden>
       <button type="button" class="chat-teaser-main" data-chat-open>
         <img src="liana-symbol.png" alt="" width="128" height="128" />
@@ -835,7 +571,6 @@
           stroke-linejoin="round"
         />
       </svg>
-      <span class="chat-badge" id="chatBadge" hidden>0</span>
     </button>
     <section class="chat-panel" id="chatPanel" hidden aria-labelledby="chatTitle">
       <h2 class="sr-only" id="chatTitle">Chat with Liana Labs</h2>
@@ -854,65 +589,18 @@
       </header>
       <div class="chat-meta" id="chatMeta" hidden>
         <span id="chatEmailLabel"></span>
-        <button type="button" id="chatChangeEmail">Change email</button>
+        <button type="button" id="chatReset">New consultation</button>
       </div>
       <div class="chat-body">
-        <form class="chat-email" id="chatEmailForm" novalidate>
-          <p class="chat-greeting">
-            Hi — what would you like to make? First, where should we reply?
-          </p>
-          <label for="chatEmail">Email address</label>
-          <input
-            id="chatEmail"
-            type="email"
-            autocomplete="email"
-            inputmode="email"
-            maxlength="254"
-            placeholder="you@example.com"
-            required
-          />
-          <label class="chat-consent">
-            <input id="chatPrivacyConsent" type="checkbox" required />
-            <span>
-              I consent to using my email and messages to provide chat support. Read the
-              <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer">Privacy Notice</a>.
-            </span>
-          </label>
-          <label class="chat-consent">
-            <input id="chatTransferConsent" type="checkbox" required />
-            <span>
-              I consent to processing by Supabase in Mumbai, India and, for chat email alerts,
-              Resend in the United States.
-            </span>
-          </label>
-          <p class="chat-error" id="chatEmailError" role="alert" hidden></p>
-          <button type="submit" class="action chat-start">Start chat</button>
-        </form>
-        <div class="chat-main" id="chatMain" hidden>
-          <div
-            class="chat-messages"
-            id="chatMessages"
-            tabindex="0"
-            aria-live="polite"
-            aria-label="Conversation"
-          ></div>
-          <form class="chat-input-row" id="chatSendForm">
-            <label class="sr-only" for="chatText">Message</label>
-            <input id="chatText" type="text" placeholder="Write a message…" autocomplete="off" />
-            <button type="submit" class="chat-send" aria-label="Send message">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-          </form>
-          <p class="chat-helper" id="chatHelper"></p>
-        </div>
+        <div
+          class="chat-messages"
+          id="chatMessages"
+          tabindex="0"
+          aria-live="polite"
+          aria-label="Conversation"
+        ></div>
+        <div class="chat-flow" id="chatFlow"></div>
+        <p class="chat-helper" id="chatHelper"></p>
       </div>
     </section>
   </body>

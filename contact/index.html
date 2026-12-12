@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../studio.css" />
     <link rel="stylesheet" href="../site-header.css" />
     <link rel="stylesheet" href="../site-footer.css" />
-    <script src="contact.js" defer></script>
+    <script type="module" src="contact.js"></script>
     <script src="/business-info.js" defer></script>
   </head>
   <body class="inquiry-page" id="top">
@@ -36,12 +36,12 @@
         <p class="inquiry-kicker">Project inquiry</p>
         <h1 id="inquiry-title">Tell us what you’d like to make.</h1>
         <p class="inquiry-lead">
-          Websites, apps, and work tools should fit the way people actually work. Tell us what needs
-          to change and what a useful result would look like.
+          A short description is enough. Tell us who needs it and what you’d like them to be able to
+          do. We’ll reply by email.
         </p>
-        <a class="inquiry-email" href="mailto:boyd@lianalabs.org">
-          <span>Prefer email?</span>
-          <strong>boyd@lianalabs.org <span aria-hidden="true">↗</span></strong>
+        <a class="inquiry-email" href="#inquiry-form-title">
+          <span>Prefer to write directly?</span>
+          <strong>Use the form below <span aria-hidden="true">↗</span></strong>
         </a>
         <div class="inquiry-guidance">
           <h2>Helpful details</h2>
@@ -57,19 +57,14 @@
           <p class="inquiry-kicker">Start here</p>
           <h2 id="inquiry-form-title">Share a few details.</h2>
         </header>
-        <form
-          class="inquiry-form"
-          action="mailto:boyd@lianalabs.org"
-          method="post"
-          enctype="text/plain"
-        >
+        <form class="inquiry-form" id="contact-form" novalidate>
           <div class="inquiry-field">
             <label for="topic">What are you planning?</label>
             <select id="topic" name="topic" required>
               <option value="">Choose a topic</option>
-              <option>Website</option>
-              <option>Mobile app</option>
-              <option>Work tool or automation</option>
+              <option data-project="website">Website</option>
+              <option data-project="app">Mobile app</option>
+              <option data-project="automation">Work tool or automation</option>
               <option>I’m still deciding</option>
               <option>Something else</option>
             </select>
@@ -101,14 +96,14 @@
             />
           </div>
           <div class="inquiry-field">
-            <label for="message">What would you like to make easier?</label>
+            <label for="message">What would you like us to build?</label>
             <textarea
               id="message"
               name="message"
               rows="5"
               required
               maxlength="1200"
-              placeholder="Describe the task, who it affects, and what you want to happen instead."
+              placeholder="For example, we’d like customers to browse our ceramics and ask about custom orders."
             ></textarea>
           </div>
           <label class="inquiry-consent">
@@ -116,76 +111,33 @@
             <span>
               I have read the
               <a href="/legal/?lang=en#privacy" target="_blank" rel="noreferrer">Privacy Notice</a>
-              and consent to Liana Labs using these details to review and respond to my inquiry.
-              This page only prepares a draft; nothing is sent until I choose to send it in my email
-              app. My email provider and the recipient’s provider may process the message under
-              their own terms.
+              and consent to Liana Labs using these details to review and respond to my inquiry. The
+              form sends your details to Liana Labs through our secure web form; we reply by email.
             </span>
           </label>
+          <label class="inquiry-consent">
+            <input id="inquiry-transfer" name="transferConsent" type="checkbox" required />
+            <span>
+              I consent to processing by Supabase in Mumbai, India and, for email delivery, Resend
+              in the United States.
+            </span>
+          </label>
+          <label class="inquiry-honeypot" aria-hidden="true" hidden>
+            Leave this field blank
+            <input name="website" type="text" tabindex="-1" autocomplete="off" />
+          </label>
           <p class="inquiry-helper" id="send-help">
-            Your name, email, and project details are included in an email draft. Review it and
-            choose whether to send.
+            Your details are sent only to Liana Labs so we can reply. Nothing is posted publicly.
           </p>
           <div class="inquiry-actions">
             <button type="submit" aria-describedby="send-help">
-              Open email draft <span aria-hidden="true">↗</span>
+              Send inquiry <span aria-hidden="true">↗</span>
             </button>
-            <button type="button" class="inquiry-copy" hidden>Copy message</button>
           </div>
           <p class="inquiry-status" role="status"></p>
         </form>
       </section>
     </main>
-    <footer class="footer closing site-footer" aria-labelledby="site-footer-title">
-      <div class="wrap site-footer-inner">
-        <div class="site-footer-main">
-          <div class="site-footer-call">
-            <p class="site-footer-kicker" data-business="legalName">Liana Labs</p>
-            <h2 id="site-footer-title">Make the next step useful.</h2>
-            <a class="site-footer-action" href="/#work"
-              >See selected work <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div class="site-footer-support">
-            <div class="site-footer-info">
-              <p class="site-footer-group-label">Business information</p>
-              <dl class="site-footer-details">
-                <div>
-                  <dt>Business name</dt>
-                  <dd data-business="legalName">Liana Labs</dd>
-                </div>
-                <div>
-                  <dt>Representative</dt>
-                  <dd data-business="representative">Sungwon Choi</dd>
-                </div>
-                <div>
-                  <dt>Location</dt>
-                  <dd data-business="address">Teheran-ro 70-gil, Gangnam-gu, Seoul</dd>
-                </div>
-                <div>
-                  <dt>Email</dt>
-                  <dd>
-                    <a href="mailto:boyd@lianalabs.org" data-business="email">boyd@lianalabs.org</a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-            <div class="site-footer-nav">
-              <p class="site-footer-group-label">Explore</p>
-              <nav class="site-footer-links" aria-label="Explore Liana Labs">
-                <a href="/">Studio</a>
-                <a href="/tools/">Tools</a>
-                <a href="/blog/">Blog</a>
-                <a href="/contact/">Contact</a>
-              </nav>
-            </div>
-          </div>
-        </div>
-        <div class="site-footer-bottom">
-          <span>© 2026 <span data-business="legalName">Liana Labs</span></span>
-          <a href="#top">Back to top</a>
-        </div>
-      </div>
-    </footer>
+    <!-- site-footer variant="contact" -->
   </body>
 </html>

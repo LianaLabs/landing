@@ -1,0 +1,315 @@
+html {
+  scroll-behavior: auto;
+}
+/* Share the contact layout and the studio heading scale. */
+.request-board-main .inquiry-layout {
+  padding-block: clamp(36px, 5vw, 56px);
+}
+.tool-hero h1 {
+  max-width: 12ch;
+  text-wrap: balance;
+}
+.tool-hero .inquiry-guidance {
+  margin-top: 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tool-hero[data-enter] .request-intro {
+    animation: hero-enter 0.4s ease-out both;
+  }
+}
+.request-board-main :focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.request-board-main button:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+.request-board-main .inquiry-field {
+  min-width: 0;
+  align-content: start;
+}
+.inquiry-field > span:first-child,
+.request-consent-section legend {
+  font-size: 14px;
+  font-weight: 700;
+}
+.inquiry-form-heading p {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.request-consent-section {
+  min-width: 0;
+  padding: 8px 0 0;
+  margin: 0;
+  border: 0;
+}
+.request-consent-section legend {
+  padding: 0;
+}
+.inquiry-consent {
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.request-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.request-similar,
+.request-reply {
+  padding: 16px;
+  background: var(--sage);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.request-empty-state {
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+}
+.request-similar {
+  margin-bottom: 16px;
+}
+.request-similar ul {
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+}
+.request-similar button,
+.request-back,
+#thread-tool-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--forest);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.request-similar button:hover,
+.request-back:hover,
+#thread-tool-link a:hover {
+  text-decoration-thickness: 2px;
+}
+.request-board-feed {
+  padding-block: clamp(36px, 5vw, 56px);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.request-board-feed-heading,
+.request-replies-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.request-board-feed-heading h2 {
+  font-size: clamp(24px, 2.8vw, 34px);
+  letter-spacing: -0.055em;
+}
+.request-board-main .action {
+  gap: 12px;
+  font-size: 14px;
+}
+.request-browse-note {
+  margin: 20px 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.request-board-feed-heading p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+.request-button-secondary {
+  flex: none;
+  border-color: #aebdb2;
+  background: transparent;
+  color: var(--forest);
+}
+.request-button-secondary:hover {
+  background: var(--sage);
+}
+.request-empathy {
+  margin-top: 14px;
+  gap: 8px;
+}
+.request-empathy[aria-pressed='true'] {
+  background: var(--forest);
+  color: var(--paper);
+}
+.inquiry-status[data-state='error'] {
+  color: #852b23;
+}
+.inquiry-status[data-state='success'] {
+  font-weight: 700;
+}
+.request-discussions {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 24px;
+  gap: clamp(24px, 4vw, 56px);
+}
+@media (min-width: 861px) {
+  .request-board-main .inquiry-layout,
+  .request-discussions:has(.request-thread:not([hidden])) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .request-intro,
+  .request-discussions:has(.request-thread:not([hidden])) .request-list-column {
+    grid-column: 1 / 6;
+  }
+  .request-board-main .inquiry-panel,
+  .request-thread {
+    grid-column: 6 / -1;
+  }
+}
+.request-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+.request-page-status {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.request-list,
+.request-replies {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.request-card {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fffdf7;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    translate 160ms ease,
+    border-color 160ms ease;
+}
+.request-card:hover,
+.request-card[aria-pressed='true'] {
+  border-color: var(--forest);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .request-card:hover {
+    translate: 0 -2px;
+  }
+}
+.request-card-title,
+.request-thread h4 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+.request-card-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--muted);
+}
+.request-card-meta,
+.request-thread-meta,
+.request-reply-meta,
+.request-count,
+#reply-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.request-status {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--sage);
+  color: var(--forest);
+  font-weight: 650;
+}
+.request-status--reviewing {
+  background: #f0dfba;
+  color: #6d4c0d;
+}
+.request-status--planned {
+  background: #d7e3ee;
+  color: #2c4a66;
+}
+.request-status--done {
+  background: var(--forest);
+  color: var(--paper);
+}
+.request-status--unavailable {
+  background: #e8d5cf;
+  color: #7a3327;
+}
+.request-card,
+.request-thread {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.request-thread {
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  background: #fffdf7;
+}
+.request-thread h3 {
+  margin-block: 12px;
+  font-size: clamp(24px, 2.5vw, 32px);
+}
+.request-thread-body,
+.request-reply-body {
+  margin-top: 12px;
+  white-space: pre-wrap;
+}
+.request-replies-heading,
+.reply-form {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.reply-form h4 {
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) {
+  .request-discussions:has(.request-thread:not([hidden])) .request-list-column {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .request-board-main .inquiry-layout {
+    padding-block: 24px 36px;
+  }
+  .tool-hero .inquiry-guidance {
+    display: none;
+  }
+  .request-board-feed-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .request-board-main .action {
+    width: 100%;
+  }
+}

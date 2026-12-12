@@ -73,30 +73,6 @@ function drawWalk(progress) {
 
 drawWalk(1);
 
-const hero = /** @type {HTMLElement} */ (document.querySelector('.hero'));
-let frame = 0;
-function renderHero() {
-  frame = 0;
-  if (reduce.matches) {
-    hero.style.removeProperty('--hero-p');
-    return;
-  }
-  const bounds = hero.getBoundingClientRect();
-  const progress = Math.min(1, Math.max(0, -bounds.top / bounds.height));
-  hero.style.setProperty('--hero-p', progress.toFixed(3));
-}
-function scheduleHero() {
-  if (!frame) frame = requestAnimationFrame(renderHero);
-}
-function syncMotion() {
-  document.documentElement.classList.toggle('motion', !reduce.matches);
-  scheduleHero();
-}
-addEventListener('scroll', scheduleHero, { passive: true });
-addEventListener('resize', scheduleHero);
-reduce.addEventListener('change', syncMotion);
-syncMotion();
-
 const photo = /** @type {HTMLDetailsElement} */ (document.getElementById('walk-photo'));
 const pin = /** @type {HTMLButtonElement} */ (document.querySelector('.map-pin'));
 pin.addEventListener('click', () => {
@@ -115,47 +91,39 @@ function showQuote(show) {
   quote.hidden = !show;
   quoteEmpty.hidden = show;
   quoteButton.setAttribute('aria-expanded', String(show));
-  quoteButton.textContent = show ? 'Reset preview' : 'Build quote';
+  quoteButton.textContent = show ? 'Hide preview' : 'Show preview';
 }
 showQuote(true);
 quoteButton.hidden = false;
 quoteButton.addEventListener('click', () => showQuote(Boolean(quote.hidden)));
 
-const film = /** @type {HTMLVideoElement} */ (document.querySelector('.kiln-film video'));
-const filmToggle = /** @type {HTMLButtonElement} */ (document.querySelector('.film-toggle'));
-let filmVisible = false;
-/** @type {boolean | null} */
-let playbackPreference = null;
-function syncFilm() {
-  if (filmVisible && (playbackPreference ?? !reduce.matches)) {
-    film.play().catch(() => {});
-  } else {
-    film.pause();
-  }
+const filmPanel = /** @type {HTMLElement} */ (document.getElementById('studio-film'));
+const film = /** @type {HTMLVideoElement} */ (filmPanel.querySelector('video'));
+const filmOpen = /** @type {HTMLAnchorElement} */ (document.querySelector('.film-open'));
+const filmClose = /** @type {HTMLButtonElement} */ (filmPanel.querySelector('.film-close'));
+
+filmOpen.addEventListener('click', event => {
+  event.preventDefault();
+  filmPanel.hidden = false;
+  filmOpen.hidden = true;
+  filmClose.focus({ preventScroll: true });
+  film.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+});
+function closeFilm() {
+  film.pause();
+  filmPanel.hidden = true;
+  filmOpen.hidden = false;
+  filmOpen.focus({ preventScroll: true });
 }
+filmClose.addEventListener('click', closeFilm);
+filmPanel.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeFilm();
+});
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      filmVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
-      syncFilm();
-    },
-    { threshold: 0.35 },
-  );
-  observer.observe(film);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) film.pause();
+  }).observe(filmPanel);
 }
-filmToggle.hidden = false;
-filmToggle.addEventListener('click', () => {
-  playbackPreference = film.paused;
-  if (playbackPreference) film.play().catch(() => {});
-  else film.pause();
-});
-film.addEventListener('play', () => {
-  filmToggle.textContent = 'Pause video';
-});
-film.addEventListener('pause', () => {
-  filmToggle.textContent = 'Play video';
-});
-reduce.addEventListener('change', syncFilm);
 
 // Keep the main-navigation section indicator in sync with the visible home section.
 const sectionNavItems = /** @type {{ link: HTMLAnchorElement, target: HTMLElement }[]} */ ([]);
@@ -196,48 +164,6 @@ addEventListener('scroll', scheduleSectionNav, { passive: true });
 addEventListener('resize', scheduleSectionNav);
 updateSectionNav();
 
-// Work-jump scrollspy: highlight the demo section currently in view.
-const jumpLinks = document.querySelectorAll('.work-jump a');
-/** @type {{ link: Element, target: HTMLElement }[]} */
-const jumpSections = [];
-for (const link of jumpLinks) {
-  const href = link.getAttribute('href') ?? '';
-  const id = href.startsWith('#') ? href.slice(1) : '';
-  const target = id ? document.getElementById(id) : null;
-  if (target) jumpSections.push({ link, target });
-}
-if (jumpSections.length > 0 && 'IntersectionObserver' in window) {
-  const spy = new IntersectionObserver(
-    entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const { link, target } of jumpSections) {
-          link.classList.toggle('is-active', target === entry.target);
-        }
-      }
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-  for (const { target } of jumpSections) spy.observe(target);
-}
-
-// Reveal-on-scroll for marked blocks (skipped under reduced motion via .motion).
-const revealItems = document.querySelectorAll('[data-reveal]');
-if (!reduce.matches && 'IntersectionObserver' in window) {
-  const revealer = new IntersectionObserver(
-    entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-inview');
-          revealer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.12 },
-  );
-  for (const item of revealItems) revealer.observe(item);
-}
-
 // FAQ accordion: keep at most one answer open.
 const faqItems = document.querySelectorAll('.question-list details');
 for (const item of faqItems) {
@@ -252,25 +178,6 @@ for (const item of faqItems) {
   });
 }
 
-// Video seek bar: reflect playback progress and allow scrubbing.
-const filmProgress = /** @type {HTMLInputElement} */ (document.getElementById('filmProgress'));
-/** @param {number} value */
-function paintProgress(value) {
-  filmProgress.style.background = `linear-gradient(to right, #3e594a ${value}%, #d8ccb6 ${value}%)`;
-}
-film.addEventListener('timeupdate', () => {
-  if (!film.duration || document.activeElement === filmProgress) return;
-  const value = (film.currentTime / film.duration) * 100;
-  filmProgress.value = String(value);
-  paintProgress(value);
-});
-filmProgress.addEventListener('input', () => {
-  const value = Number(filmProgress.value);
-  if (film.duration) film.currentTime = (value / 100) * film.duration;
-  paintProgress(value);
-});
-paintProgress(0);
-
 // Copy the contact email to the clipboard.
 const copyEmailButton = /** @type {HTMLButtonElement | null} */ (
   document.querySelector('[data-copy-email]')
@@ -278,7 +185,7 @@ const copyEmailButton = /** @type {HTMLButtonElement | null} */ (
 if (copyEmailButton) {
   copyEmailButton.addEventListener('click', async () => {
     try {
-      await navigator.clipboard?.writeText('boyd@lianalabs.org');
+      await navigator.clipboard.writeText('boyd@lianalabs.org');
       copyEmailButton.textContent = 'Copied';
       setTimeout(() => {
         copyEmailButton.textContent = 'Copy email';

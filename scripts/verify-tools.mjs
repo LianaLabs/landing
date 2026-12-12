@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { File } from 'node:buffer';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { deflateRawSync } from 'node:zlib';
@@ -27,6 +27,7 @@ import { dateToTimestamp, timestampToDate } from '../tools/shared/timestamp.js';
 import { diffLines } from '../tools/shared/text-diff.js';
 import { estimateTokens } from '../tools/shared/token-estimate.js';
 import { createUuid } from '../tools/shared/uuid.js';
+import { siteFooter } from './site-footer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -676,8 +677,12 @@ for (const post of posts) {
 const requestBoardPage = await readFile(path.join(root, 'dist/tools/requests/index.html'), 'utf8');
 assert.match(
   requestBoardPage,
-  /<div class="wrap request-hero-inner">\s*<div class="request-hero-content hero-text">\s*<div class="request-hero-copy">[\s\S]*?<div\s+class="request-hero-visual"/u,
-  'the request-board hero keeps its copy and interface inside one aligned hero-text grid',
+  /<section class="tool-hero"[^>]*>[\s\S]*?<h1 id="page-title">Browser tool requests<\/h1>[\s\S]*?<form class="inquiry-form" id="request-form"[^>]*>/u,
+  'the request-board page opens with a simple tool-hero intro followed by the form',
+);
+assert.doesNotMatch(
+  requestBoardPage,
+  /request-hero-visual|request-window-|request-form-visual|request-board-visual/u,
 );
 assert.match(requestBoardPage, /id="request-form"/u);
 assert.match(requestBoardPage, /name="authorEmail"[\s\S]*type="email"/u);
@@ -685,6 +690,47 @@ assert.match(requestBoardPage, /name="publicPostConsent"\s+type="checkbox"\s+req
 assert.match(requestBoardPage, /name="emailConsent"\s+type="checkbox"\s+required/u);
 assert.match(requestBoardPage, /name="internationalTransferConsent"\s+type="checkbox"\s+required/u);
 assert.match(requestBoardPage, /id="reply-form"/u);
+// The shared footer is a single-source component (scripts/site-footer.mjs):
+// every built page must render exactly the canonical variant for its path.
+async function collectDistHtml(dir) {
+  const found = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...(await collectDistHtml(fullPath)));
+    else if (entry.name.endsWith('.html')) found.push(fullPath);
+  }
+  return found;
+}
+const normalizeFooter = html => html.replace(/\s+/gu, ' ').trim();
+for (const file of await collectDistHtml(path.join(root, 'dist'))) {
+  const html = await readFile(file, 'utf8');
+  assert.doesNotMatch(
+    html,
+    /<!--\s*site-footer/u,
+    `${path.relative(root, file)}: unexpanded footer placeholder`,
+  );
+  const match = html.match(/<footer class="footer closing site-footer"[\s\S]*?<\/footer>/u);
+  if (!match) continue;
+  const relative = path.relative(path.join(root, 'dist'), file);
+  const variant =
+    relative === path.join('contact', 'index.html')
+      ? 'contact'
+      : relative === path.join('legal', 'index.html')
+        ? 'legal'
+        : relative.startsWith(`blog${path.sep}`)
+          ? 'blog'
+          : 'default';
+  // generate-seo injects the legal nav link into dist footers (legal variant already has it).
+  const actual =
+    variant === 'legal'
+      ? match[0]
+      : match[0].replace('<a href="/legal/">Terms &amp; Privacy</a>', '');
+  assert.equal(
+    normalizeFooter(actual),
+    normalizeFooter(siteFooter(variant)),
+    `footer on ${relative} must match the common component (${variant})`,
+  );
+}
 assert.match(requestBoardPage, /request-board\.js/u);
 const requestBoardFeature = await readFile(
   path.join(root, 'tools/features/request-board.js'),
@@ -796,24 +842,34 @@ for (const language of ['en', 'ko', 'zh']) {
 }
 const legalPage = await readFile(path.join(root, 'dist/legal/index.html'), 'utf8');
 assert.match(legalPage, /legal\/legal\.js/u);
-assert.match(legalPage, /mailto:boyd@lianalabs\.org/u);
+assert.match(legalPage, /href="\/contact\/">boyd@lianalabs\.org/u);
+assert.doesNotMatch(legalPage, /mailto:/u);
 const contactPage = await readFile(path.join(root, 'contact/index.html'), 'utf8');
 assert.match(contactPage, /name="privacyConsent" type="checkbox" required/u);
 assert.match(contactPage, /id="reply"[\s\S]*?type="email"[\s\S]*?required/u);
 assert.match(contactPage, /\/legal\/\?lang=en#privacy/u);
 const homePage = await readFile(path.join(root, 'dist/index.html'), 'utf8');
-assert.match(homePage, /id="chatEmail"[\s\S]*?type="email"[\s\S]*?required/u);
-assert.match(homePage, /id="chatPrivacyConsent" type="checkbox" required/u);
-assert.match(homePage, /id="chatTransferConsent" type="checkbox" required/u);
+assert.match(homePage, /id="chatFlow"/u);
+assert.doesNotMatch(homePage, /mailto:/u);
 const chatSource = await readFile(path.join(root, 'chat.js'), 'utf8');
 assert.match(chatSource, /internationalTransferConsent/u);
+assert.match(chatSource, /session_start/u);
+assert.match(chatSource, /otp_verify/u);
 const chatInboxFunction = await readFile(
   path.join(root, 'supabase/functions/chat-inbox/index.ts'),
   'utf8',
 );
-assert.match(chatInboxFunction, /body\?\.privacyConsent !== true/u);
-assert.match(chatInboxFunction, /body\?\.internationalTransferConsent !== true/u);
-assert.match(chatInboxFunction, /privacy_notice_version/u);
+assert.match(chatInboxFunction, /consentTimesValid/u);
+assert.match(chatInboxFunction, /action === 'session_start'/u);
+assert.match(chatInboxFunction, /action === 'otp_verify'/u);
+assert.match(chatInboxFunction, /action === 'submit_consultation'/u);
+assert.match(chatInboxFunction, /action === 'contact_submit'/u);
+assert.match(chatInboxFunction, /rpc\/verify_consultation_otp/u);
+assert.doesNotMatch(chatInboxFunction, /conversations\?email/u);
+assert.match(homePage, /data-service-price/u);
+assert.doesNotMatch(homePage, /Final cost confirmed after consultation/u);
+const serviceData = await readFile(path.join(root, 'service-data.js'), 'utf8');
+assert.match(serviceData, /export const PRICE_NOTE/u);
 const toolsIndex = await readFile(path.join(root, 'tools/index.html'), 'utf8');
 assert.match(
   toolsIndex,

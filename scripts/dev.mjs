@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { businessInfoToClassicScript } from './business-info.mjs';
+import { expandSiteFooter } from './site-footer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const preferredPort = Number(process.env.PORT ?? 4173);
@@ -10,6 +11,7 @@ const maxPortAttempts = 10;
 
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
+  '.glb': 'model/gltf-binary',
   '.html': 'text/html; charset=utf-8',
   '.ico': 'image/x-icon',
   '.jpeg': 'image/jpeg',
@@ -73,7 +75,43 @@ async function handleRequest(req, res) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
       return;
     }
-    const body = await readFile(target);
+    let body = await readFile(target);
+    if (path.extname(target) === '.html') {
+      let html = expandSiteFooter(body.toString('utf8'));
+      // Local-only board test data: the dev server always serves the request
+      // board with a 45-post mock so pagination renders can be inspected in a
+      // real browser tab at the plain /tools/requests/ URL. Skipped when the
+      // check-board harness already installed its own mock (window.board).
+      // Never active in the built site (dist).
+      const requestPath = (req.url ?? '').split('?')[0];
+      if (requestPath.includes('/tools/requests')) {
+        const testDataScript = [
+          '<script>',
+          'if(!globalThis.board){',
+          "var posts=Array.from({length:45},function(_,i){return{id:String(i+1),title:'Request '+(i+1)+': sample tool idea '+(i+1),body:'Sample body used only for local pagination verification. Ignore this text.',status:i%9===0?'done':i%5===0?'planned':'reviewing',tool_url:i%9===0?'https://lianalabs.org/tools/':'',author_name:'Tester '+(i+1),created_at:'2026-12-01T00:00:00Z',tool_request_empathy:[{count:i%7}],tool_request_replies:[{count:i%4}]};});",
+          'var originalFetch=window.fetch.bind(window);',
+          'window.fetch=async function(input,init){',
+          'var url=new URL(String(input),location.href);',
+          "if(!url.pathname.endsWith('/public-content'))return originalFetch(input,init);",
+          'var data=init&&init.body?JSON.parse(init.body):Object.fromEntries(url.searchParams);',
+          "if(data.action==='board_list'){",
+          "var limit=parseInt(String(data.limit||'20'),10)||20;",
+          "var offset=parseInt(String(data.offset||'0'),10)||0;",
+          "var term=String(data.q||'').trim().toLowerCase();",
+          "var filtered=term?posts.filter(function(p){return (p.title+' '+p.body+' '+p.author_name).toLowerCase().includes(term);}):posts;",
+          'return Response.json({requests:filtered.slice(offset,offset+limit),total:filtered.length,limit:limit,offset:offset});}',
+          "if(data.action==='board_thread'){",
+          'var post=posts.find(function(p){return p.id===data.id;});',
+          "return Response.json({request:Object.assign({},post,{tool_request_replies:[{id:'r1',author_name:'Replier',body:'Sample reply.',created_at:'2026-12-02T00:00:00Z'}]})});}",
+          "return Response.json({error:'mock_only'},{status:400});};",
+          "document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='Local test data: 45 mock requests (not production)';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:999;background:#23382e;color:#faf8f1;padding:8px 14px;border-radius:4px;font:13px sans-serif';document.body.append(b);});",
+          '}',
+          '</script>',
+        ].join('\n');
+        html = html.replace('</head>', `${testDataScript}</head>`);
+      }
+      body = Buffer.from(html);
+    }
     const headers = {
       'Content-Type': contentTypes[path.extname(target)] ?? 'application/octet-stream',
       'Cache-Control': 'no-store',

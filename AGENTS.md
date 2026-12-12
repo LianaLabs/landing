@@ -26,6 +26,7 @@ npm run lint
 npm run typecheck
 npm run build
 npm run verify:tools
+npm run check:browser  # UI 변경 시 필수 (로컬 Chrome 필요, CI에서는 실행하지 않음)
 ```
 
 - 하나라도 실패하면 원인을 고친 뒤 처음부터 다시 실행한다.
@@ -43,6 +44,23 @@ npm run verify:tools
 ## 필수 스킬 및 프로젝트 지침
 
 - 페이지·컴포넌트·도구 UI를 새로 만들거나 시각적으로 수정할 때 `design-taste-frontend` 스킬을 먼저 읽고 따른다. 해당 스킬의 브라우저 렌더링·게이트 절차로 1440px과 390px을 확인한다.
+
+## 디자인 게이트 우선 절차
+
+디자인을 먼저 만들고 게이트로 검증하면 항목이 대량으로 나오고 라운드(3회)가 소진된다. UI 작업은 아래 순서로 게이트 기준을 구현 전에 적용한다.
+
+1. **구현 전에 무장하고 기준을 읽는다.** 빌드 페이지면 `gate.mjs --start dist/index.html --root dist`로 게이트를 무장한 뒤, 스킬의 체크리스트(`design-taste-frontend`의 consistency/layout 항목)를 섹션 설계에 반영한다.
+2. **사전 체크리스트로 섹션을 설계한다** (구현 전에 결정할 것):
+   - 섹션 높이는 1~2화면으로 미리 정하고, 히어로는 첫 화면에 단독으로 들어간다. (의도적 예외는 아래 3번)
+   - 스플릿 레이아웃의 두 번째 열은 전 섹션 공통 그리드 라인에서 시작한다.
+   - 버튼은 기본 1종 + 보조 1종으로 제한하고 높이·라벨 크기를 맞춘다.
+   - 본문 텍스트는 배경 대비 7:1 이상인 토큰을 쓰고, 포커스 링은 밝은 배경과 어두운 배경 양쪽에서 보이는 색으로 지정한다 (`currentColor` 단독은 어두운 버튼에서 바탕색과 같아 보이지 않는다).
+   - 고정 요소(채팅·맨위로 버튼 등)가 스크롤 중 본문을 가리지 않도록 배치한다.
+   - 히어로 첫 화면에는 검증 가능한 사실(장소·수치 등)을 1개 포함한다. 주소는 확인된 사업자 정보만 쓴다.
+   - 폼 입력에는 보이는 `<label for>`를 연결한다.
+3. **의도적 예외는 구현 전에 기록한다.** 고정 스크롤 히어로, 콘텐츠 높이의 데모 섹션 등 게이트 규칙과 의도적으로 충돌하는 설계는 `docs/work-plan.md`에 사유를 먼저 남긴다. 게이트 잔여는 이 기록과 함께 보고하며, 검사를 통과시키려고 디자인을 뒤틀거나 근거 없는 waiver를 늘리지 않는다.
+4. **검증 순서:** 게이트 → `npm run check:browser` (1440/1024/768/390/320px, 핵심 인터랙션) → `npm run check`. 범위 내 FAIL은 수정하고, 범위 밖 FAIL은 사유와 함께 work-plan에 남긴다.
+
 - 도구 추가·수정은 [`tools/README.md`](tools/README.md), 페이지 시작 위치·공통 UI는 [`DESIGN.md`](DESIGN.md), 블로그 운영은 `blog/EDITORIAL.md`를 기준으로 한다.
 - 공개 요청 게시판·블로그 집계 기능은 [`docs/public-content-supabase.md`](docs/public-content-supabase.md)의 RLS, rate limit, 개인정보, migration/deploy 경계를 지킨다.
 - 블로그 조사·작성에는 레포 스킬 [`.agents/skills/blog-writing/SKILL.md`](.agents/skills/blog-writing/SKILL.md)을 따른다. 공개 SNS는 주제 신호로만 쓰고, 사실은 발행 전에 1차 출처로 확인한다.

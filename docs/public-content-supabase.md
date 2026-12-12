@@ -27,7 +27,11 @@ Production branch, then deploy `supabase/functions/public-content`. The existing
 deploy function changes when `SUPABASE_ACCESS_TOKEN` is available. `supabase-client.js` contains only
 the public URL and anon key; never put a service-role key in the static site. The function allows the
 configured public site origin and local development ports 4173–4182 (`localhost` and `127.0.0.1`).
-Update `allowedOrigins` when the production origin changes.
+The PR #9 function also accepts HTTPS preview hosts with exactly eight lowercase hexadecimal
+digits before `-landing.lianalabs.workers.dev`. Other Workers hosts and ports remain blocked.
+The board query requires the status, tool URL and empathy relation from migration
+`20261212000000`. Check the live schema before deploying this version. See
+[work plan §17.2](work-plan.md) for deployment and verification steps.
 
 ## Request board
 
@@ -52,6 +56,16 @@ Update `allowedOrigins` when the production origin changes.
   is still needed.
 - Remove an abusive request from the Supabase SQL Editor with
   `delete from public.tool_requests where id = '<request-uuid>';` (its replies cascade).
+- Listing is paged server-side: `board_list` accepts `limit` (default 20, max 50), `offset`
+  (default 0), and `q` (search over title, body, and author name, sanitized before it reaches
+  PostgREST). Responses include `total` from an exact count so the client can render page
+  numbers. Older deployments that ignore these parameters return the first 50 rows without
+  `total`; the client then falls back to single-page mode over that list.
+- Operator handling has no admin UI. Use the Supabase Dashboard Table Editor (or SQL Editor)
+  on `public.tool_requests`: set `status` to `reviewing`, `planned`, `done`, or
+  `unavailable` as work progresses, and set `tool_url` when a `done` request ships a tool.
+  Replies live in `public.tool_request_replies` and cascade with their request. Private
+  follow-up emails stay in `author_email` and are never returned by the public queries above.
 
 ## Blog view counts
 

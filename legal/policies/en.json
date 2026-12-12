@@ -5,7 +5,7 @@
   "intro": "These Terms of Use and Privacy Notice explain the rules for Liana Labs websites, browser tools, chat, and the public request board.",
   "languageLabel": "Language",
   "updatedLabel": "Last updated",
-  "updatedAt": "December 11, 2026",
+  "updatedAt": "December 12, 2026",
   "controller": {
     "title": "Privacy contact",
     "nameLabel": "Controller",
@@ -91,16 +91,18 @@
         "heading": "2. Information, purposes, and retention",
         "paragraphs": [
           "Public request board: we process your display name, email address, request title and description, consent records, and submission time. Your name and post are shown publicly. Your email is private and is used only to clarify your idea and discuss related requirements. Board email addresses are erased no later than one year after the request is posted; a daily cleanup job is designed to remove expired addresses. Public posts remain until you ask us to remove them or we moderate them.",
-          "Contact page: the form prepares an email draft in your browser. The site does not receive the form fields unless you choose to send the draft from your email app. If received, your name, reply address, project details, and message are used to review and answer the inquiry and are deleted no later than one year after the inquiry is closed, unless a longer period is required by law.",
-          "Chat: we process your email address and message content to provide chat support and replies. A copy may remain in your browser’s local storage until you clear that browser data. When chat is connected, the email and conversation are stored in the service database and are scheduled for deletion after one year without a new message.",
+          "Contact page: the web form sends your name, reply email, topic, timing and message to Liana Labs through our secure form service so we can review and reply by email. It is sent only to Liana Labs and is not posted publicly. Inquiry records are deleted no later than one year after the inquiry is closed, unless a longer period is required by law.",
+          "Guided consultation: to provide the consultation we process the email you enter at the start (used only as the reply address, never as a login credential), your language and service choices, budget/timing preferences, notes and submission records. The server issues a secret access key for your session and stores only its hash; your email alone cannot open the consultation. If you choose to load a previous consultation, we email a one-time 6-digit code via Resend; after verification only sessions verified for that email are merged into the current one. Unsubmitted consultations are deleted 7 days after last activity and submitted ones no later than one year after submission; a copy may remain in your browser local storage until it expires or you clear browser data.",
+          "A restore code works once and expires after five minutes. For abuse prevention, we keep the email address, code hash, attempt count and verification timestamps for up to 30 days. We schedule daily deletion of expired consultation and contact submissions, including their contents.",
           "Blog view counts and abuse prevention: a random browser identifier is stored in local storage and transformed before a pseudonymous per-article counter is stored. We also transform an IP address into a keyed hash for rate limiting; the raw IP is not stored by this feature. Pseudonymous view records are retained for up to two years, and rate-limit events are deleted after 24 hours.",
+          "Request-board empathy: a random visitor identifier is stored in local storage, transformed with a server key before storage, and used to count one empathy reaction per visitor per request. The raw identifier and your IP address are not stored for this feature. We limit reactions using a keyed hash of the IP address for up to 24 hours.",
           "Browser tools: tool inputs and outputs are processed locally in your browser unless the tool page explicitly says otherwise. The tools do not upload the files or text you process."
         ]
       },
       {
         "heading": "3. Required consent and public content",
         "paragraphs": [
-          "The request board requires separate confirmation of its terms, consent to publish your display name and request text, consent to use an email for follow-up, and consent to the stated overseas processing. Chat requires consent to use chat information and to its stated overseas processing. If you decline, you can choose not to use that feature; the site does not silently submit the form instead.",
+          "The request board requires separate confirmation of its terms, consent to publish your display name and request text, consent to use an email for follow-up, and consent to the stated overseas processing. The guided consultation requires an email address for replies plus consent to consultation data use and to its stated overseas processing; requesting a restore code additionally sends that email to Resend for delivery. If you decline, you can choose not to use that feature; the site does not silently submit the form instead.",
           "A request’s display name, title, description, and replies are public. Do not put an email address or other personal, confidential, or sensitive information in those public fields. The separate follow-up email field is not returned in public board list or thread responses."
         ]
       },
@@ -108,8 +110,8 @@
         "heading": "4. Service providers and overseas processing",
         "paragraphs": [
           "The request board, chat database, and blog view-count service use Supabase. This project is hosted in Mumbai, India. The data sent for those features may include the information listed above and is processed there to provide the relevant feature.",
-          "When chat email alerts are enabled, chat email addresses and message content are sent to Resend (Plus Five Five, Inc.) in the United States so it can deliver an operational notice to Liana Labs. Resend processes that information under its service terms and data-processing terms; its DPA states that customer data is deleted within 90 days after account termination. The request board does not send its private email field to Resend.",
-          "A contact-page draft is sent only if you choose to send it. Your email provider and the recipient’s email provider may process or route that email in locations they determine under their own terms."
+          "Consultation submissions, contact-form inquiries, and one-time verification codes are sent through Resend (Plus Five Five, Inc.) in the United States. Consultation and contact emails go only to Liana Labs (the operator); verification codes go to the email address you entered for the restore request. Resend processes that information under its service terms and data-processing terms; its DPA states that customer data is deleted within 90 days after account termination. The request board does not send its private email field to Resend.",
+          "The contact form is submitted through the web form itself and reaches Liana Labs only; no mail application is opened and nothing is posted publicly."
         ]
       },
       {

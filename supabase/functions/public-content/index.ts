@@ -9,6 +9,7 @@ const allowedOrigins = new Set([
   'http://127.0.0.1:4174',
 ]);
 const localOriginPattern = /^http:\/\/(?:localhost|127\.0\.0\.1):(?:417[3-9]|418[0-2])$/u;
+const previewOriginPattern = /^https:\/\/[0-9a-f]{8}-landing\.lianalabs\.workers\.dev$/u;
 const blogSlugs = new Set([
   'claude-tag-slack-ga',
   'young-ai-founders-always-on',
@@ -74,7 +75,11 @@ const publicReadCacheHeaders = {
 };
 
 function isAllowedOrigin(origin: string) {
-  return allowedOrigins.has(origin) || localOriginPattern.test(origin);
+  return (
+    allowedOrigins.has(origin) ||
+    localOriginPattern.test(origin) ||
+    previewOriginPattern.test(origin)
+  );
 }
 
 function corsHeaders(req: Request) {
@@ -198,25 +203,53 @@ Deno.serve(async req => {
       },
     });
     const data = await response.json().catch(() => null);
-    return { ok: response.ok, status: response.status, data };
+    return { ok: response.ok, status: response.status, data, headers: response.headers };
   }
 
   if (req.method === 'GET') {
     const url = new URL(req.url);
     const action = url.searchParams.get('action') ?? 'board_list';
     if (action === 'board_list') {
-      const result = await db('tool_requests', {
-        select: 'id,title,body,author_name,created_at,tool_request_replies(count)',
+      const rawLimit = url.searchParams.get('limit') ?? '';
+      const rawOffset = url.searchParams.get('offset') ?? '';
+      const limit = /^\d+$/u.test(rawLimit)
+        ? Math.min(50, Math.max(1, Number.parseInt(rawLimit, 10)))
+        : 20;
+      const offset = /^\d+$/u.test(rawOffset)
+        ? Math.min(100000, Number.parseInt(rawOffset, 10))
+        : 0;
+      // Search is token-sanitized so user input cannot break the PostgREST or-filter.
+      const query = (url.searchParams.get('q') ?? '')
+        .replace(/[%_\\,()*"']/gu, ' ')
+        .trim()
+        .slice(0, 100);
+      const filters: Record<string, string> = {
+        select:
+          'id,title,body,author_name,created_at,status,tool_url,tool_request_replies(count),tool_request_empathy(count)',
         order: 'created_at.desc',
-        limit: '50',
+        limit: String(limit),
+        offset: String(offset),
+      };
+      if (query) {
+        filters.or = `(title.ilike.*${query}*,body.ilike.*${query}*,author_name.ilike.*${query}*)`;
+      }
+      const result = await db('tool_requests', filters, {
+        headers: { Prefer: 'count=exact' },
       });
       if (!result.ok) {
         console.error('public-content: board list failed', result.status);
         return json(req, { error: 'service_unavailable' }, 503);
       }
+      const range = result.headers.get('content-range') ?? '';
+      const total = Number.parseInt(range.split('/')[1] ?? '', 10);
       return json(
         req,
-        { requests: Array.isArray(result.data) ? result.data : [] },
+        {
+          requests: Array.isArray(result.data) ? result.data : [],
+          total: Number.isSafeInteger(total) && total >= 0 ? total : null,
+          limit,
+          offset,
+        },
         200,
         publicReadCacheHeaders,
       );
@@ -227,7 +260,7 @@ Deno.serve(async req => {
       if (!uuidPattern.test(id)) return json(req, { error: 'invalid_request' }, 400);
       const result = await db('tool_requests', {
         select:
-          'id,title,body,author_name,created_at,tool_request_replies(id,author_name,body,created_at)',
+          'id,title,body,author_name,created_at,status,tool_url,tool_request_replies(id,author_name,body,created_at),tool_request_empathy(count)',
         id: `eq.${id}`,
         'tool_request_replies.order': 'created_at.asc',
         limit: '1',
@@ -361,7 +394,7 @@ Deno.serve(async req => {
           p_public_post_consent: payload.publicPostConsent,
           p_email_consent: payload.emailConsent,
           p_international_transfer_consent: payload.internationalTransferConsent,
-          p_policy_version: '2026-12-11',
+          p_policy_version: '2026-12-12',
         }),
       },
     );
@@ -424,6 +457,52 @@ Deno.serve(async req => {
       return json(req, { error: 'service_unavailable' }, 503);
     }
     return json(req, { reply: result.data }, 201);
+  }
+
+  // Visitor-UUID empathy: the browser sends only a random UUID; the server
+  // stores HMAC hashes of it and never the raw UUID or the client IP.
+  if (payload.action === 'empathize') {
+    const requestId = typeof payload.requestId === 'string' ? payload.requestId : '';
+    const visitorId = typeof payload.visitorId === 'string' ? payload.visitorId : '';
+    if (!uuidPattern.test(requestId) || !visitorIdPattern.test(visitorId)) {
+      return json(req, { error: 'invalid_request' }, 400);
+    }
+    const visitorHash = await hmac(serviceKey, `empathy:${visitorId}`);
+    // Abuse limit is keyed by a short-lived HMAC of the client IP (same
+    // transient actor pattern as OTP/contact; rate-limit events are purged
+    // after 24h and the raw IP is never stored). Keying the limit by the
+    // visitor UUID alone would let a regenerated UUID reset the bucket.
+    // The empathy subject itself stays visitor-hash based (one per visitor
+    // per request, atomic in the RPC); VPN rotation can still evade the
+    // IP bucket, which is accepted under the no-raw-IP constraint.
+    const result = await db(
+      'rpc/record_tool_request_empathy',
+      {},
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          p_request_id: requestId,
+          p_visitor_hash: visitorHash,
+          p_actor_hash: ipHash,
+        }),
+      },
+    );
+    if (!result.ok) {
+      const detail = JSON.stringify(result.data ?? '');
+      if (detail.includes('rate_limited')) {
+        return json(req, { error: 'rate_limited' }, 429, { 'Retry-After': '3600' });
+      }
+      if (detail.includes('not_found') || result.status === 404) {
+        return json(req, { error: 'not_found' }, 404);
+      }
+      console.error('public-content: empathy failed', result.status);
+      return json(req, { error: 'service_unavailable' }, 503);
+    }
+    const data = isRecord(result.data) ? result.data : {};
+    return json(req, {
+      count: Number(data.count) || 0,
+      reacted: data.reacted === true,
+    });
   }
 
   return json(req, { error: 'unknown_action' }, 400);
