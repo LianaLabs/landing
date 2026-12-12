@@ -226,6 +226,12 @@ export async function renderBlogPosts(projectRoot, outputDirectory) {
       'Modern browser APIs make local document workflows more practical, but compression is only one part of safe file handling.',
       post.description,
     );
+    // The template's visible deck wraps that sentence across lines, so the single-line
+    // replaceAll above only reaches the meta tags. Match the wrapped form too.
+    page = page.replace(
+      /Modern browser APIs make local document workflows more practical, but compression is\s+only one part of safe file handling\./u,
+      () => escapeHtml(post.description),
+    );
     page = replaceAll(page, 'Browser platform', post.category);
     page = replaceAll(page, 'browser-native-document-tools', post.slug);
     page = replaceAll(page, '2026-12-11', post.datePublished);
