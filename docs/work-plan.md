@@ -190,3 +190,9 @@
 - [x] 날짜 재배분 (소유자 지시 예외 적용): 이용자 없음·미색인 프리런치 상태라는 소유자 지시에 따라 55편 전부의 표시 날짜를 목록 순서대로 2026-12-12부터 하루씩 거슬러 2026-10-19까지 분산(`posts.json`의 `datePublished`/`dateModified`와 인덱스 카드 `<time>` 동시 갱신). 블로그 스킬 §7과 `blog/EDITORIAL.md`에 프리런치 예외를 명문화하고 조사 노트·이 기록에 근거를 남김. 본문의 사건 날짜(예: 12월 발표)는 그대로이므로 내부적으로 불일치가 있을 수 있음을 발행 보고에 명시
 - [x] 발행 반영: allowlist에 slug 10개 추가, `editorial-state.json` 오늘 배치 slug 45개로 갱신(`lastGeneratedAt`는 실제 생성일 2026-12-12 유지)
 - [x] 검증: `format:check`, `lint`, `typecheck`, `build`(216 files, SEO 78 pages, 게시글 55편), `verify:tools`, `deno check` 통과. RSS 55 items에 날짜 내림차순 pubDate 확인, 런타임 새 글 경로 200. 목록 필터 CDP 회귀 테스트 통과(초기 `1–9 of 55`, 페이지 1–7), 1440px 캡처에서 날짜 내림차순 표시 확인(`.taste-skill/blog-55posts-1440.png`)
+
+### 15. 검색 결과 로고·메타태그 보완 (2026-12-12)
+
+- [x] 진단: Google 검색 결과에 사이트 로고 대신 범용 지구본 아이콘이 표시됨. 원인은 ① 홈페이지 파비콘 링크가 상대경로(`liana-symbol.png`)이고 `sizes` 없음 ② 루트 `/favicon.ico` 부재 ③ Organization 구조화 데이터에 `logo` 없음 ④ `og:site_name` 없음. (검색 결과의 `http://` 표기는 구 캐시로 보이며 canonical은 https로 정상)
+- [x] 수정: `favicon.ico`(16/32/48), `liana-symbol-16/32/192/512.png`, `apple-touch-icon.png`(180, 종이색 배경), `site.webmanifest` 생성. 빌드 복사 패턴에 `ico|webmanifest` 추가. SEO 생성기가 전 페이지에 아이콘 링크 블록(ico+16+32+apple-touch+manifest)과 `og:site_name`, `theme-color`를 주입하고 Organization에 `logo` ImageObject(512)를 넣도록 갱신. 홈페이지 소스 아이콘 링크를 절대경로로 수정
+- [x] 검증: 빌드 후 `dist/index.html`·`dist/blog/index.html` 아이콘 링크와 JSON-LD logo 확인, 런타임에서 새 에셋 전부 200. 전체 검사(`format:check`, `lint`, `typecheck`, `build`, `verify:tools`) 통과
