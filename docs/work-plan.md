@@ -233,3 +233,28 @@
 - 사용자 지시로 requests 페이지를 contact식 단순 흐름으로 재구성: 컴팩트 인트로(h1+설명+사실 한 줄) → 제출 폼 바로 이어짐 → 최근 요청 리스트 → 사이트 표준 푸터. 100svh 히어로 목업·폼 비주얼·개인정보 비주얼·보드 비주얼·화면 타일 강제(min-height 100/200svh)를 제거하고 헤더는 사이트 sticky 표준, 푸터는 전 페이지 공통 마크업·CSS로 통일. 버튼은 primary forest/secondary outline 2종, 포커스 링 복원.
 - 실측: copy-lint 0 FAIL, consistency --quick에서 button-styles·focus-ring·container-edges·collide·sames-action 해소. 디자인 게이트는 GATE: OPEN 16 (rounds used up): 남은 FAIL은 히어로 화면 채움·섹션 1~2화면 높이·one-section·no-visual 등 타일 규칙으로, 기능성 폼 페이지(contact식)에는 적용하지 않기로 한 사용자 지시에 따른 의도적 예외. waiver 4건: section-height 푸터(콘텐츠 높이 따름), split-pair 푸터(공용 푸터 그리드), button-styles 푸터 액션(공용 컴포넌트), one-section recent(기능 폼 높이). split-pair/button-styles waiver는 수정 후 실제 FAIL이 사라져 게이트가 ignored로 표기.
 - 기능 게이트: npm run check, check:browser 통과. 로컬 미리보기에서 게시판 API(ERR_FAILED)는 로컬 환경 한계이며 운영 Supabase 연결 시 로드됩니다.
+
+### 17.2 PR #9 전수 검토와 게시판 후속 작업 (2026-12-12)
+
+- 기준은 `ui/interactive-studio`의 `0e79447`과 오너의 2차 인터뷰다. §17의 후속 결정대로 AI 호출은 제외하고 견적서 없는 금액·납기는 제시하지 않는다. 메인은 게시판·공개 함수·통합 검증, 상담 UI 담당은 `chat.js`와 `studio.css`, 서버 담당은 `chat-inbox`와 추가 마이그레이션, 회귀 검사 담당은 상담 브라우저 시나리오를 맡는다. 저장·접수 응답의 `expiresAt`은 서버가 확정한 ISO 시각으로 통일한다.
+- 구현 전 실측 및 예외. 게시판은 소프트웨어 도구의 기능 페이지다. 메인과 도구 허브의 390px 제목 위 여백 24px에 맞춰 기존 96px를 줄인다. 공통 1200px 폭, 문의 페이지와 같은 안내·작성 2열, 좁은 화면 1열, 아래에 최근 요청 목록을 둔다. 폼과 스레드는 내용만큼 늘어나야 하므로 한 화면 단독 히어로·장식용 이미지·스크롤 연출·고정 화면 높이는 두지 않는다. 사이트의 종이색과 짙은 녹색, 기본·보조 버튼, 보이는 라벨과 포커스 링을 쓴다. 게이트 마커와 waiver는 변경하지 않는다.
+- 완료 조건은 목록·스레드·작성·동의·공감·답글 및 상담 경합 회귀 검사, 1440/390px 실측, 함수·SQL 검증, 전체 로컬 검사와 스레드별 답글이다. 실제 배포와 모의 검증은 구분한다.
+- 게시판은 공통 `studio.css`와 문의 컴포넌트를 재사용한다. 중복 스타일과 스레드의 강제 2화면 높이, 동의 제목의 장식 모션을 제거했다. 최근 50건으로 바로 이동하며 요청 내용에 용도를 함께 적는다. 공개 필드·비공개 이메일·4개 동의·API 계약을 유지했다. 응답이 뒤늦게 와도 공감/답글/본문은 해당 요청에만 반영한다.
+- PR 오너 코멘트 2건 검토 결과, 시작 이메일과 명시적 OTP 복원, 인증된 기록만 병합, 무료 도구·신규 요청 분리, 한국어·영어 지원, 운영자 전용 메일과 공감 제한을 유지했다. 서비스 범위와 가격 안내는 랜딩과 상담이 같은 데이터를 읽는다. 주소 정정 시 다른 주소의 기록을 섞지 않도록 새 상담을 발급한다. 한 상담의 동시 생성·저장을 공유하고 저장 전 답변을 재전송한 후에만 접수한다. 만료 시각은 서버 응답으로 갱신한다. 3개 언어에 인증 기록과 공감 제한용 해시 보관 방식을 보완했다.
+- 서버는 `20261212000002_consultation_lifecycle.sql`로 저장, 키 회전·병합, 접수일 기준 만료, 발송 제한, 일일 정리를 갱신한다. 세션 없는 문의·고아 본문도 정리하고 병합 때 접수 참조를 이관한다. 기존 PATH 후보 탐색과 OTP 검증 RPC는 각각 `3aa54ec`, `7df06df`에서 해결돼 그대로 두었다.
+- 임시 PostgreSQL 14.15에서 cron 등록문을 제외한 마이그레이션과 서비스 역할 권한, 처음 접수한 지 42일 된 상담의 만료 유지, 미접수 7일 연장, 만료·고아·최근 본문 정리를 검증했다. 동시 OTP 검증 12건 중 성공 1건, 오답 5회 제한, 만료·이전 코드·재사용 거절, 인증된 상담 동시 병합과 사용량 합산, 공감 2건 중 1행 저장을 확인했다. 실제 고객 데이터·운영 DB에는 접근하거나 쓰지 않았다.
+
+#### 공개 함수 배포 상태 및 Dashboard 절차
+
+- **미배포.** `supabase projects list`가 `Invalid access token`을 반환했다. 배포된 API에 읽기만 요청했을 때 localhost:4173과 lianalabs.org는 200, `d960ecbe`와 `1ef4e4dc` 프리뷰 오리진은 403 `origin_not_allowed`였다. 수정한 `public-content`에서만 HTTPS와 소문자 16진수 8자리의 `<hash>-landing.lianalabs.workers.dev`를 허용했다. 로컬 Deno 핸들러와 모의 DB로 정상·부정 오리진 16종의 GET과 OPTIONS 32건을 통과했다. 이 결과는 원격 배포 증거가 아니다.
+- [ ] Dashboard에서 대상 프로젝트 `pdoqzwpmvpbvstesuinq`와 Production 브랜치 및 현재 함수 소스를 확인한다. 기존 함수 원본과 복구 가능한 DB 백업을 확보하고 격리 환경에서 복원 가능성을 검증한다. 실제 고객 데이터가 있으면 삭제·초기화하지 않고 이전 계획부터 검토한다.
+- [ ] SQL Editor에서 적용 이력과 실제 스키마를 대조한다. 공개 함수는 `20261211000000`부터 `20261212000000`까지의 미적용 SQL을 승인 후 시각순으로 반영해야 한다. 특히 상태·완료 링크·공감 관계와 동의 RPC를 확인한다. 상담 함수는 별도 승인 후 `20261212000001`, `20261212000002`까지 적용하고 변경된 RPC에 맞춰 배포한다.
+- [ ] [Supabase Dashboard 배포 안내](https://supabase.com/docs/guides/functions/quickstart-dashboard)에 따라 Edge Functions에서 기존 `public-content`를 열고 이 브랜치의 `supabase/functions/public-content/index.ts`와 대조해 반영한다. JWT 검증과 기존 시크릿을 유지하고 **Deploy updates**를 실행한다. 장애 시 보관한 이전 함수 소스와 호환 스키마를 확인해 복구한다.
+- [ ] 실제 프리뷰와 허용 로컬 주소의 `/tools/requests/`에서 새 브라우저로 Refresh board를 누른다. Network에서 `public-content?action=board_list`가 200, `requests`가 배열이고 허용 오리진 헤더가 요청 오리진과 일치해야 한다. 다른 Workers 호스트는 계속 403이어야 한다. 운영 Resend 발송·OTP·cron·메일함 사본 정리 정책 및 복원은 별도 실환경 검증 대상이다.
+
+#### 최종 검증
+
+- [x] `npm run format`, `npm run check:browser`, `npm run check`(format:check, lint, typecheck, build, verify:tools), 두 함수 `deno check`·`deno lint`, `git diff --check` 통과. 병행 작업 파일을 제외한 커밋 기준 정적 빌드 221개, SEO 78페이지, 블로그 55편. Chromium만 존재하는 임시 PATH로 후보 선택도 확인했다.
+- [x] 실제 Chrome의 1440/1024/768/390/320px 너비와 320×568 상담 스크롤·키보드, 모션 감소·WebGL 손실 대체, 지연된 세션 응답 폐기, 이메일 정정, 오프라인 복구, 제출 실패 후 동일 ID 재시도, OTP 실패·복원·새로고침을 검사했다. 게시판은 목록 오류 후 재시도, 검색·빈 결과·유사 요청·동의·작성·답글·텍스트 렌더링, A 공감 중 B로 전환 및 중복 클릭을 확인했다. 실제 공개 쓰기나 메일은 보내지 않았다.
+- [x] [1440px](pr-9/requests-1440.png) 및 [390px](pr-9/requests-390.png)에서 헤더 아래 제목 여백은 56px/24px, 좌측은 120px/24px이다. 제목 잘림과 가로 넘침은 없고 데스크톱 폼과 푸터 두 번째 열은 x=630으로 일치한다. 허용 로컬 포트에서 브라우저로 실제 목록 200과 배열 응답을 확인했다.
+- [ ] 메인 `GATE: OPEN 59`와 기존 면제는 그대로다. 게시판 `consistency --quick` 17 FAIL·11 WARN이 남았다. 기능 화면에 장식용 이미지가 없는 항목 4건, 첫 화면·섹션·푸터 높이 및 빈 목록 여백 8건, 여러 구역·제목 동시 표시 4건, 작성 폼 안쪽 제목의 왼쪽 위치 1건이다. `layout/check.mjs` 6개 화면에서 hero-fold 6, screen-short 5, screen-height 2, neighbour 5가 남았다. 동의 양식을 한 화면에 압축하거나 빈 목록을 늘리지 않는 사전 설계를 유지한다. 공통 그리드·버튼·포커스·대비·충돌·320px 넘침 항목은 통과했다.
