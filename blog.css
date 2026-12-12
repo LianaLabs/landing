@@ -188,6 +188,10 @@
   margin-top: 30px;
 }
 
+.blog-pagination[hidden] {
+  display: none;
+}
+
 .blog-pagination-pages {
   display: inline-flex;
   flex-wrap: wrap;

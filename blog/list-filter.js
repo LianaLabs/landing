@@ -54,6 +54,11 @@ if (cards.length && searchInput && statusElement && paginationElement && prevBut
     prevButton.disabled = page <= 1;
     nextButton.disabled = page >= pageCount;
     if (pagesHost) {
+      // Rebuilding the buttons would drop keyboard focus to <body>; remember when a page
+      // button had focus and restore it to the current page's replacement below.
+      const hadPageButtonFocus =
+        document.activeElement instanceof HTMLButtonElement &&
+        pagesHost.contains(document.activeElement);
       pagesHost.replaceChildren(
         ...Array.from({ length: pageCount }, (_, index) => {
           const pageNumber = index + 1;
@@ -70,6 +75,12 @@ if (cards.length && searchInput && statusElement && paginationElement && prevBut
           return button;
         }),
       );
+      if (hadPageButtonFocus) {
+        const replacement = /** @type {HTMLElement | null} */ (
+          pagesHost.querySelector(`[aria-label="Page ${page}"]`)
+        );
+        replacement?.focus();
+      }
     }
   }
 

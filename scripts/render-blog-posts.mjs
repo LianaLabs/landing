@@ -234,8 +234,10 @@ export async function renderBlogPosts(projectRoot, outputDirectory) {
     );
     page = replaceAll(page, 'Browser platform', post.category);
     page = replaceAll(page, 'browser-native-document-tools', post.slug);
-    page = replaceAll(page, '2026-12-11', post.datePublished);
-    page = replaceAll(page, 'December 11, 2026', formatDate(post.datePublished));
+    // The template is the browser-native article page, whose own redistributed date is
+    // 2026-10-21 (see blog/posts.json); replace its template dates per rendered post.
+    page = replaceAll(page, '2026-10-21', post.datePublished);
+    page = replaceAll(page, 'October 21, 2026', formatDate(post.datePublished));
     page = replaceAll(page, '4 min read', `${post.readingMinutes} min read`);
     page = replaceAll(page, 'Skip to word counter', 'Skip to article');
 
